@@ -1,10 +1,11 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sports on TV Today — All Channels</title>
-    <meta name="description" content="Daily, mobile-friendly view of games and every channel carrying them." />
+    <meta name="description" content="Daily, mobile‑friendly view of games and every channel carrying them, with IPTV match hints." />
     <link rel="icon" href="data:,">
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
@@ -20,13 +21,140 @@
     <div id="root"></div>
 
     <script type="text/babel">
-      const JSON_URL = (localStorage.getItem("smw_json_url")) || "./sportsmediawatch_tv_today.json";
+      const JSON_URL = localStorage.getItem("smw_json_url") || "./sportsmediawatch_tv_today.json";
+      const IPTV_URL = localStorage.getItem("smw_iptv_url") || "./IPTVChannels.json";
+
       const cacheBuster = () => {
         const d = new Date();
         return `v=${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
       };
       const cx = (...classes) => classes.filter(Boolean).join(" ");
       const dedupe = (arr=[]) => Array.from(new Set(arr.filter(Boolean)));
+
+      // --------------------- Matching helpers ---------------------
+      const ALIAS_MAP = new Map([
+        ["FOX ONE", "FOX 1"],
+        ["FOX SPORTS 1", "FS1"],
+        ["FOX SPORTS 2", "FS2"],
+        ["ESPNEWS", "ESPN NEWS"],
+        ["ESPN PLUS", "ESPN+"],
+        ["CBS SPORTS NETWORK", "CBSSN"],
+        ["CBSN", "CBSSN"],
+        ["GOLF CHANNEL", "GOLF"],
+        ["BALLY SPORTS", "BALLY"],
+        ["TSN1", "TSN 1"], ["TSN2", "TSN 2"], ["TSN3", "TSN 3"], ["TSN4", "TSN 4"], ["TSN5", "TSN 5"],
+        ["SPORTSNET ONE", "SN1"], ["SPORTSNET 360", "SN360"], ["SPORTSNET", "SN"],
+        ["TVA SPORTS 2", "TVAS2"], ["TVA SPORTS", "TVAS"],
+        ["CITYTV", "CITY"],
+        // Requested: FDSN maps to Bally Sports ecosystem for matching
+        ["FDSN", "BALLY SPORTS"], ["FANDUEL SPORTS NETWORK", "BALLY SPORTS"]
+      ]);
+
+      const DROP_WORDS = [
+        "HD","FHD","UHD","4K","CHANNEL","NETWORK","NEWS","TV","TELEVISION",
+        "EAST","WEST","NORTH","SOUTH","PLUS","ALT","ALTERNATE"
+      ];
+
+      const norm = (s="") => {
+        s = s.toUpperCase();
+        s = s.replace(/\b&\b/g, " AND ");
+        s = s.replace(/[^A-Z0-9+]/g, " ");
+        for (const [a,b] of ALIAS_MAP.entries()) {
+          const re = new RegExp(`\b${a}\b`, "g");
+          s = s.replace(re, b);
+        }
+        const tokens = s.split(/\s+/).filter(t => t && !DROP_WORDS.includes(t));
+        return tokens.join(" ").trim();
+      };
+
+      const channelVariants = (name="") => {
+        const n = norm(name);
+        const out = new Set([n]);
+        if (/^TSN\s*\d$/.test(n)) out.add("TSN");
+        if (/^SPORTSNET(\s*(\d+|ONE|EAST|WEST|ONTARIO|PACIFIC|360))?$/.test(n)) { out.add("SPORTSNET"); out.add("SN"); }
+        if (n.startsWith("FOX")) out.add("FOX");
+        if (n.startsWith("ESPN")) out.add("ESPN");
+        if (n.includes("ESPN+")) out.add("ESPN+");
+        if (n.startsWith("ABC")) out.add("ABC");
+        if (n.startsWith("NBC") && !n.includes("SPORTS")) out.add("NBC");
+        if (n.startsWith("CBS") && !n.includes("SPORTS")) out.add("CBS");
+        if (n.startsWith("CITY")) out.add("CITY");
+        if (n.startsWith("TVA")) out.add("TVA SPORTS");
+        if (n.includes("FDSN")) { out.add("BALLY"); out.add("BALLY SPORTS"); }
+        return Array.from(out);
+      };
+
+      const buildIptvIndex = (iptvList=[]) => {
+        const index = new Map();
+        for (const row of iptvList) {
+          const display = row.channel_name || row.name || "";
+          const key = norm(display);
+          if (!key) continue;
+          if (!index.has(key)) index.set(key, new Set());
+          index.get(key).add(display);
+          for (const base of channelVariants(display)) {
+            if (!index.has(base)) index.set(base, new Set());
+            index.get(base).add(display);
+          }
+        }
+        const plain = new Map();
+        for (const [k, vset] of index.entries()) plain.set(k, Array.from(vset));
+        return plain;
+      };
+
+      const matchIptvChannels = (channels = [], iptvIndex) => {
+        if (!iptvIndex) return [];
+        const results = new Set();
+        for (const ch of channels) {
+          const variants = channelVariants(ch);
+          for (const v of variants) {
+            const hits = iptvIndex.get(v);
+            if (hits) hits.forEach(h => results.add(h));
+          }
+          const key = norm(ch);
+          const direct = iptvIndex.get(key);
+          if (direct) direct.forEach(h => results.add(h));
+          if (/\bFDSN\b/i.test(ch)) {
+            const bHits = iptvIndex.get("BALLY SPORTS") || iptvIndex.get("BALLY");
+            if (bHits) bHits.forEach(h => results.add(h));
+          }
+        }
+        return Array.from(results);
+      };
+
+      // -------- Grouping / summarizing --------
+      const isLocalAffiliate = (name="") => {
+        const n = name.toUpperCase();
+        if (n.startsWith("FOX SPORTS")) return null; // RSNs handled separately
+        if (/^FOX\s+(\d+|[A-Z])/.test(n)) return "FOX";
+        if (/^ABC\s+(\d+|[A-Z])/.test(n)) return "ABC";
+        if (/^CBS\s+(\d+|[A-Z])/.test(n)) return "CBS";
+        if (/^NBC\s+(\d+|[A-Z])/.test(n)) return "NBC";
+        return null;
+      };
+      const isEspnPlusFeed = (name="") => /^(ESPN\+|ESPN PLUS)/i.test(name);
+      const isEspnPlayFeed = (name="") => /^ESPN\s*PLAY(\s*EVENTS)?/i.test(name);
+      // FOX SPORTS RSNs but excluding FS1/FS2/FOX SPORTS NETWORK
+      const isFoxSportsRSN = (name="") => /^FOX\s+SPORTS\s+(?!1\b)(?!2\b)(?!NETWORK\b)/i.test(name);
+
+      const summarizeMatches = (names=[]) => {
+        const out = {
+          espnPlus: [],
+          espnPlay: [],
+          locals: {FOX:[], ABC:[], CBS:[], NBC:[]},
+          foxSportsRsns: [],
+          others: []
+        };
+        for (const n of names) {
+          if (isEspnPlusFeed(n)) { out.espnPlus.push(n); continue; }
+          if (isEspnPlayFeed(n)) { out.espnPlay.push(n); continue; }
+          if (isFoxSportsRSN(n)) { out.foxSportsRsns.push(n); continue; }
+          const aff = isLocalAffiliate(n);
+          if (aff) { out.locals[aff].push(n); continue; }
+          out.others.push(n);
+        }
+        return out;
+      };
 
       const Chip = ({ children, title }) => (
         <span title={title}
@@ -35,15 +163,13 @@
         </span>
       );
 
-      const GameCard = ({ game, query }) => {
+      const GameCard = ({ game, query, iptvIndex }) => {
         const {
           league, time_local, away_team, home_team,
           tags, channels_all = [], home_channels, away_channels
         } = game;
 
-        const title = away_team && home_team
-          ? `${away_team} @ ${home_team}`
-          : game.raw_text || "";
+        const title = away_team && home_team ? `${away_team} @ ${home_team}` : game.raw_text || "";
 
         const Hi = ({ text }) => {
           if (!query) return text;
@@ -51,6 +177,60 @@
           if (idx === -1) return text;
           return (<>{text.slice(0, idx)}<mark class="bg-yellow-200 rounded px-0.5">{text.slice(idx, idx + query.length)}</mark>{text.slice(idx + query.length)}</>);
         };
+
+        const iptvMatchesRaw = React.useMemo(() => matchIptvChannels(channels_all, iptvIndex), [channels_all, iptvIndex]);
+        const iptv = React.useMemo(() => summarizeMatches(iptvMatchesRaw), [iptvMatchesRaw]);
+        const totalCount =
+          (iptv.espnPlus.length > 0 ? 1 : 0) +
+          (iptv.espnPlay.length > 0 ? 1 : 0) +
+          (iptv.foxSportsRsns.length > 0 ? 1 : 0) +
+          (iptv.locals.FOX.length > 0 ? 1 : 0) +
+          (iptv.locals.ABC.length > 0 ? 1 : 0) +
+          (iptv.locals.CBS.length > 0 ? 1 : 0) +
+          (iptv.locals.NBC.length > 0 ? 1 : 0) +
+          iptv.others.length;
+
+        const MatchesBlock = () => (
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            {iptv.espnPlus.length > 0 && <Chip title="ESPN+ multi-feed">ESPN+ (multiple live-event feeds)</Chip>}
+            {iptv.espnPlay.length > 0 && <Chip title="ESPN Play multi-feed">ESPN Play (multiple event feeds)</Chip>}
+            {iptv.foxSportsRsns.length > 0 && <Chip title="Many RSNs under FOX SPORTS">FOX SPORTS (RSNs ×{iptv.foxSportsRsns.length})</Chip>}
+            {iptv.locals.FOX.length > 0 && <Chip title="Many local affiliates">FOX (local affiliates ×{iptv.locals.FOX.length})</Chip>}
+            {iptv.locals.ABC.length > 0 && <Chip title="Many local affiliates">ABC (local affiliates ×{iptv.locals.ABC.length})</Chip>}
+            {iptv.locals.CBS.length > 0 && <Chip title="Many local affiliates">CBS (local affiliates ×{iptv.locals.CBS.length})</Chip>}
+            {iptv.locals.NBC.length > 0 && <Chip title="Many local affiliates">NBC (local affiliates ×{iptv.locals.NBC.length})</Chip>}
+            {iptv.others.map((c, i) => <Chip key={i} title="TREX IPTV">{c}</Chip>)}
+          </div>
+        );
+
+        const LocalsDrilldown = () => (
+          (iptv.locals.FOX.length + iptv.locals.ABC.length + iptv.locals.CBS.length + iptv.locals.NBC.length) > 0 ? (
+            <details class="mt-2 rounded-lg border border-gray-100 bg-gray-50 p-2">
+              <summary class="cursor-pointer text-xs text-gray-600">View individual local affiliates</summary>
+              <div class="mt-2 space-y-2">
+                {["FOX","ABC","CBS","NBC"].map(net => (
+                  iptv.locals[net].length > 0 && (
+                    <div class="flex flex-wrap gap-1.5" key={net}>
+                      <span class="text-xs font-semibold text-gray-500 w-full">{net}</span>
+                      {iptv.locals[net].map((c, i) => <Chip key={net+i}>{c}</Chip>)}
+                    </div>
+                  )
+                ))}
+              </div>
+            </details>
+          ) : null
+        );
+
+        const FoxSportsDrilldown = () => (
+          iptv.foxSportsRsns.length > 0 ? (
+            <details class="mt-2 rounded-lg border border-gray-100 bg-gray-50 p-2">
+              <summary class="cursor-pointer text-xs text-gray-600">View FOX SPORTS RSNs</summary>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                {iptv.foxSportsRsns.map((c, i) => <Chip key={i}>{c}</Chip>)}
+              </div>
+            </details>
+          ) : null
+        );
 
         return (
           <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
@@ -98,36 +278,66 @@
                 )}
               </div>
             )}
+
+            <div class="mt-3">
+              <div class="text-xs font-semibold text-gray-500 mb-1">Potential TREX IPTV channels</div>
+
+              {totalCount > 5 ? (
+                <details class="rounded-xl border border-gray-200 bg-white p-2 shadow-sm" open>
+                  <summary class="cursor-pointer text-sm">Show matches (≈ {totalCount})</summary>
+                  <MatchesBlock />
+                  <FoxSportsDrilldown />
+                  <LocalsDrilldown />
+                </details>
+              ) : (
+                <>
+                  <MatchesBlock />
+                  <FoxSportsDrilldown />
+                  <LocalsDrilldown />
+                </>
+              )}
+            </div>
           </div>
         );
       };
 
       const App = () => {
         const [url, setUrl] = React.useState(JSON_URL);
+        const [iptvUrl, setIptvUrl] = React.useState(IPTV_URL);
         const [data, setData] = React.useState([]);
         const [loading, setLoading] = React.useState(false);
         const [error, setError] = React.useState(null);
+        const [iptvIndex, setIptvIndex] = React.useState(null);
+
         const [league, setLeague] = React.useState(localStorage.getItem("smw_league") || "All");
         const [q, setQ] = React.useState("");
         const [sortMode, setSortMode] = React.useState(localStorage.getItem("smw_sortMode") || "seasonal");
 
-        const load = React.useCallback(async (src) => {
+        const loadJson = React.useCallback(async (src) => {
+          setLoading(true); setError(null);
           try {
-            setLoading(true);
-            setError(null);
             const sep = src.includes("?") ? "&" : "?";
             const res = await fetch(`${src}${sep}${cacheBuster()}`, { cache: "no-store" });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            if (!res.ok) throw new Error(`(games) HTTP ${res.status}`);
             const json = await res.json();
             setData(Array.isArray(json) ? json : []);
-          } catch (e) {
-            setError(e.message || "Failed to load");
-          } finally {
-            setLoading(false);
-          }
+          } catch (e) { setError(e.message || "Failed to load games JSON"); setData([]); }
+          finally { setLoading(false); }
         }, []);
 
-        React.useEffect(() => { load(url); }, [url, load]);
+        const loadIptv = React.useCallback(async (src) => {
+          try {
+            const sep = src.includes("?") ? "&" : "?";
+            const res = await fetch(`${src}${sep}${cacheBuster()}`, { cache: "no-store" });
+            if (!res.ok) throw new Error(`(iptv) HTTP ${res.status}`);
+            const json = await res.json();
+            const arr = Array.isArray(json) ? json : (Array.isArray(json.items) ? json.items : []);
+            setIptvIndex(buildIptvIndex(arr));
+          } catch (e) { console.warn("IPTV load error:", e); setIptvIndex(null); }
+        }, []);
+
+        React.useEffect(() => { loadJson(url); }, [url, loadJson]);
+        React.useEffect(() => { loadIptv(iptvUrl); }, [iptvUrl, loadIptv]);
 
         const leagues = React.useMemo(() => {
           const set = new Set();
@@ -149,19 +359,12 @@
             });
         }, [data, league, q]);
 
-        // seasonal league order based on month
         const month = new Date().getMonth() + 1;
         let leaguePriority = [];
-        if (month >= 1 && month <= 3) {
-          leaguePriority = ["NBA", "NHL", "NCAAB", "NFL", "Soccer", "Other"];
-        } else if (month >= 4 && month <= 6) {
-          leaguePriority = ["MLB", "NBA", "NHL", "Golf", "Tennis", "Soccer", "Other"];
-        } else if (month >= 7 && month <= 9) {
-          leaguePriority = ["MLB", "Soccer", "Golf", "Tennis", "NFL", "Other"];
-        } else {
-          leaguePriority = ["NFL", "College Football", "NCAAF", "MLB", "NBA", "NHL", "Other"];
-        }
-
+        if (month >= 1 && month <= 3) leaguePriority = ["NBA","NHL","NCAAB","NFL","Soccer","Other"];
+        else if (month >= 4 && month <= 6) leaguePriority = ["MLB","NBA","NHL","Golf","Tennis","Soccer","Other"];
+        else if (month >= 7 && month <= 9) leaguePriority = ["MLB","Soccer","Golf","Tennis","NFL","Other"];
+        else leaguePriority = ["NFL","College Football","NCAAF","MLB","NBA","NHL","Other"];
         const rank = (name) => {
           const n = (name || "").toUpperCase();
           const idx = leaguePriority.findIndex(l => n.includes(l.toUpperCase()));
@@ -175,10 +378,9 @@
             if (!map.has(k)) map.set(k, []);
             map.get(k).push(item);
           }
-
           const parseTime = (t) => {
             if (!t) return 999999;
-            const m = (t || "").match(/(\\d{1,2}):(\\d{2})\\s*(am|pm)/i);
+            const m = (t || "").match(/(\d{1,2}):(\d{2})\s*(am|pm)/i);
             if (!m) return 999999;
             let h = parseInt(m[1], 10);
             const mm = parseInt(m[2], 10);
@@ -187,28 +389,10 @@
             if (ampm === "am" && h === 12) h = 0;
             return h * 100 + mm;
           };
-
-          for (const [k, arr] of map) {
-            arr.sort((a, b) => parseTime(a.time_local) - parseTime(b.time_local));
-          }
-
-          if (sortMode === "alpha") {
-            return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-          } else {
-            return Array.from(map.entries()).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
-          }
+          for (const [k, arr] of map) arr.sort((a, b) => parseTime(a.time_local) - parseTime(b.time_local));
+          if (sortMode === "alpha") return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+          return Array.from(map.entries()).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
         }, [filtered, sortMode]);
-
-        const onSaveUrl = () => {
-          localStorage.setItem("smw_json_url", url);
-          load(url);
-        };
-
-        const onLeagueChange = (e) => {
-          const val = e.target.value;
-          setLeague(val);
-          localStorage.setItem("smw_league", val);
-        };
 
         const onToggleSort = () => {
           const newMode = sortMode === "seasonal" ? "alpha" : "seasonal";
@@ -216,11 +400,20 @@
           localStorage.setItem("smw_sortMode", newMode);
         };
 
+        const onSaveSources = () => {
+          localStorage.setItem("smw_json_url", url);
+          localStorage.setItem("smw_iptv_url", iptvUrl);
+          loadJson(url); loadIptv(iptvUrl);
+        };
+
         return (
           <div class="mx-auto max-w-screen-md px-3 py-4 sm:py-6">
             <header class="mb-4 sm:mb-6">
               <h1 class="text-2xl font-bold tracking-tight">Sports on TV Today — All Channels</h1>
-              <p class="mt-1 text-sm text-gray-600">Daily list of games with every channel/stream we can find.</p>
+              <p class="mt-1 text-sm text-gray-600">
+                Daily list of games with every channel/stream we can find.
+                Shows a possible match to your TREX IPTV lineup when available.
+              </p>
             </header>
 
             <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -232,7 +425,7 @@
               </div>
               <div>
                 <label class="block text-xs font-medium text-gray-600 mb-1">League</label>
-                <select value={league} onChange={onLeagueChange}
+                <select value={league} onChange={(e)=>{setLeague(e.target.value); localStorage.setItem("smw_league", e.target.value);}}
                         class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500">
                   {leagues.map(l => <option key={l} value={l}>{l}</option>)}
                 </select>
@@ -244,14 +437,28 @@
                       class="rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-blue-700">
                 Sort: {sortMode === "seasonal" ? "Seasonal Popularity" : "Alphabetical"}
               </button>
-              <details class="rounded-xl border border-gray-200 bg-white p-2 text-sm shadow-sm">
-                <summary class="cursor-pointer font-medium">Data source</summary>
-                <div class="mt-2 space-y-2 text-gray-700">
-                  <input type="url" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
-                         value={url} onChange={(e) => setUrl(e.target.value)} placeholder="./sportsmediawatch_tv_today.json"/>
-                  <button onClick={onSaveUrl}
-                          class="rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-blue-700">Save</button>
-                  <p class="text-xs text-gray-500">Auto appends a daily cache-buster for freshness.</p>
+              <details class="rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm w-full sm:w-auto">
+                <summary class="cursor-pointer font-medium">Data sources</summary>
+                <div class="mt-2 space-y-3 text-gray-700">
+                  <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Games JSON URL</label>
+                    <input type="url" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
+                          value={url} onChange={(e) => setUrl(e.target.value)} placeholder="./sportsmediawatch_tv_today.json"/>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">TREX IPTV Channels JSON URL</label>
+                    <input type="url" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
+                          value={iptvUrl} onChange={(e) => setIptvUrl(e.target.value)} placeholder="./IPTVChannels.json"/>
+                    <p class="mt-1 text-xs text-gray-500">
+                      Expected: array of objects with a <code>channel_name</code> field.
+                    </p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onClick={onSaveSources}
+                            class="rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-blue-700">Save & Reload</button>
+                    <button onClick={()=>{localStorage.removeItem("smw_json_url"); localStorage.removeItem("smw_iptv_url"); location.reload();}}
+                            class="rounded-xl bg-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-800 shadow hover:bg-gray-300">Reset</button>
+                  </div>
                 </div>
               </details>
             </div>
@@ -267,14 +474,14 @@
                 <section key={section} class="space-y-3">
                   <h2 class="text-base font-semibold text-gray-700">{section}</h2>
                   <div class="grid grid-cols-1 gap-3">
-                    {items.map((g, idx) => <GameCard key={idx} game={g} query={q} />)}
+                    {items.map((g, idx) => <GameCard key={idx} game={g} query={q} iptvIndex={iptvIndex} />)}
                   </div>
                 </section>
               ))}
             </div>
 
             <footer class="mt-10 text-center text-xs text-gray-500">
-              Built as a static React page. Toggle sorting for seasonal or alphabetical view.
+              Static React page. Seasonal/alpha sorting; TREX IPTV matching with grouping for locals, FOX SPORTS RSNs & ESPN Play.
             </footer>
           </div>
         );
