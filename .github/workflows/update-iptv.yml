@@ -1,0 +1,67 @@
+name: Update IPTV Channels JSON (monthly)
+
+on:
+  schedule:
+    # 8:15 AM Eastern with DST handling:
+    # Mar–Nov (EDT): 12:15 UTC on the 1st
+    - cron: '15 12 1 3-11 *'
+    # Dec–Feb (EST): 13:15 UTC on the 1st
+    - cron: '15 13 1 12,1,2 *'
+  workflow_dispatch:
+
+jobs:
+  update-iptv:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/New_York
+      # Adjust these if your filenames/paths differ:
+      SCRAPER: iptv_scraper.py
+      OUTPUT: IPTVChannels.json
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f iptv_requirements.txt ]; then
+            pip install -r iptv_requirements.txt
+          elif [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install requests
+          fi
+
+      - name: Run IPTV scraper
+        run: |
+          echo "Running $SCRAPER ..."
+          python "$SCRAPER"
+
+      - name: Commit and push JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if [[ $(git status --porcelain "$OUTPUT") ]]; then
+            git add "$OUTPUT"
+            git commit -m "Auto-update $OUTPUT (monthly)"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
+          publish_branch: gh-pages
+
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
