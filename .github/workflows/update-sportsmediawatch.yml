@@ -15,7 +15,7 @@ jobs:
     env:
       TZ: America/New_York
       # Adjust these if your filenames/paths differ:
-      SCRAPER: smw_tv_today.py
+      SCRAPER: scraper.py
       OUTPUT: sportsmediawatch_tv_today.json
     steps:
       - name: Checkout repo
