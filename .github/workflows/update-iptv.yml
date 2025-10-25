@@ -15,7 +15,7 @@ jobs:
     env:
       TZ: America/New_York
       # Adjust these if your filenames/paths differ:
-      SCRAPER: iptv_scraper.py
+      SCRAPER: scrape_iptv_channels.py
       OUTPUT: IPTVChannels.json
     steps:
       - name: Checkout repo
