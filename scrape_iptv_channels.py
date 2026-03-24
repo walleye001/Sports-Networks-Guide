@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from datetime import datetime
 
@@ -35,7 +36,6 @@ def is_valid_name(name: str) -> bool:
     name = name.strip()
     if not name or len(name) <= 1:
         return False
-    # drop single letters and obvious category words
     if re.fullmatch(r"[A-Za-z]", name):
         return False
     if name.upper() in STOPWORDS:
@@ -45,10 +45,6 @@ def is_valid_name(name: str) -> bool:
     return True
 
 def parse_text_fragments(soup: BeautifulSoup):
-    """
-    The site markup sometimes appears as generic spans (view-source style).
-    To be robust, scan all text fragments for 'US| ...' or 'CA| ...' lines.
-    """
     for txt in soup.stripped_strings:
         if BANNER_RE.match(txt):
             continue
@@ -60,14 +56,42 @@ def parse_text_fragments(soup: BeautifulSoup):
             continue
         yield "US" if cc in ("US", "USA") else "CA", name
 
+def fetch_html(url: str) -> str:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.google.com/"
+    }
+
+    # First attempt with requests + retries
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=headers, timeout=30)
+            if r.status_code == 200:
+                return r.text
+            if r.status_code == 403:
+                break
+        except requests.RequestException:
+            pass
+        time.sleep(2)
+
+    # Fallback to cloudscraper if blocked
+    try:
+        import cloudscraper
+        scraper = cloudscraper.create_scraper()
+        r = scraper.get(url, headers=headers, timeout=30)
+        r.raise_for_status()
+        return r.text
+    except Exception as e:
+        raise RuntimeError(f"Failed to fetch page after retries and cloudscraper fallback: {e}")
+
 def scrape(input_file: Path | None, out_file: Path):
     if input_file:
         html = input_file.read_text(encoding="utf-8", errors="ignore")
         page_url = f"file://{input_file.resolve()}"
     else:
-        r = requests.get(SOURCE_URL, timeout=30)
-        r.raise_for_status()
-        html = r.text
+        html = fetch_html(SOURCE_URL)
         page_url = SOURCE_URL
 
     soup = BeautifulSoup(html, "html.parser")
@@ -81,7 +105,6 @@ def scrape(input_file: Path | None, out_file: Path):
             "scraped_at": datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
         })
 
-    # Dedupe
     seen = set()
     out = []
     for r in rows:
@@ -93,7 +116,7 @@ def scrape(input_file: Path | None, out_file: Path):
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"✅ Saved {len(out)} channels to {out_file}")
+    print(f"Saved {len(out)} channels to {out_file}")
 
 def main():
     p = argparse.ArgumentParser(description="Scrape US/CA channels (prefix-based) to IPTVChannels.json")
