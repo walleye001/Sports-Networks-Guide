@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # 👈 MUST be here (top-level, no indentation under jobs)
+  contents: write
 
 jobs:
   update-json:
