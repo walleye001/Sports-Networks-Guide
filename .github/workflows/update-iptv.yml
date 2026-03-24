@@ -2,21 +2,21 @@ name: Update IPTV Channels JSON (monthly)
 
 on:
   schedule:
-    # 8:15 AM Eastern with DST handling:
-    # Mar–Nov (EDT): 12:15 UTC on the 1st
     - cron: '15 12 1 3-11 *'
-    # Dec–Feb (EST): 13:15 UTC on the 1st
     - cron: '15 13 1 12,1,2 *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   update-iptv:
     runs-on: ubuntu-latest
     env:
       TZ: America/New_York
-      # Adjust these if your filenames/paths differ:
       SCRAPER: scrape_iptv_channels.py
       OUTPUT: IPTVChannels.json
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -46,7 +46,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-
           if [[ $(git status --porcelain "$OUTPUT") ]]; then
             git add "$OUTPUT"
             git commit -m "Auto-update $OUTPUT (monthly)"
@@ -62,6 +61,6 @@ jobs:
           publish_dir: .
           publish_branch: gh-pages
 
-    concurrency:
-      group: gh-pages-deploy
-      cancel-in-progress: false
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
