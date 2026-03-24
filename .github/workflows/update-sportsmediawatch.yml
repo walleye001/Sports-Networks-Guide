@@ -2,24 +2,21 @@ name: Update SportsMediaWatch JSON (daily)
 
 on:
   schedule:
-    # 8:00 AM Eastern with DST handling:
-    # Mar–Nov (EDT): 12:00 UTC
     - cron: '0 12 * 3-11 *'
-    # Dec–Feb (EST): 13:00 UTC
     - cron: '0 13 * 12,1,2 *'
   workflow_dispatch:
 
-  permissions:
-  contents: write
+permissions:
+  contents: write   # 👈 MUST be here (top-level, no indentation under jobs)
 
 jobs:
   update-json:
     runs-on: ubuntu-latest
     env:
       TZ: America/New_York
-      # Adjust these if your filenames/paths differ:
       SCRAPER: scraper.py
       OUTPUT: sportsmediawatch_tv_today.json
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -47,7 +44,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-
           if [[ $(git status --porcelain "$OUTPUT") ]]; then
             git add "$OUTPUT"
             git commit -m "Auto-update $OUTPUT (daily)"
@@ -63,6 +59,6 @@ jobs:
           publish_dir: .
           publish_branch: gh-pages
 
-    concurrency:
-      group: gh-pages-deploy
-      cancel-in-progress: false
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
