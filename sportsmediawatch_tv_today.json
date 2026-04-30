@@ -2,76 +2,50 @@
   {
     "league": "NBA",
     "time_local": "7:00 pm",
-    "away_team": "Eastern Conference Quarterfinal: 8Orlando Magic",
-    "home_team": "1Detroit Pistons",
+    "away_team": "Eastern Conference Quarterfinal: 3New York Knicks",
+    "home_team": "6Atlanta Hawks",
     "tags": [
-      "Game 5"
-    ],
-    "channels_all": [
-      "Prime Video | TSN1/3/4"
-    ],
-    "raw_text": "7:00 pm - Eastern Conference Quarterfinal: 8Orlando Magic vs. 1Detroit Pistons"
-  },
-  {
-    "league": "NBA",
-    "time_local": "7:30 pm",
-    "away_team": "Eastern Conference Quarterfinal: 5Toronto Raptors",
-    "home_team": "4Cleveland Cavaliers",
-    "tags": [
-      "Game 5"
+      "Game 6"
     ],
     "channels_all": [
       "ESPN",
-      "ESPN Unlimited | SN1",
-      "SN+"
+      "ESPN Unlimited"
     ],
-    "raw_text": "7:30 pm - Eastern Conference Quarterfinal: 5Toronto Raptors vs. 4Cleveland Cavaliers"
+    "raw_text": "7:00 pm - Eastern Conference Quarterfinal: 3New York Knicks vs. 6Atlanta Hawks"
   },
   {
     "league": "NBA",
-    "time_local": "10:00 pm",
-    "away_team": "Western Conference Quarterfinal: 5Houston Rockets",
-    "home_team": "4Los Angeles Lakers",
+    "time_local": "8:00 pm",
+    "away_team": "Eastern Conference Quarterfinal: 2Boston Celtics",
+    "home_team": "7Philadelphia 76ers",
     "tags": [
-      "Game 5"
+      "Game 6"
+    ],
+    "channels_all": [
+      "Peacock",
+      "NBCSN"
+    ],
+    "raw_text": "8:00 pm - Eastern Conference Quarterfinal: 2Boston Celtics vs. 7Philadelphia 76ers"
+  },
+  {
+    "league": "NBA",
+    "time_local": "9:30 pm",
+    "away_team": "Western Conference Quarterfinal: 3Denver Nuggets",
+    "home_team": "6Minnesota Timberwolves",
+    "tags": [
+      "Game 6"
     ],
     "channels_all": [
       "ESPN",
-      "ESPN Unlimited | TSN3/4"
+      "ESPN Unlimited"
     ],
-    "raw_text": "10:00 pm - Western Conference Quarterfinal: 5Houston Rockets vs. 4Los Angeles Lakers"
-  },
-  {
-    "league": "NHL",
-    "time_local": "7:00 pm",
-    "away_team": "Eastern Conference Quarterfinal: 3Montreal Canadiens",
-    "home_team": "2Tampa Bay Lightning",
-    "tags": [
-      "Game 5"
-    ],
-    "channels_all": [
-      "ESPN2",
-      "ESPN Unlimited |",
-      "The Spot | CBC",
-      "SN",
-      "TVAS",
-      "SN+",
-      "TVAS+"
-    ],
-    "raw_text": "7:00 pm - Eastern Conference Quarterfinal: 3Montreal Canadiens vs. 2Tampa Bay Lightning",
-    "home_channels": [
-      "The Spot | CBC",
-      "SN",
-      "TVAS",
-      "SN+",
-      "TVAS+"
-    ]
+    "raw_text": "9:30 pm - Western Conference Quarterfinal: 3Denver Nuggets vs. 6Minnesota Timberwolves"
   },
   {
     "league": "NHL",
     "time_local": "7:30 pm",
-    "away_team": "Eastern Conference Quarterfinal: 2Pittsburgh Penguins",
-    "home_team": "3Philadelphia Flyers",
+    "away_team": "Western Conference Quarterfinal: 2Dallas Stars",
+    "home_team": "3Minnesota Wild",
     "tags": [
       "Game 6"
     ],
@@ -79,18 +53,22 @@
       "TNT",
       "truTV",
       "HBO Max |",
-      "SN-PIT |",
-      "NBCSP | SN360",
+      "Victory+ |",
+      "FDSNNO",
+      "FDSNWI | SN360",
+      "SNE",
       "TVAS",
       "SN+",
       "TVAS+"
     ],
-    "raw_text": "7:30 pm - Eastern Conference Quarterfinal: 2Pittsburgh Penguins vs. 3Philadelphia Flyers",
+    "raw_text": "7:30 pm - Western Conference Quarterfinal: 2Dallas Stars vs. 3Minnesota Wild",
     "away_channels": [
-      "SN-PIT |"
+      "Victory+ |"
     ],
     "home_channels": [
-      "NBCSP | SN360",
+      "FDSNNO",
+      "FDSNWI | SN360",
+      "SNE",
       "TVAS",
       "SN+",
       "TVAS+"
@@ -99,28 +77,28 @@
   {
     "league": "NHL",
     "time_local": "10:00 pm",
-    "away_team": "Western Conference Quarterfinal: 4Utah Mammoth",
-    "home_team": "1Vegas Golden Knights",
+    "away_team": "Western Conference Quarterfinal: 2Edmonton Oilers",
+    "home_team": "3Anaheim Ducks",
     "tags": [
-      "Game 5"
+      "Game 6"
     ],
     "channels_all": [
       "TNT",
       "truTV",
       "HBO Max |",
-      "Utah16 |",
-      "SCRIPPS | SN",
+      "Victory+",
+      "KCOP-13 | CBC",
+      "SN",
       "SN360",
       "TVAS",
       "SN+",
       "TVAS+"
     ],
-    "raw_text": "10:00 pm - Western Conference Quarterfinal: 4Utah Mammoth vs. 1Vegas Golden Knights",
-    "away_channels": [
-      "Utah16 |"
-    ],
+    "raw_text": "10:00 pm - Western Conference Quarterfinal: 2Edmonton Oilers vs. 3Anaheim Ducks",
     "home_channels": [
-      "SCRIPPS | SN",
+      "Victory+",
+      "KCOP-13 | CBC",
+      "SN",
       "SN360",
       "TVAS",
       "SN+",
@@ -129,135 +107,24 @@
   },
   {
     "league": "MLB",
-    "time_local": "1:10 pm",
-    "away_team": "Los Angeles Angels",
-    "home_team": "Chicago White Sox",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "FDSN W |",
-      "CHSN"
-    ],
-    "raw_text": "1:10 pm - Los Angeles Angels vs. Chicago White Sox",
-    "away_channels": [
-      "FDSN W |"
-    ],
-    "home_channels": [
-      "CHSN"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "1:10 pm",
-    "away_team": "Tampa Bay Rays",
-    "home_team": "Cleveland Guardians",
+    "time_local": "12:15 pm",
+    "away_team": "Detroit Tigers",
+    "home_team": "Atlanta Braves",
     "tags": null,
     "channels_all": [
       "MLBN",
       "MLB.TV",
       "MLB Extra Innings |",
-      "Rays.TV |"
+      "DSN |"
     ],
-    "raw_text": "1:10 pm - Tampa Bay Rays vs. Cleveland Guardians",
+    "raw_text": "12:15 pm - Detroit Tigers vs. Atlanta Braves",
     "away_channels": [
-      "Rays.TV |"
+      "DSN |"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "1:40 pm",
-    "away_team": "Seattle Mariners",
-    "home_team": "Minnesota Twins",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "Mariners.TV |"
-    ],
-    "raw_text": "1:40 pm - Seattle Mariners vs. Minnesota Twins",
-    "away_channels": [
-      "Mariners.TV |"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "2:35 pm",
-    "away_team": "New York Yankees",
-    "home_team": "Texas Rangers",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "YES |",
-      "RSN"
-    ],
-    "raw_text": "2:35 pm - New York Yankees vs. Texas Rangers",
-    "away_channels": [
-      "YES |"
-    ],
-    "home_channels": [
-      "RSN"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "3:07 pm",
-    "away_team": "Boston Red Sox",
-    "home_team": "Toronto Blue Jays",
-    "tags": null,
-    "channels_all": [
-      "ESPN Unlimited GOTD",
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "NESN | SN",
-      "SN+"
-    ],
-    "raw_text": "3:07 pm - Boston Red Sox vs. Toronto Blue Jays",
-    "away_channels": [
-      "NESN | SN",
-      "SN+"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "3:10 pm",
-    "away_team": "Miami Marlins",
-    "home_team": "Los Angeles Dodgers",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "Marlins.TV |",
-      "SNLA"
-    ],
-    "raw_text": "3:10 pm - Miami Marlins vs. Los Angeles Dodgers",
-    "away_channels": [
-      "Marlins.TV |"
-    ],
-    "home_channels": [
-      "SNLA"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "4:10 pm",
-    "away_team": "Chicago Cubs",
-    "home_team": "San Diego Padres",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "MARQ |"
-    ],
-    "raw_text": "4:10 pm - Chicago Cubs vs. San Diego Padres",
-    "away_channels": [
-      "MARQ |"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "6:35 pm",
+    "time_local": "12:35 pm",
     "away_team": "Houston Astros",
     "home_team": "Baltimore Orioles",
     "tags": null,
@@ -267,7 +134,7 @@
       "SCHN |",
       "MASN | SN+"
     ],
-    "raw_text": "6:35 pm - Houston Astros vs. Baltimore Orioles",
+    "raw_text": "12:35 pm - Houston Astros vs. Baltimore Orioles",
     "away_channels": [
       "SCHN |"
     ],
@@ -277,44 +144,29 @@
   },
   {
     "league": "MLB",
-    "time_local": "6:40 pm",
-    "away_team": "Colorado Rockies",
-    "home_team": "Cincinnati Reds",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "Rockies.TV |"
-    ],
-    "raw_text": "6:40 pm - Colorado Rockies vs. Cincinnati Reds",
-    "away_channels": [
-      "Rockies.TV |"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "6:40 pm",
+    "time_local": "12:35 pm",
     "away_team": "San Francisco Giants",
     "home_team": "Philadelphia Phillies",
-    "tags": null,
+    "tags": [
+      "DH Game 1"
+    ],
     "channels_all": [
-      "MLBN Showcase",
       "MLB.TV",
       "MLB Extra Innings |",
       "NBCSBA |",
-      "NBCSP+"
+      "WCAU-NBC10"
     ],
-    "raw_text": "6:40 pm - San Francisco Giants vs. Philadelphia Phillies",
+    "raw_text": "12:35 pm - San Francisco Giants vs. Philadelphia Phillies",
     "away_channels": [
       "NBCSBA |"
     ],
     "home_channels": [
-      "NBCSP+"
+      "WCAU-NBC10"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "6:40 pm",
+    "time_local": "12:35 pm",
     "away_team": "St. Louis Cardinals",
     "home_team": "Pittsburgh Pirates",
     "tags": null,
@@ -322,19 +174,36 @@
       "MLB.TV",
       "MLB Extra Innings |",
       "Cardinals.TV |",
-      "SNP+"
+      "SNP"
     ],
-    "raw_text": "6:40 pm - St. Louis Cardinals vs. Pittsburgh Pirates",
+    "raw_text": "12:35 pm - St. Louis Cardinals vs. Pittsburgh Pirates",
     "away_channels": [
       "Cardinals.TV |"
     ],
     "home_channels": [
-      "SNP+"
+      "SNP"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "7:10 pm",
+    "time_local": "12:40 pm",
+    "away_team": "Colorado Rockies",
+    "home_team": "Cincinnati Reds",
+    "tags": null,
+    "channels_all": [
+      "ESPN Unlimited GOTD",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Rockies.TV |"
+    ],
+    "raw_text": "12:40 pm - Colorado Rockies vs. Cincinnati Reds",
+    "away_channels": [
+      "Rockies.TV |"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "1:10 pm",
     "away_team": "Washington Nationals",
     "home_team": "New York Mets",
     "tags": null,
@@ -344,7 +213,7 @@
       "Nationals.TV |",
       "SNY"
     ],
-    "raw_text": "7:10 pm - Washington Nationals vs. New York Mets",
+    "raw_text": "1:10 pm - Washington Nationals vs. New York Mets",
     "away_channels": [
       "Nationals.TV |"
     ],
@@ -354,46 +223,23 @@
   },
   {
     "league": "MLB",
-    "time_local": "7:15 pm",
-    "away_team": "Detroit Tigers",
-    "home_team": "Atlanta Braves",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "DSN |",
-      "BravesVision | TSN5",
-      "RDS2"
-    ],
-    "raw_text": "7:15 pm - Detroit Tigers vs. Atlanta Braves",
-    "away_channels": [
-      "DSN |"
-    ],
-    "home_channels": [
-      "BravesVision | TSN5",
-      "RDS2"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "7:40 pm",
+    "time_local": "1:40 pm",
     "away_team": "Arizona Diamondbacks",
     "home_team": "Milwaukee Brewers",
     "tags": null,
     "channels_all": [
-      "Peacock GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "DBacks.TV |"
     ],
-    "raw_text": "7:40 pm - Arizona Diamondbacks vs. Milwaukee Brewers",
+    "raw_text": "1:40 pm - Arizona Diamondbacks vs. Milwaukee Brewers",
     "away_channels": [
       "DBacks.TV |"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "9:40 pm",
+    "time_local": "3:05 pm",
     "away_team": "Kansas City Royals",
     "home_team": "Athletics",
     "tags": null,
@@ -404,7 +250,7 @@
       "Royals.TV |",
       "NBCSCA"
     ],
-    "raw_text": "9:40 pm - Kansas City Royals vs. Athletics",
+    "raw_text": "3:05 pm - Kansas City Royals vs. Athletics",
     "away_channels": [
       "Royals.TV |"
     ],
@@ -413,48 +259,117 @@
     ]
   },
   {
-    "league": "WNBA",
-    "time_local": "7:00 pm",
-    "away_team": "Atlanta Dream",
-    "home_team": "Chicago Sky",
+    "league": "MLB",
+    "time_local": "4:05 pm",
+    "away_team": "Houston Astros",
+    "home_team": "Baltimore Orioles",
     "tags": null,
     "channels_all": [
-      "WNBA League Pass"
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "SCHN |",
+      "MASN | SN+"
     ],
-    "raw_text": "7:00 pm - Atlanta Dream vs. Chicago Sky"
+    "raw_text": "4:05 pm - Houston Astros vs. Baltimore Orioles",
+    "away_channels": [
+      "SCHN |"
+    ],
+    "home_channels": [
+      "MASN | SN+"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "5:35 pm",
+    "away_team": "San Francisco Giants",
+    "home_team": "Philadelphia Phillies",
+    "tags": null,
+    "channels_all": [
+      "MLBN Showcase",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "NBCSBA |",
+      "NBCSP+"
+    ],
+    "raw_text": "5:35 pm - San Francisco Giants vs. Philadelphia Phillies",
+    "away_channels": [
+      "NBCSBA |"
+    ],
+    "home_channels": [
+      "NBCSP+"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "7:40 pm",
+    "away_team": "Toronto Blue Jays",
+    "home_team": "Minnesota Twins",
+    "tags": null,
+    "channels_all": [
+      "Peacock GOTD",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Twins.TV | SN1",
+      "SN+"
+    ],
+    "raw_text": "7:40 pm - Toronto Blue Jays vs. Minnesota Twins",
+    "home_channels": [
+      "Twins.TV | SN1",
+      "SN+"
+    ]
   },
   {
     "league": "WNBA",
     "time_local": "7:00 pm",
-    "away_team": "Connecticut Sun",
-    "home_team": "Toronto Tempo",
+    "away_team": "Dallas Wings",
+    "home_team": "Indiana Fever",
     "tags": null,
     "channels_all": [
-      "WNBA League Pass"
+      "ION"
     ],
-    "raw_text": "7:00 pm - Connecticut Sun vs. Toronto Tempo"
+    "raw_text": "7:00 pm - Dallas Wings vs. Indiana Fever"
   },
   {
-    "league": "WNBA",
-    "time_local": "10:00 pm",
-    "away_team": "Japan National Team",
-    "home_team": "Phoenix Mercury",
+    "league": "PGAT",
+    "time_local": "8:30 am",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
-      "WNBA League Pass"
+      "Miami",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited",
+      "Disney+"
     ],
-    "raw_text": "10:00 pm - Japan National Team vs. Phoenix Mercury"
+    "raw_text": "8:30 am - Cadillac Championship: First Round"
   },
   {
-    "league": "WNBA",
-    "time_local": "10:00 pm",
-    "away_team": "Portland Fire",
-    "home_team": "Seattle Storm",
+    "league": "PGAT",
+    "time_local": "9:15 am",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
-      "WNBA League Pass"
+      "Miami",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 pm - Portland Fire vs. Seattle Storm"
+    "raw_text": "9:15 am - Cadillac Championship: First Round"
+  },
+  {
+    "league": "PGAT",
+    "time_local": "3:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Miami",
+      "FL",
+      "Golf Channel"
+    ],
+    "raw_text": "3:00 pm - Cadillac Championship: First Round"
   },
   {
     "league": "TENN",
@@ -463,630 +378,1343 @@
     "home_team": "",
     "tags": null,
     "channels_all": [],
-    "raw_text": "7:00 am - Madrid Open: Women's Singles and Doubles Quarterfinals, Men's Singles Quarterfinals & Men's Doubles Second Round"
+    "raw_text": "7:00 am - Madrid Open: Women's Singles Semifinals & Men's Singles and Doubles Quarterfinals"
   },
   {
-    "league": "MISCGOLF",
-    "time_local": "11:00 am",
+    "league": "TENN",
+    "time_local": "10:00 am",
+    "away_team": "Madrid Open: Hailey Baptiste",
+    "home_team": "8Mirra Andreeva",
+    "tags": [
+      "Women's Semifinal"
+    ],
+    "channels_all": [],
+    "raw_text": "10:00 am - Madrid Open: Hailey Baptiste vs. 8Mirra Andreeva"
+  },
+  {
+    "league": "LPGA",
+    "time_local": "10:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
-      "Madison",
-      "MS",
+      "Golf Channel"
+    ],
+    "raw_text": "10:00 am - First Round"
+  },
+  {
+    "league": "LPGA",
+    "time_local": "12:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "12:00 pm - First Round"
+  },
+  {
+    "league": "MISCGOLF",
+    "time_local": "8:50 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Texarkana",
+      "AR",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "11:00 am - Sun Belt Men's Golf Championship: Third Round"
+    "raw_text": "8:50 am - Conference USA Men's Golf Championship: Semifinal"
+  },
+  {
+    "league": "MISCGOLF",
+    "time_local": "10:00 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "10:00 am - Sun Belt Men's Golf Championship: Semifinal Match-Play"
+  },
+  {
+    "league": "MISCGOLF",
+    "time_local": "12:30 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:30 pm - CUSA Men's Golf Championship: Final"
+  },
+  {
+    "league": "MISCGOLF",
+    "time_local": "2:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "2:00 pm - Sun Belt Men's Golf Championship: Championship Match-Play"
   },
   {
     "league": "BSBL",
+    "time_local": "12:30 am",
+    "away_team": "Hawai'i-Hilo",
+    "home_team": "Hawai'i",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:30 am - Hawai'i-Hilo vs. Hawai'i"
+  },
+  {
+    "league": "BSBL",
+    "time_local": "7:00 pm",
+    "away_team": "Vanderbilt",
+    "home_team": "13Alabama",
+    "tags": null,
+    "channels_all": [
+      "ESPN2",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "7:00 pm - Vanderbilt vs. 13Alabama"
+  },
+  {
+    "league": "BSBL",
+    "time_local": "7:00 pm",
+    "away_team": "Louisville",
+    "home_team": "Wake Forest",
+    "tags": null,
+    "channels_all": [
+      "ACCNX",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "7:00 pm - Louisville vs. Wake Forest"
+  },
+  {
+    "league": "BSBL",
+    "time_local": "8:00 pm",
+    "away_team": "Utah",
+    "home_team": "BYU",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Utah vs. BYU"
+  },
+  {
+    "league": "BSBL",
+    "time_local": "9:00 pm",
+    "away_team": "San Diego",
+    "home_team": "Portland",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - San Diego vs. Portland"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "12:00 pm",
+    "away_team": "Southland Softball Tournament: Lamar",
+    "home_team": "Incarnate Word",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:00 pm - Southland Softball Tournament: Lamar vs. Incarnate Word"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "12:00 pm",
+    "away_team": "Southland Softball Tournament: Stephen F. Austin",
+    "home_team": "McNeese",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:00 pm - Southland Softball Tournament: Stephen F. Austin vs. McNeese"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "TBD",
+    "away_team": "Lipscomb",
+    "home_team": "Central Arkansas",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "TBD - Lipscomb vs. Central Arkansas"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "2:00 pm",
+    "away_team": "Charleston",
+    "home_team": "Towson",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "2:00 pm - Charleston vs. Towson"
+  },
+  {
+    "league": "SFBL",
     "time_local": "3:00 pm",
-    "away_team": "Manhattan",
-    "home_team": "Navy",
+    "away_team": "Drexel",
+    "home_team": "Stony Brook",
     "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "3:00 pm - Manhattan vs. Navy"
+    "channels_all": [],
+    "raw_text": "3:00 pm - Drexel vs. Stony Brook"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "3:00 pm",
-    "away_team": "Merrimack",
-    "home_team": "Dartmouth",
+    "away_team": "Southland Softball Tournament: Northwestern State",
+    "home_team": "Nicholls",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "3:00 pm - Merrimack vs. Dartmouth"
+    "raw_text": "3:00 pm - Southland Softball Tournament: Northwestern State vs. Nicholls"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "3:00 pm",
-    "away_team": "Morehead State",
-    "home_team": "Bellarmine",
+    "away_team": "Southland Softball Tournament: Texas A&M-Corpus Christi",
+    "home_team": "Southeastern Louisiana",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "3:00 pm - Morehead State vs. Bellarmine"
+    "raw_text": "3:00 pm - Southland Softball Tournament: Texas A&M-Corpus Christi vs. Southeastern Louisiana"
   },
   {
-    "league": "BSBL",
-    "time_local": "3:00 pm",
-    "away_team": "Saint Peter's",
-    "home_team": "Lafayette",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "3:00 pm - Saint Peter's vs. Lafayette"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "3:00 pm",
-    "away_team": "Siena",
-    "home_team": "Princeton",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "3:00 pm - Siena vs. Princeton"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "3:30 pm",
-    "away_team": "Army",
-    "home_team": "Columbia",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "3:30 pm - Army vs. Columbia"
-  },
-  {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "4:00 pm",
-    "away_team": "Lehigh",
-    "home_team": "Seton Hall",
+    "away_team": "Elon",
+    "home_team": "North Carolina A&T",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "4:00 pm - Elon vs. North Carolina A&T"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "5:00 pm",
+    "away_team": "Monmouth",
+    "home_team": "Hofstra",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "5:00 pm - Monmouth vs. Hofstra"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "5:00 pm",
+    "away_team": "Lipscomb",
+    "home_team": "Central Arkansas",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "4:00 pm - Lehigh vs. Seton Hall"
+    "raw_text": "5:00 pm - Lipscomb vs. Central Arkansas"
   },
   {
-    "league": "BSBL",
-    "time_local": "4:00 pm",
-    "away_team": "Northwestern State",
-    "home_team": "24Arkansas",
+    "league": "SFBL",
+    "time_local": "5:00 pm",
+    "away_team": "Liberty",
+    "home_team": "Kennesaw State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:00 pm - Liberty vs. Kennesaw State"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "5:00 pm",
+    "away_team": "Western Kentucky",
+    "home_team": "Delaware",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:00 pm - Western Kentucky vs. Delaware"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "6:00 pm",
+    "away_team": "Campbell",
+    "home_team": "UNC Wilmington",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "6:00 pm - Campbell vs. UNC Wilmington"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "6:00 pm",
+    "away_team": "8Florida",
+    "home_team": "12Georgia",
     "tags": null,
     "channels_all": [
       "SECN+",
       "ESPN Unlimited"
     ],
-    "raw_text": "4:00 pm - Northwestern State vs. 24Arkansas"
+    "raw_text": "6:00 pm - 8Florida vs. 12Georgia"
   },
   {
-    "league": "BSBL",
-    "time_local": "4:00 pm",
-    "away_team": "South Florida",
-    "home_team": "8Florida State",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "4:00 pm - South Florida vs. 8Florida State"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "5:00 pm",
-    "away_team": "Bryant",
-    "home_team": "Holy Cross",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "5:00 pm - Bryant vs. Holy Cross"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "6:00 pm",
-    "away_team": "Southern Indiana",
-    "home_team": "Purdue",
-    "tags": null,
-    "channels_all": [
-      "B1G+"
-    ],
-    "raw_text": "6:00 pm - Southern Indiana vs. Purdue"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "6:00 pm",
-    "away_team": "Charleston",
-    "home_team": "The Citadel",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Charleston vs. The Citadel"
-  },
-  {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "6:00 pm",
     "away_team": "Georgia Southern",
-    "home_team": "Mercer",
+    "home_team": "Georgia State",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Georgia Southern vs. Mercer"
+    "raw_text": "6:00 pm - Georgia Southern vs. Georgia State"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "6:00 pm",
-    "away_team": "Marshall",
-    "home_team": "Ohio",
+    "away_team": "James Madison",
+    "home_team": "Marshall",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Marshall vs. Ohio"
+    "raw_text": "6:00 pm - James Madison vs. Marshall"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "6:00 pm",
-    "away_team": "Northeastern",
-    "home_team": "Maine",
+    "away_team": "Texas State",
+    "home_team": "App State",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Northeastern vs. Maine"
+    "raw_text": "6:00 pm - Texas State vs. App State"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "6:00 pm",
-    "away_team": "Kent State",
-    "home_team": "Pittsburgh",
+    "away_team": "Troy",
+    "home_team": "Coastal Carolina",
     "tags": null,
     "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
+      "ESPN+",
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Kent State vs. Pittsburgh"
+    "raw_text": "6:00 pm - Troy vs. Coastal Carolina"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "6:00 pm",
-    "away_team": "Norfolk State",
-    "home_team": "10Virginia",
+    "away_team": "UAB",
+    "home_team": "Florida Atlantic",
     "tags": null,
     "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
+      "ESPN+",
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Norfolk State vs. 10Virginia"
+    "raw_text": "6:00 pm - UAB vs. Florida Atlantic"
   },
   {
-    "league": "BSBL",
-    "time_local": "6:00 pm",
-    "away_team": "Queens College",
-    "home_team": "2North Carolina",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "6:00 pm - Queens College vs. 2North Carolina"
-  },
-  {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "6:30 pm",
-    "away_team": "Milwaukee",
-    "home_team": "Notre Dame",
+    "away_team": "North Texas",
+    "home_team": "South Florida",
     "tags": null,
     "channels_all": [
-      "ACCNX",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:30 pm - North Texas vs. South Florida"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "6Arkansas",
+    "home_team": "5Texas",
+    "tags": null,
+    "channels_all": [
+      "SECN+",
       "ESPN Unlimited"
     ],
-    "raw_text": "6:30 pm - Milwaukee vs. Notre Dame"
+    "raw_text": "7:00 pm - 6Arkansas vs. 5Texas"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
     "time_local": "7:00 pm",
-    "away_team": "Eastern Illinois",
-    "home_team": "Bradley",
+    "away_team": "Auburn",
+    "home_team": "15LSU",
     "tags": null,
     "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - Eastern Illinois vs. Bradley"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "7:00 pm",
-    "away_team": "Nicholls",
-    "home_team": "Louisiana",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - Nicholls vs. Louisiana"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "7:00 pm",
-    "away_team": "UT Arlington",
-    "home_team": "TCU",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - UT Arlington vs. TCU"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "7:30 pm",
-    "away_team": "McNeese",
-    "home_team": "Houston",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:30 pm - McNeese vs. Houston"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "7:30 pm",
-    "away_team": "South Alabama",
-    "home_team": "New Orleans",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:30 pm - South Alabama vs. New Orleans"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "9:00 pm",
-    "away_team": "UC Davis",
-    "home_team": "California",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
+      "SECN+",
       "ESPN Unlimited"
     ],
-    "raw_text": "9:00 pm - UC Davis vs. California"
+    "raw_text": "7:00 pm - Auburn vs. 15LSU"
   },
   {
-    "league": "BSBL",
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "Baylor",
+    "home_team": "3Texas Tech",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Baylor vs. 3Texas Tech"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "Florida International",
+    "home_team": "Middle Tennessee",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Florida International vs. Middle Tennessee"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "Jacksonville State",
+    "home_team": "Sam Houston",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Jacksonville State vs. Sam Houston"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "Louisiana",
+    "home_team": "South Alabama",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Louisiana vs. South Alabama"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "Memphis",
+    "home_team": "Wichita State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Memphis vs. Wichita State"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "19Mississippi State",
+    "home_team": "Ole Miss",
+    "tags": null,
+    "channels_all": [
+      "SECN+",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "7:00 pm - 19Mississippi State vs. Ole Miss"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "New Mexico State",
+    "home_team": "Missouri State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - New Mexico State vs. Missouri State"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "24South Carolina",
+    "home_team": "2Alabama",
+    "tags": null,
+    "channels_all": [
+      "SECN+",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "7:00 pm - 24South Carolina vs. 2Alabama"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "Southern Miss",
+    "home_team": "UL Monroe",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Southern Miss vs. UL Monroe"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "9Tennessee",
+    "home_team": "Missouri",
+    "tags": null,
+    "channels_all": [
+      "SECN+",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "7:00 pm - 9Tennessee vs. Missouri"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "7:00 pm",
+    "away_team": "UTEP",
+    "home_team": "Louisiana Tech",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - UTEP vs. Louisiana Tech"
+  },
+  {
+    "league": "SFBL",
+    "time_local": "8:00 pm",
+    "away_team": "Arizona State",
+    "home_team": "BYU",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Arizona State vs. BYU"
+  },
+  {
+    "league": "SFBL",
     "time_local": "9:00 pm",
-    "away_team": "Gonzaga",
-    "home_team": "19Oregon",
+    "away_team": "1Oklahoma",
+    "home_team": "10Texas A&M",
     "tags": null,
     "channels_all": [
-      "B1G+"
+      "SECN+",
+      "ESPN Unlimited"
     ],
-    "raw_text": "9:00 pm - Gonzaga vs. 19Oregon"
+    "raw_text": "9:00 pm - 1Oklahoma vs. 10Texas A&M"
   },
   {
-    "league": "SFBL",
-    "time_local": "2:00 pm",
-    "away_team": "Wagner",
-    "home_team": "St. John's",
+    "league": "MLAX",
+    "time_local": "12:00 pm",
+    "away_team": "MAAC Men's Lacrosse Tournament: Merrimack",
+    "home_team": "Siena",
     "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Loudonville",
+      "NY",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:00 pm - MAAC Men's Lacrosse Tournament: Merrimack vs. Siena"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "TBD",
+    "away_team": "NEC Men's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal #2"
+    ],
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "2:00 pm - Wagner vs. St. John's"
+    "raw_text": "TBD - NEC Men's Lacrosse Tournament: tbd vs. tbd"
   },
   {
-    "league": "SFBL",
+    "league": "MLAX",
     "time_local": "3:00 pm",
-    "away_team": "Akron",
-    "home_team": "Dayton",
+    "away_team": "Big Ten Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal #1"
+    ],
+    "channels_all": [
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "3:00 pm - Big Ten Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "3:00 pm",
+    "away_team": "Big Ten Men's Lacrosse Tournament: Michigan-OSU winner",
+    "home_team": "7Johns Hopkins",
     "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Piscataway",
+      "NJ",
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "3:00 pm - Big Ten Men's Lacrosse Tournament: Michigan-OSU winner vs. 7Johns Hopkins"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "3:00 pm",
+    "away_team": "Big Ten Men's Lacrosse Tournament: Michigan",
+    "home_team": "7Johns Hopkins",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Piscataway",
+      "NJ",
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "3:00 pm - Big Ten Men's Lacrosse Tournament: Michigan vs. 7Johns Hopkins"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "4:00 pm",
+    "away_team": "Atlantic 10 Men's Lacrosse Tournament: Massachusetts",
+    "home_team": "4Richmond",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Richmond",
+      "VA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Atlantic 10 Men's Lacrosse Tournament: Massachusetts vs. 4Richmond"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "4:00 pm",
+    "away_team": "MAAC Men's Lacrosse Tournament: Sacred Heart",
+    "home_team": "Marist",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Loudonville",
+      "NY",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - MAAC Men's Lacrosse Tournament: Sacred Heart vs. Marist"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "4:00 pm",
+    "away_team": "America East Men's Lacrosse Tournament: Vermont",
+    "home_team": "Bryant",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Albany",
+      "NY",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - America East Men's Lacrosse Tournament: Vermont vs. Bryant"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "4:00 pm",
+    "away_team": "A10 Men's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal 1"
+    ],
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "3:00 pm - Akron vs. Dayton"
+    "raw_text": "4:00 pm - A10 Men's Lacrosse Tournament: tbd vs. tbd"
   },
   {
-    "league": "SFBL",
-    "time_local": "3:00 pm",
-    "away_team": "Merrimack",
-    "home_team": "Brown",
+    "league": "MLAX",
+    "time_local": "4:30 pm",
+    "away_team": "BIG EAST Men's Lacrosse Tournament: Denver",
+    "home_team": "12Georgetown",
     "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Providence",
+      "RI",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:30 pm - BIG EAST Men's Lacrosse Tournament: Denver vs. 12Georgetown"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "4:30 pm",
+    "away_team": "Big East Men's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal 1"
+    ],
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "3:00 pm - Merrimack vs. Brown"
+    "raw_text": "4:30 pm - Big East Men's Lacrosse Tournament: tbd vs. tbd"
   },
   {
-    "league": "SFBL",
-    "time_local": "3:00 pm",
-    "away_team": "UConn",
+    "league": "MLAX",
+    "time_local": "5:00 pm",
+    "away_team": "NEC Men's Lacrosse Tournament: VMI",
+    "home_team": "Robert Morris",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Moon Township",
+      "PA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:00 pm - NEC Men's Lacrosse Tournament: VMI vs. Robert Morris"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "6:00 pm",
+    "away_team": "Big Ten Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal #2"
+    ],
+    "channels_all": [
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "6:00 pm - Big Ten Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "6:00 pm",
+    "away_team": "Big Ten Men's Lacrosse Tournament: Rutgers-Maryland winner",
+    "home_team": "15Penn State",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Piscataway",
+      "NJ",
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "6:00 pm - Big Ten Men's Lacrosse Tournament: Rutgers-Maryland winner vs. 15Penn State"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "6:00 pm",
+    "away_team": "Big Ten Men's Lacrosse Tournament: 11Maryland",
+    "home_team": "15Penn State",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Piscataway",
+      "NJ",
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "6:00 pm - Big Ten Men's Lacrosse Tournament: 11Maryland vs. 15Penn State"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "7:00 pm",
+    "away_team": "Atlantic 10 Men's Lacrosse Tournament: Saint Joseph's",
+    "home_team": "High Point",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Richmond",
+      "VA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Atlantic 10 Men's Lacrosse Tournament: Saint Joseph's vs. High Point"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "7:00 pm",
+    "away_team": "America East Men's Lacrosse Tournament: UMBC",
+    "home_team": "Albany",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Albany",
+      "NY",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - America East Men's Lacrosse Tournament: UMBC vs. Albany"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "7:00 pm",
+    "away_team": "A10 Men's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal 2"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - A10 Men's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "7:30 pm",
+    "away_team": "BIG EAST Men's Lacrosse Tournament: Villanova",
+    "home_team": "Providence",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Providence",
+      "RI",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:30 pm - BIG EAST Men's Lacrosse Tournament: Villanova vs. Providence"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "7:30 pm",
+    "away_team": "Big East Men's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal 2"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:30 pm - Big East Men's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "MLAX",
+    "time_local": "8:00 pm",
+    "away_team": "NEC Men's Lacrosse Tournament: Cleveland State",
+    "home_team": "Long Island University",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Moon Township",
+      "PA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - NEC Men's Lacrosse Tournament: Cleveland State vs. Long Island University"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "11:00 am",
+    "away_team": "MAC Women's Lacrosse Tournament: Robert Morris",
     "home_team": "Massachusetts",
     "tags": null,
     "channels_all": [
+      "Semifinal #1 - Moon Township",
+      "PA",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "3:00 pm - UConn vs. Massachusetts"
+    "raw_text": "11:00 am - MAC Women's Lacrosse Tournament: Robert Morris vs. Massachusetts"
   },
   {
-    "league": "SFBL",
-    "time_local": "5:00 pm",
-    "away_team": "Saint Peter's",
-    "home_team": "Fairleigh Dickinson",
-    "tags": null,
-    "channels_all": [],
-    "raw_text": "5:00 pm - Saint Peter's vs. Fairleigh Dickinson"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "5:30 pm",
-    "away_team": "Merrimack",
-    "home_team": "Brown",
+    "league": "WLAX",
+    "time_local": "12:00 pm",
+    "away_team": "Atlantic 10 Women's Lacrosse Tournament: Davidson",
+    "home_team": "Saint Joseph's",
     "tags": null,
     "channels_all": [
+      "First Round - Davidson",
+      "NC",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "5:30 pm - Merrimack vs. Brown"
+    "raw_text": "12:00 pm - Atlantic 10 Women's Lacrosse Tournament: Davidson vs. Saint Joseph's"
   },
   {
-    "league": "SFBL",
-    "time_local": "6:00 pm",
-    "away_team": "Evansville",
-    "home_team": "Indiana",
+    "league": "WLAX",
+    "time_local": "12:00 pm",
+    "away_team": "NEC Women's Lacrosse Tournament: Fairleigh Dickinson",
+    "home_team": "Le Moyne",
     "tags": null,
     "channels_all": [
-      "B1G+"
-    ],
-    "raw_text": "6:00 pm - Evansville vs. Indiana"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "6:00 pm",
-    "away_team": "Northern Illinois",
-    "home_team": "Iowa",
-    "tags": null,
-    "channels_all": [
-      "B1G+"
-    ],
-    "raw_text": "6:00 pm - Northern Illinois vs. Iowa"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "6:00 pm",
-    "away_team": "Valparaiso",
-    "home_team": "Illinois",
-    "tags": null,
-    "channels_all": [
-      "B1G+"
-    ],
-    "raw_text": "6:00 pm - Valparaiso vs. Illinois"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "6:00 pm",
-    "away_team": "DePaul",
-    "home_team": "Notre Dame",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "6:00 pm - DePaul vs. Notre Dame"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "6:00 pm",
-    "away_team": "Iowa State",
-    "home_team": "Drake",
-    "tags": null,
-    "channels_all": [
+      "Semifinal #1 - Syracuse",
+      "NY",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Iowa State vs. Drake"
+    "raw_text": "12:00 pm - NEC Women's Lacrosse Tournament: Fairleigh Dickinson vs. Le Moyne"
   },
   {
-    "league": "SFBL",
-    "time_local": "6:00 pm",
-    "away_team": "Radford",
-    "home_team": "Virginia",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "6:00 pm - Radford vs. Virginia"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "7:00 pm",
-    "away_team": "Saint Peter's",
-    "home_team": "Fairleigh Dickinson",
-    "tags": null,
-    "channels_all": [],
-    "raw_text": "7:00 pm - Saint Peter's vs. Fairleigh Dickinson"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "7:00 pm",
-    "away_team": "Pacific",
-    "home_team": "18Stanford",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "7:00 pm - Pacific vs. 18Stanford"
-  },
-  {
-    "league": "SFBL",
-    "time_local": "7:00 pm",
-    "away_team": "Tulsa",
-    "home_team": "17Oklahoma State",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - Tulsa vs. 17Oklahoma State"
-  },
-  {
-    "league": "MLS",
-    "time_local": "10:30 pm",
-    "away_team": "Concacaf Champions Cup: Los Angeles FC",
-    "home_team": "Toluca",
+    "league": "WLAX",
+    "time_local": "12:00 pm",
+    "away_team": "A10 Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
     "tags": [
-      "Semifinal #2 - 1st Leg"
+      "First Round"
     ],
     "channels_all": [
-      "UniMas",
-      "TUDN",
-      "FS1",
-      "FOX One",
-      "ViX"
+      "ESPN+",
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:30 pm - Concacaf Champions Cup: Los Angeles FC vs. Toluca"
+    "raw_text": "12:00 pm - A10 Women's Lacrosse Tournament: tbd vs. tbd"
   },
   {
-    "league": "NWSL",
+    "league": "WLAX",
+    "time_local": "TBD",
+    "away_team": "NEC Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal #1"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "TBD - NEC Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "1:00 pm",
+    "away_team": "MAC Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "1:00 pm - MAC Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "2:00 pm",
+    "away_team": "MAC Women's Lacrosse Tournament: Eastern Michigan",
+    "home_team": "Akron",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Moon Township",
+      "PA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "2:00 pm - MAC Women's Lacrosse Tournament: Eastern Michigan vs. Akron"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "3:00 pm",
+    "away_team": "Patriot League Women's Lacrosse Tournament: Bucknell",
+    "home_team": "5Navy",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Annapolis",
+      "MD",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - Patriot League Women's Lacrosse Tournament: Bucknell vs. 5Navy"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "3:00 pm",
+    "away_team": "Atlantic 10 Women's Lacrosse Tournament: George Washington",
+    "home_team": "St. Bonaventure",
+    "tags": null,
+    "channels_all": [
+      "First Round - Davidson",
+      "NC",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - Atlantic 10 Women's Lacrosse Tournament: George Washington vs. St. Bonaventure"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "3:00 pm",
+    "away_team": "ASUN Women's Lacrosse Tournament: Lindenwood",
+    "home_team": "Delaware",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Jacksonville",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - ASUN Women's Lacrosse Tournament: Lindenwood vs. Delaware"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "3:00 pm",
+    "away_team": "NEC Women's Lacrosse Tournament: Long Island University",
+    "home_team": "Stonehill",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Syracuse",
+      "NY",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - NEC Women's Lacrosse Tournament: Long Island University vs. Stonehill"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "3:00 pm",
+    "away_team": "A10 Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "First Round"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - A10 Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "4:00 pm",
+    "away_team": "Big 12 Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Gainesville",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Big 12 Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "4:00 pm",
+    "away_team": "Big 12 Women's Lacrosse Tournament: UC Davis",
+    "home_team": "4Florida",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Gainesville",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Big 12 Women's Lacrosse Tournament: UC Davis vs. 4Florida"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "5:30 pm",
+    "away_team": "American Women's Lacrosse Tournament: Temple",
+    "home_team": "South Florida",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Nashville",
+      "TN",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:30 pm - American Women's Lacrosse Tournament: Temple vs. South Florida"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "5:30 pm",
+    "away_team": "American Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:30 pm - American Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "6:00 pm",
+    "away_team": "ASUN Women's Lacrosse Tournament: Liberty",
+    "home_team": "Jacksonville",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Jacksonville",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - ASUN Women's Lacrosse Tournament: Liberty vs. Jacksonville"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "6:00 pm",
+    "away_team": "BIG EAST Women's Lacrosse Tournament: Marquette",
+    "home_team": "17Denver",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #1 - Denver",
+      "CO",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - BIG EAST Women's Lacrosse Tournament: Marquette vs. 17Denver"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "6:00 pm",
+    "away_team": "Big East Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal 1"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Big East Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
     "time_local": "7:00 pm",
-    "away_team": "Washington Spirit",
-    "home_team": "Racing Louisville FC",
-    "tags": null,
-    "channels_all": [],
-    "raw_text": "7:00 pm - Washington Spirit vs. Racing Louisville FC"
-  },
-  {
-    "league": "NWSL",
-    "time_local": "8:00 pm",
-    "away_team": "Boston Legacy FC",
-    "home_team": "North Carolina Courage",
-    "tags": null,
-    "channels_all": [],
-    "raw_text": "8:00 pm - Boston Legacy FC vs. North Carolina Courage"
-  },
-  {
-    "league": "NWSL",
-    "time_local": "8:00 pm",
-    "away_team": "Chicago Stars FC",
-    "home_team": "Gotham FC",
+    "away_team": "Big 12 Lacrosse Tournament: tbd",
+    "home_team": "tbd",
     "tags": null,
     "channels_all": [
-      "Victory+ | OneSoccer"
+      "Semifinal #2 - Gainesville",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "8:00 pm - Chicago Stars FC vs. Gotham FC"
+    "raw_text": "7:00 pm - Big 12 Lacrosse Tournament: tbd vs. tbd"
   },
   {
-    "league": "NWSL",
+    "league": "WLAX",
+    "time_local": "7:00 pm",
+    "away_team": "Big 12 Women's Lacrosse Tournament: Arizona State",
+    "home_team": "16Colorado",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Gainesville",
+      "FL",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Big 12 Women's Lacrosse Tournament: Arizona State vs. 16Colorado"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "7:00 pm",
+    "away_team": "Patriot League Women's Lacrosse Tournament: 15Army",
+    "home_team": "23Loyola Maryland",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Annapolis",
+      "MD",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Patriot League Women's Lacrosse Tournament: 15Army vs. 23Loyola Maryland"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "8:15 pm",
+    "away_team": "American Women's Lacrosse Tournament: East Carolina",
+    "home_team": "James Madison",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Nashville",
+      "TN",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:15 pm - American Women's Lacrosse Tournament: East Carolina vs. James Madison"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "8:15 pm",
+    "away_team": "American Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:15 pm - American Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "9:00 pm",
+    "away_team": "BIG EAST Women's Lacrosse Tournament: UConn",
+    "home_team": "Georgetown",
+    "tags": null,
+    "channels_all": [
+      "Semifinal #2 - Denver",
+      "CO",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - BIG EAST Women's Lacrosse Tournament: UConn vs. Georgetown"
+  },
+  {
+    "league": "WLAX",
+    "time_local": "9:00 pm",
+    "away_team": "Big East Women's Lacrosse Tournament: tbd",
+    "home_team": "tbd",
+    "tags": [
+      "Semifinal 2"
+    ],
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - Big East Women's Lacrosse Tournament: tbd vs. tbd"
+  },
+  {
+    "league": "SAVB",
     "time_local": "10:00 pm",
-    "away_team": "Portland Thorns FC",
-    "home_team": "San Diego Wave FC",
+    "away_team": "Las Vegas, NV: Party Animals",
+    "home_team": "Loco Beach Coconuts",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "10:00 pm - Las Vegas, NV: Party Animals vs. Loco Beach Coconuts"
+  },
+  {
+    "league": "SWIM",
+    "time_local": "10:00 pm",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
-      "CBSSN | OneSoccer"
+      "Beijing",
+      "China",
+      "Peacock"
     ],
-    "raw_text": "10:00 pm - Portland Thorns FC vs. San Diego Wave FC"
+    "raw_text": "10:00 pm - World Aquatics Diving World Cup 2026 - Super Final: Men's 3m Synchro"
   },
   {
     "league": "UEFA",
     "time_local": "3:00 pm",
-    "away_team": "UEFA Champions League: Atletico Madrid",
-    "home_team": "Arsenal",
+    "away_team": "UEFA Europa League: Braga",
+    "home_team": "SC Freiburg",
+    "tags": [
+      "Semifinal #1 - Leg 1"
+    ],
+    "channels_all": [
+      "Paramount+ and ViX"
+    ],
+    "raw_text": "3:00 pm - UEFA Europa League: Braga vs. SC Freiburg"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "3:00 pm",
+    "away_team": "UEFA Europa League: Nottingham Forest",
+    "home_team": "Aston Villa",
     "tags": [
       "Semifinal #2 - Leg 1"
     ],
     "channels_all": [
-      "CBS",
-      "Paramount+",
-      "Univision",
+      "CBSSN",
+      "UniMas",
       "TUDN",
+      "Paramount+",
       "ViX"
     ],
-    "raw_text": "3:00 pm - UEFA Champions League: Atletico Madrid vs. Arsenal"
+    "raw_text": "3:00 pm - UEFA Europa League: Nottingham Forest vs. Aston Villa"
   },
   {
-    "league": "ECHL",
-    "time_local": "7:00 pm",
-    "away_team": "Kelly Cup Playoffs: Florida Everblades",
-    "home_team": "Savannah Ghost Pirates",
+    "league": "UEFA",
+    "time_local": "3:00 pm",
+    "away_team": "UEFA Conference League: Rayo Vallecano",
+    "home_team": "Strasbourg",
     "tags": [
-      "Semifinals - Game 3"
+      "Semifinal #1 - Leg 1"
     ],
-    "channels_all": [],
-    "raw_text": "7:00 pm - Kelly Cup Playoffs: Florida Everblades vs. Savannah Ghost Pirates"
+    "channels_all": [
+      "Paramount+ and ViX"
+    ],
+    "raw_text": "3:00 pm - UEFA Conference League: Rayo Vallecano vs. Strasbourg"
   },
   {
-    "league": "ECHL",
-    "time_local": "7:00 pm",
-    "away_team": "Kelly Cup Playoffs: Maine Mariners",
-    "home_team": "Adirondack Thunder",
+    "league": "UEFA",
+    "time_local": "3:00 pm",
+    "away_team": "UEFA Conference League: Shakhtar Donetsk",
+    "home_team": "Crystal Palace",
     "tags": [
-      "Semifinals - Game 3"
+      "Semifinal #2 - Leg 1"
     ],
-    "channels_all": [],
-    "raw_text": "7:00 pm - Kelly Cup Playoffs: Maine Mariners vs. Adirondack Thunder"
+    "channels_all": [
+      "Paramount+ and ViX"
+    ],
+    "raw_text": "3:00 pm - UEFA Conference League: Shakhtar Donetsk vs. Crystal Palace"
   },
   {
-    "league": "ECHL",
-    "time_local": "7:00 pm",
-    "away_team": "Kelly Cup Playoffs: Wheeling Nailers",
-    "home_team": "Reading Royals",
-    "tags": [
-      "Semifinals - Game 3"
-    ],
+    "league": "MLV",
+    "time_local": "10:00 pm",
+    "away_team": "Grand Rapids Rise",
+    "home_team": "San Diego Mojo",
+    "tags": null,
     "channels_all": [],
-    "raw_text": "7:00 pm - Kelly Cup Playoffs: Wheeling Nailers vs. Reading Royals"
+    "raw_text": "10:00 pm - Grand Rapids Rise vs. San Diego Mojo"
   },
   {
-    "league": "ECHL",
+    "league": "AHL",
     "time_local": "7:05 pm",
-    "away_team": "Kelly Cup Playoffs: Fort Wayne Komets",
-    "home_team": "Indy Fuel",
+    "away_team": "Calder Cup Division Semifinals: Hershey Bears",
+    "home_team": "Wilkes-Barre/Scranton Penguins",
     "tags": [
-      "Semifinals - Game 4"
+      "Game 1"
     ],
     "channels_all": [],
-    "raw_text": "7:05 pm - Kelly Cup Playoffs: Fort Wayne Komets vs. Indy Fuel"
+    "raw_text": "7:05 pm - Calder Cup Division Semifinals: Hershey Bears vs. Wilkes-Barre/Scranton Penguins"
+  },
+  {
+    "league": "AHL",
+    "time_local": "8:00 pm",
+    "away_team": "Calder Cup Division Semifinals: Chicago Wolves",
+    "home_team": "Texas Stars",
+    "tags": [
+      "Game 2"
+    ],
+    "channels_all": [],
+    "raw_text": "8:00 pm - Calder Cup Division Semifinals: Chicago Wolves vs. Texas Stars"
+  },
+  {
+    "league": "DARTS",
+    "time_local": "2:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Peacock",
+      "NBCSN"
+    ],
+    "raw_text": "2:00 pm - Premier League Darts Tournament: Night 13"
   },
   {
     "league": "ECHL",
     "time_local": "8:00 pm",
     "away_team": "Kelly Cup Playoffs: Toledo Walleye",
     "home_team": "Bloomington Bison",
-    "tags": [
-      "Semifinals - Game 4"
+    "tags": null,
+    "channels_all": [
+      "Semifinals - Game 5",
+      "if necessary"
     ],
-    "channels_all": [],
     "raw_text": "8:00 pm - Kelly Cup Playoffs: Toledo Walleye vs. Bloomington Bison"
   },
   {
@@ -1095,21 +1723,46 @@
     "away_team": "Kelly Cup Playoffs: Kansas City Mavericks",
     "home_team": "Tahoe Knight Monsters",
     "tags": [
-      "Semifinals - Game 3"
+      "Semifinals - Game 4"
     ],
     "channels_all": [],
     "raw_text": "10:00 pm - Kelly Cup Playoffs: Kansas City Mavericks vs. Tahoe Knight Monsters"
   },
   {
-    "league": "WSPL",
-    "time_local": "1:55 pm",
-    "away_team": "Arsenal",
-    "home_team": "Leicester City",
+    "league": "PWHL",
+    "time_local": "7:00 pm",
+    "away_team": "Walter Cup Playoffs: Ottawa Charge",
+    "home_team": "Boston Fleet",
+    "tags": [
+      "Semifinals - Game 1"
+    ],
+    "channels_all": [
+      "Scripps SN"
+    ],
+    "raw_text": "7:00 pm - Walter Cup Playoffs: Ottawa Charge vs. Boston Fleet"
+  },
+  {
+    "league": "UFL",
+    "time_local": "8:00 pm",
+    "away_team": "St. Louis Battlehawks",
+    "home_team": "Louisville Kings",
+    "tags": null,
+    "channels_all": [
+      "FS1",
+      "FOX One"
+    ],
+    "raw_text": "8:00 pm - St. Louis Battlehawks vs. Louisville Kings"
+  },
+  {
+    "league": "WSL",
+    "time_local": "5:30 pm",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "1:55 pm - Arsenal vs. Leicester City"
+    "raw_text": "5:30 pm - WSL Championship Tour: Bonsoy Gold Coast Pro"
   }
 ]
