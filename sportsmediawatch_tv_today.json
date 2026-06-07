@@ -1,25 +1,5 @@
 [
   {
-    "league": "NHL",
-    "time_local": "8:00 pm",
-    "away_team": "2026 Stanley Cup Final: 1Carolina Hurricanes",
-    "home_team": "1Vegas Golden Knights",
-    "tags": [
-      "Game 3"
-    ],
-    "channels_all": [
-      "ABC",
-      "ESPN Deportes",
-      "ESPN Unlimited | CBC",
-      "SN",
-      "SN+",
-      "TVAS",
-      "TVAS+",
-      "OMNI"
-    ],
-    "raw_text": "8:00 pm - 2026 Stanley Cup Final: 1Carolina Hurricanes vs. 1Vegas Golden Knights"
-  },
-  {
     "league": "TENN",
     "time_local": "5:00 am",
     "away_team": "",
@@ -31,15 +11,16 @@
       "France",
       "TNT",
       "HBO Max",
-      "truTV | TSN1/4"
+      "truTV",
+      "Tennis Channel | TSN1/4"
     ],
-    "raw_text": "5:00 am - Men's Doubles Final"
+    "raw_text": "5:00 am - Women's Doubles Final"
   },
   {
     "league": "TENN",
     "time_local": "9:00 am",
-    "away_team": "French Open Women's Singles Final: Maja Chwalinska",
-    "home_team": "7Mirra Andreeva",
+    "away_team": "French Open Men's Singles Final: Alexander Zverev",
+    "home_team": "Flavio Cobolli",
     "tags": null,
     "channels_all": [
       "Stade Roland-Garros",
@@ -49,22 +30,103 @@
       "HBO Max",
       "truTV | TSN1/4"
     ],
-    "raw_text": "9:00 am - French Open Women's Singles Final: Maja Chwalinska vs. 7Mirra Andreeva"
+    "raw_text": "9:00 am - French Open Men's Singles Final: Alexander Zverev vs. Flavio Cobolli"
   },
   {
     "league": "MLB",
-    "time_local": "1:10 pm",
-    "away_team": "Seattle Mariners",
-    "home_team": "Detroit Tigers",
+    "time_local": "1:35 pm",
+    "away_team": "Boston Red Sox",
+    "home_team": "New York Yankees",
+    "tags": null,
+    "channels_all": [
+      "ESPN Unlimited GOTD",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "NESN |",
+      "YES | SN+"
+    ],
+    "raw_text": "1:35 pm - Boston Red Sox vs. New York Yankees",
+    "away_channels": [
+      "NESN |"
+    ],
+    "home_channels": [
+      "YES | SN+"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "1:35 pm",
+    "away_team": "Chicago White Sox",
+    "home_team": "Philadelphia Phillies",
     "tags": null,
     "channels_all": [
       "MLB Network",
       "MLB.TV",
       "MLB Extra Innings |",
+      "CHSN |",
+      "NBCSP"
+    ],
+    "raw_text": "1:35 pm - Chicago White Sox vs. Philadelphia Phillies",
+    "away_channels": [
+      "CHSN |"
+    ],
+    "home_channels": [
+      "NBCSP"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "1:35 pm",
+    "away_team": "Pittsburgh Pirates",
+    "home_team": "Atlanta Braves",
+    "tags": null,
+    "channels_all": [
+      "Peacock GOTD",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "SNP |"
+    ],
+    "raw_text": "1:35 pm - Pittsburgh Pirates vs. Atlanta Braves",
+    "away_channels": [
+      "SNP |"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "1:37 pm",
+    "away_team": "Baltimore Orioles",
+    "home_team": "Toronto Blue Jays",
+    "tags": null,
+    "channels_all": [
+      "MLB Network",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "MASN | SN",
+      "TVAS",
+      "SN+",
+      "TVAS+"
+    ],
+    "raw_text": "1:37 pm - Baltimore Orioles vs. Toronto Blue Jays",
+    "away_channels": [
+      "MASN | SN",
+      "TVAS",
+      "SN+",
+      "TVAS+"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "1:40 pm",
+    "away_team": "Seattle Mariners",
+    "home_team": "Detroit Tigers",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
       "Mariners.TV |",
       "DSN"
     ],
-    "raw_text": "1:10 pm - Seattle Mariners vs. Detroit Tigers",
+    "raw_text": "1:40 pm - Seattle Mariners vs. Detroit Tigers",
     "away_channels": [
       "Mariners.TV |"
     ],
@@ -74,12 +136,47 @@
   },
   {
     "league": "MLB",
+    "time_local": "1:40 pm",
+    "away_team": "Tampa Bay Rays",
+    "home_team": "Miami Marlins",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Rays.TV |"
+    ],
+    "raw_text": "1:40 pm - Tampa Bay Rays vs. Miami Marlins",
+    "away_channels": [
+      "Rays.TV |"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "2:10 pm",
+    "away_team": "Athletics",
+    "home_team": "Houston Astros",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "NBCSCA |",
+      "SCHN"
+    ],
+    "raw_text": "2:10 pm - Athletics vs. Houston Astros",
+    "away_channels": [
+      "NBCSCA |"
+    ],
+    "home_channels": [
+      "SCHN"
+    ]
+  },
+  {
+    "league": "MLB",
     "time_local": "2:10 pm",
     "away_team": "Kansas City Royals",
     "home_team": "Minnesota Twins",
     "tags": null,
     "channels_all": [
-      "ESPN Unlimited GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "Royals.TV |"
@@ -107,170 +204,27 @@
   },
   {
     "league": "MLB",
-    "time_local": "2:20 pm",
-    "away_team": "San Francisco Giants",
-    "home_team": "Chicago Cubs",
-    "tags": null,
-    "channels_all": [
-      "Peacock GOTD",
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "NBCSBA |",
-      "MARQ"
-    ],
-    "raw_text": "2:20 pm - San Francisco Giants vs. Chicago Cubs",
-    "away_channels": [
-      "NBCSBA |"
-    ],
-    "home_channels": [
-      "MARQ"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "3:07 pm",
-    "away_team": "Baltimore Orioles",
-    "home_team": "Toronto Blue Jays",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "MASN | SN",
-      "SN1",
-      "TVAS",
-      "SN+",
-      "TVAS+"
-    ],
-    "raw_text": "3:07 pm - Baltimore Orioles vs. Toronto Blue Jays",
-    "away_channels": [
-      "MASN | SN",
-      "SN1",
-      "TVAS",
-      "SN+",
-      "TVAS+"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "4:05 pm",
-    "away_team": "Chicago White Sox",
-    "home_team": "Philadelphia Phillies",
-    "tags": null,
-    "channels_all": [
-      "MLB Network",
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "CHSN |",
-      "NBCSP"
-    ],
-    "raw_text": "4:05 pm - Chicago White Sox vs. Philadelphia Phillies",
-    "away_channels": [
-      "CHSN |"
-    ],
-    "home_channels": [
-      "NBCSP"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "4:10 pm",
-    "away_team": "Athletics",
-    "home_team": "Houston Astros",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "NBCSCA |",
-      "SCHN"
-    ],
-    "raw_text": "4:10 pm - Athletics vs. Houston Astros",
-    "away_channels": [
-      "NBCSCA |"
-    ],
-    "home_channels": [
-      "SCHN"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "4:10 pm",
-    "away_team": "Pittsburgh Pirates",
-    "home_team": "Atlanta Braves",
-    "tags": null,
-    "channels_all": [
-      "MLB Network",
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "SNP |"
-    ],
-    "raw_text": "4:10 pm - Pittsburgh Pirates vs. Atlanta Braves",
-    "away_channels": [
-      "SNP |"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "4:10 pm",
-    "away_team": "Tampa Bay Rays",
-    "home_team": "Miami Marlins",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "Rays.TV |"
-    ],
-    "raw_text": "4:10 pm - Tampa Bay Rays vs. Miami Marlins",
-    "away_channels": [
-      "Rays.TV |"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "4:10 pm",
-    "away_team": "Washington Nationals",
-    "home_team": "Arizona Diamondbacks",
-    "tags": null,
-    "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "Nationals.TV |"
-    ],
-    "raw_text": "4:10 pm - Washington Nationals vs. Arizona Diamondbacks",
-    "away_channels": [
-      "Nationals.TV |"
-    ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "7:35 pm",
-    "away_team": "Boston Red Sox",
-    "home_team": "New York Yankees",
-    "tags": null,
-    "channels_all": [
-      "FOX",
-      "FOX One",
-      "MLB.TV",
-      "MLB Extra Innings | SN+"
-    ],
-    "raw_text": "7:35 pm - Boston Red Sox vs. New York Yankees"
-  },
-  {
-    "league": "MLB",
-    "time_local": "7:35 pm",
+    "time_local": "2:35 pm",
     "away_team": "Cleveland Guardians",
     "home_team": "Texas Rangers",
     "tags": null,
     "channels_all": [
-      "FOX",
-      "FOX One",
       "MLB.TV",
-      "MLB Extra Innings"
+      "MLB Extra Innings |",
+      "CleGuardians.TV |",
+      "RSN"
     ],
-    "raw_text": "7:35 pm - Cleveland Guardians vs. Texas Rangers"
+    "raw_text": "2:35 pm - Cleveland Guardians vs. Texas Rangers",
+    "away_channels": [
+      "CleGuardians.TV |"
+    ],
+    "home_channels": [
+      "RSN"
+    ]
   },
   {
     "league": "MLB",
-    "time_local": "9:10 pm",
+    "time_local": "3:10 pm",
     "away_team": "Milwaukee Brewers",
     "home_team": "Colorado Rockies",
     "tags": null,
@@ -279,406 +233,214 @@
       "MLB Extra Innings |",
       "Brewers.TV |"
     ],
-    "raw_text": "9:10 pm - Milwaukee Brewers vs. Colorado Rockies",
+    "raw_text": "3:10 pm - Milwaukee Brewers vs. Colorado Rockies",
     "away_channels": [
       "Brewers.TV |"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "10:10 pm",
+    "time_local": "3:15 pm",
+    "away_team": "Washington Nationals",
+    "home_team": "Arizona Diamondbacks",
+    "tags": null,
+    "channels_all": [
+      "Peacock",
+      "NBCSN"
+    ],
+    "raw_text": "3:15 pm - Washington Nationals vs. Arizona Diamondbacks"
+  },
+  {
+    "league": "MLB",
+    "time_local": "4:10 pm",
     "away_team": "Los Angeles Angels",
     "home_team": "Los Angeles Dodgers",
     "tags": null,
     "channels_all": [
-      "MLB Network",
       "MLB.TV",
       "MLB Extra Innings |",
       "KCOP-FOX11+",
       "FDSN W |",
-      "SNLA"
+      "SNLA | SN1",
+      "SN+"
     ],
-    "raw_text": "10:10 pm - Los Angeles Angels vs. Los Angeles Dodgers",
+    "raw_text": "4:10 pm - Los Angeles Angels vs. Los Angeles Dodgers",
     "away_channels": [
       "KCOP-FOX11+",
       "FDSN W |"
     ],
     "home_channels": [
-      "SNLA"
+      "SNLA | SN1",
+      "SN+"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "10:10 pm",
+    "time_local": "4:10 pm",
     "away_team": "New York Mets",
     "home_team": "San Diego Padres",
     "tags": null,
     "channels_all": [
-      "MLB Network",
       "MLB.TV",
       "MLB Extra Innings |",
       "SNY |"
     ],
-    "raw_text": "10:10 pm - New York Mets vs. San Diego Padres",
+    "raw_text": "4:10 pm - New York Mets vs. San Diego Padres",
     "away_channels": [
       "SNY |"
     ]
   },
   {
-    "league": "WNBA",
-    "time_local": "1:00 pm",
-    "away_team": "Commissioner's Cup: Seattle Storm",
-    "home_team": "Minnesota Lynx",
+    "league": "MLB",
+    "time_local": "8:20 pm",
+    "away_team": "Sunday Night Baseball: San Francisco Giants",
+    "home_team": "Chicago Cubs",
     "tags": null,
     "channels_all": [
-      "ABC",
-      "ESPN Unlimited | TSN",
-      "TSN+"
+      "NBC",
+      "Peacock | TSN1/3/4",
+      "RDS"
     ],
-    "raw_text": "1:00 pm - Commissioner's Cup: Seattle Storm vs. Minnesota Lynx"
+    "raw_text": "8:20 pm - Sunday Night Baseball: San Francisco Giants vs. Chicago Cubs"
   },
   {
     "league": "WNBA",
     "time_local": "3:00 pm",
-    "away_team": "Commissioner's Cup: Golden State Valkyries",
-    "home_team": "Las Vegas Aces",
-    "tags": null,
-    "channels_all": [
-      "ABC",
-      "ESPN Unlimited | TSN",
-      "TSN+"
-    ],
-    "raw_text": "3:00 pm - Commissioner's Cup: Golden State Valkyries vs. Las Vegas Aces"
-  },
-  {
-    "league": "WNBA",
-    "time_local": "6:00 pm",
-    "away_team": "Commissioner's Cup: Washington Mystics",
-    "home_team": "Atlanta Dream",
+    "away_team": "Commissioner's Cup: Chicago Sky",
+    "home_team": "Toronto Tempo",
     "tags": null,
     "channels_all": [
       "WNBA League Pass |",
-      "MNMT |",
-      "WANF",
-      "WPCH.2 | NBA TV Canada"
+      "WCIU |",
+      "TSN",
+      "TSN+"
     ],
-    "raw_text": "6:00 pm - Commissioner's Cup: Washington Mystics vs. Atlanta Dream",
+    "raw_text": "3:00 pm - Commissioner's Cup: Chicago Sky vs. Toronto Tempo",
     "away_channels": [
-      "MNMT |"
+      "WCIU |"
     ],
     "home_channels": [
-      "WANF",
-      "WPCH.2 | NBA TV Canada"
+      "TSN",
+      "TSN+"
     ]
   },
   {
     "league": "WNBA",
-    "time_local": "8:00 pm",
-    "away_team": "Commissioner's Cup: Indiana Fever",
-    "home_team": "New York Liberty",
+    "time_local": "7:00 pm",
+    "away_team": "Commissioner's Cup: Portland Fire",
+    "home_team": "Los Angeles Sparks",
     "tags": null,
     "channels_all": [
-      "CBS",
-      "Paramount+"
+      "NBA TV |",
+      "KPDX |",
+      "SPECSN | NBA TV Canada"
     ],
-    "raw_text": "8:00 pm - Commissioner's Cup: Indiana Fever vs. New York Liberty"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "11:00 am",
-    "away_team": "NCAA Super Regionals: 14Mississippi State",
-    "home_team": "3Georgia",
-    "tags": null,
-    "channels_all": [
-      "Athens",
-      "GA - Game 1 of 3",
-      "ESPN",
-      "ESPN Unlimited"
+    "raw_text": "7:00 pm - Commissioner's Cup: Portland Fire vs. Los Angeles Sparks",
+    "away_channels": [
+      "KPDX |"
     ],
-    "raw_text": "11:00 am - NCAA Super Regionals: 14Mississippi State vs. 3Georgia"
+    "home_channels": [
+      "SPECSN | NBA TV Canada"
+    ]
   },
   {
     "league": "BSBL",
     "time_local": "12:00 pm",
-    "away_team": "NCAA Super Regionals: 16West Virginia",
-    "home_team": "Cal Poly",
+    "away_team": "NCAA Super Regionals: 3Georgia",
+    "home_team": "14Mississippi State",
     "tags": null,
     "channels_all": [
-      "Morgantown",
-      "WV - Game 2 of 3",
-      "ESPN2",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "12:00 pm - NCAA Super Regionals: 16West Virginia vs. Cal Poly"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "2:00 pm",
-    "away_team": "NCAA Super Regionals: 5North Carolina",
-    "home_team": "USC",
-    "tags": null,
-    "channels_all": [
-      "Chapel Hill",
-      "NC - Game 2 of 3",
+      "Athens",
+      "GA - Game 2 of 3",
       "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "2:00 pm - NCAA Super Regionals: 5North Carolina vs. USC"
+    "raw_text": "12:00 pm - NCAA Super Regionals: 3Georgia vs. 14Mississippi State"
   },
   {
     "league": "BSBL",
     "time_local": "3:00 pm",
-    "away_team": "NCAA Super Regionals: Troy",
-    "home_team": "Little Rock",
+    "away_team": "NCAA Super Regionals: 7Alabama",
+    "home_team": "St. John's",
     "tags": null,
     "channels_all": [
-      "Troy",
+      "Tuscaloosa",
       "AL - Game 2 of 3",
       "ESPN2",
       "ESPN Unlimited"
     ],
-    "raw_text": "3:00 pm - NCAA Super Regionals: Troy vs. Little Rock"
+    "raw_text": "3:00 pm - NCAA Super Regionals: 7Alabama vs. St. John's"
   },
   {
     "league": "BSBL",
-    "time_local": "5:00 pm",
-    "away_team": "NCAA Super Regionals: 4Auburn",
-    "home_team": "Ole Miss",
+    "time_local": "3:00 pm",
+    "away_team": "NCAA Super Regionals: USC",
+    "home_team": "5North Carolina",
     "tags": null,
     "channels_all": [
-      "Auburn",
-      "AL - Game 2 of 3",
+      "Chapel Hill",
+      "NC - Game 3 of 3",
       "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "5:00 pm - NCAA Super Regionals: 4Auburn vs. Ole Miss"
+    "raw_text": "3:00 pm - NCAA Super Regionals: USC vs. 5North Carolina"
   },
   {
     "league": "BSBL",
     "time_local": "6:00 pm",
-    "away_team": "NCAA Super Regionals: Oklahoma",
-    "home_team": "15Kansas",
+    "away_team": "NCAA Super Regionals: 15Kansas",
+    "home_team": "Oklahoma",
     "tags": null,
     "channels_all": [
       "Lawrence",
-      "KS - Game 1 of 3",
-      "ESPN2",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "6:00 pm - NCAA Super Regionals: Oklahoma vs. 15Kansas"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "8:00 pm",
-    "away_team": "NCAA Super Regionals: 11Oregon",
-    "home_team": "6Texas",
-    "tags": null,
-    "channels_all": [
-      "Austin",
-      "TX - Game 1 of 3",
+      "KS - Game 2 of 3",
       "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "8:00 pm - NCAA Super Regionals: 11Oregon vs. 6Texas"
+    "raw_text": "6:00 pm - NCAA Super Regionals: 15Kansas vs. Oklahoma"
   },
   {
     "league": "BSBL",
     "time_local": "9:00 pm",
-    "away_team": "NCAA Super Regionals: St. John's",
-    "home_team": "7Alabama",
+    "away_team": "NCAA Super Regionals: 6Texas",
+    "home_team": "11Oregon",
     "tags": null,
     "channels_all": [
-      "Tuscaloosa",
-      "AL - Game 1 of 3",
-      "ESPN2",
+      "Austin",
+      "TX - Game 2 of 3",
+      "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "9:00 pm - NCAA Super Regionals: St. John's vs. 7Alabama"
+    "raw_text": "9:00 pm - NCAA Super Regionals: 6Texas vs. 11Oregon"
   },
   {
-    "league": "HORSE",
-    "time_local": "10:30 am",
+    "league": "INDY",
+    "time_local": "9:00 pm",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
-      "Elmont",
-      "NY",
-      "FS2",
+      "Madison",
+      "IL",
+      "FOX",
       "FOX One"
     ],
-    "raw_text": "10:30 am - The Belmont Stakes: Undercard Races"
+    "raw_text": "9:00 pm - World Wide Technology Raceway"
   },
   {
-    "league": "HORSE",
+    "league": "NSCR",
     "time_local": "3:00 pm",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
-      "Elmont",
-      "NY",
-      "FOX",
-      "FOX One"
+      "Prime Video"
     ],
-    "raw_text": "3:00 pm - The Belmont Stakes: Undercard Races"
-  },
-  {
-    "league": "HORSE",
-    "time_local": "4:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Elmont",
-      "NY",
-      "FOX",
-      "FOX One",
-      "FS1"
-    ],
-    "raw_text": "4:00 pm - The Belmont Stakes: Main Telecast Window"
-  },
-  {
-    "league": "HORSE",
-    "time_local": "7:04 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Elmont",
-      "NY",
-      "FOX",
-      "FOX One",
-      "FS1"
-    ],
-    "raw_text": "7:04 pm - The Belmont Stakes: Post Time"
-  },
-  {
-    "league": "INDY",
-    "time_local": "12:30 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Madison",
-      "IL",
-      "FS1",
-      "FOX One"
-    ],
-    "raw_text": "12:30 pm - Practice 1"
-  },
-  {
-    "league": "INDY",
-    "time_local": "4:30 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Madison",
-      "IL",
-      "FS2",
-      "FOX One"
-    ],
-    "raw_text": "4:30 pm - Qualifying"
-  },
-  {
-    "league": "INDY",
-    "time_local": "8:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Madison",
-      "IL",
-      "FS1",
-      "FOX One"
-    ],
-    "raw_text": "8:00 pm - High Line Practice"
-  },
-  {
-    "league": "INDY",
-    "time_local": "9:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Madison",
-      "IL",
-      "FS1",
-      "FOX One"
-    ],
-    "raw_text": "9:00 pm - Final Practice"
-  },
-  {
-    "league": "NSCR",
-    "time_local": "9:30 am",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "FOX One"
-    ],
-    "raw_text": "9:30 am - NASCAR Truck Series: Practice"
-  },
-  {
-    "league": "NSCR",
-    "time_local": "10:35 am",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "FOX One"
-    ],
-    "raw_text": "10:35 am - NASCAR Truck Series: Qualifying"
-  },
-  {
-    "league": "NSCR",
-    "time_local": "1:30 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "FS1",
-      "FOX One"
-    ],
-    "raw_text": "1:30 pm - NASCAR Truck Series: Michigan International Speedway"
-  },
-  {
-    "league": "NSCR",
-    "time_local": "5:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Prime Video | MRN / SiriusXM"
-    ],
-    "raw_text": "5:00 pm - NASCAR Cup Series: Practice"
-  },
-  {
-    "league": "NSCR",
-    "time_local": "6:10 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Prime Video | MRN / SiriusXM"
-    ],
-    "raw_text": "6:10 pm - NASCAR Cup Series: Qualifying"
+    "raw_text": "3:00 pm - NASCAR Cup Series: Michigan International Speedway"
   },
   {
     "league": "F1",
-    "time_local": "6:30 am",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Apple TV | TSN+"
-    ],
-    "raw_text": "6:30 am - Monaco Grand Prix: Practice 3"
-  },
-  {
-    "league": "F1",
-    "time_local": "10:00 am",
+    "time_local": "9:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
@@ -686,7 +448,7 @@
       "Apple TV | TSN5",
       "TSN+"
     ],
-    "raw_text": "10:00 am - Monaco Grand Prix: Qualifying"
+    "raw_text": "9:00 am - Monaco Grand Prix: Race"
   },
   {
     "league": "PGAT",
@@ -727,7 +489,7 @@
       "OH",
       "Golf Channel | TSN+"
     ],
-    "raw_text": "12:30 pm - The Memorial Tournament: Third Round Lead-In"
+    "raw_text": "12:30 pm - The Memorial Tournament: Final Round Lead-In"
   },
   {
     "league": "PGAT",
@@ -739,13 +501,13 @@
       "Dublin",
       "OH",
       "CBS",
-      "Paramount+ | TSN1/5"
+      "Paramount+ | TSN1"
     ],
-    "raw_text": "2:30 pm - The Memorial Tournament: Third Round Main Window"
+    "raw_text": "2:30 pm - The Memorial Tournament: Final Round Main Window"
   },
   {
     "league": "LPGA",
-    "time_local": "10:00 am",
+    "time_local": "9:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
@@ -753,9 +515,23 @@
       "Pacific Palisades",
       "CA",
       "Peacock",
-      "USGA App | TSN+"
+      "USGA App"
     ],
-    "raw_text": "10:00 am - 2026 U.S. Women's Open: Third Round"
+    "raw_text": "9:00 am - 2026 U.S. Women's Open: Final Round"
+  },
+  {
+    "league": "LPGA",
+    "time_local": "3:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Pacific Palisades",
+      "CA",
+      "Peacock",
+      "NBCSN | TSN4"
+    ],
+    "raw_text": "3:00 pm - 2026 U.S. Women's Open: Final Round Lead-In"
   },
   {
     "league": "LPGA",
@@ -766,25 +542,12 @@
     "channels_all": [
       "Pacific Palisades",
       "CA",
-      "USA Network | TSN4"
-    ],
-    "raw_text": "5:00 pm - 2026 U.S. Women's Open: Third Round Lead-In"
-  },
-  {
-    "league": "LPGA",
-    "time_local": "7:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Pacific Palisades",
-      "CA",
       "NBC",
       "Peacock | CTV2",
-      "TSN4",
+      "TSN3/4",
       "Crave"
     ],
-    "raw_text": "7:00 pm - 2026 U.S. Women's Open: Third Round Main Window"
+    "raw_text": "5:00 pm - 2026 U.S. Women's Open: Final Round Main Window"
   },
   {
     "league": "MISCGOLF",
@@ -798,7 +561,7 @@
       "Golf Channel",
       "Golf Channel app"
     ],
-    "raw_text": "5:00 pm - Korn Ferry Tour: BMW Charity Pro-Am: Third Round"
+    "raw_text": "5:00 pm - Korn Ferry Tour: BMW Charity Pro-Am: Final Round"
   },
   {
     "league": "LIV",
@@ -810,115 +573,51 @@
       "FS1",
       "FOX One"
     ],
-    "raw_text": "7:00 am - Andalucia: Third Round"
+    "raw_text": "7:00 am - Andalucia: Final Round"
   },
   {
-    "league": "PLL",
-    "time_local": "5:30 pm",
-    "away_team": "Denver Outlaws",
-    "home_team": "Carolina Chaos",
+    "league": "INTLSC",
+    "time_local": "12:30 pm",
+    "away_team": "Men's International Friendly: Denmark",
+    "home_team": "Ukraine",
     "tags": null,
     "channels_all": [
-      "Charlotte",
-      "NC",
-      "ESPN+",
-      "ESPN Select/Unlimited | TSN+"
+      "FS2",
+      "FOX One"
     ],
-    "raw_text": "5:30 pm - Denver Outlaws vs. Carolina Chaos"
+    "raw_text": "12:30 pm - Men's International Friendly: Denmark vs. Ukraine"
   },
   {
-    "league": "PLL",
-    "time_local": "8:00 pm",
-    "away_team": "Boston Cannons",
-    "home_team": "Philadelphia Waterdogs",
+    "league": "INTLSC",
+    "time_local": "3:00 pm",
+    "away_team": "Men's International Friendly: Morocco",
+    "home_team": "Norway",
     "tags": null,
     "channels_all": [
-      "Charlotte",
-      "NC",
-      "ESPN+",
-      "ESPN Select/Unlimited | TSN+"
+      "Harrison",
+      "NJ",
+      "ESPN Unlimited",
+      "ESPN Deportes"
     ],
-    "raw_text": "8:00 pm - Boston Cannons vs. Philadelphia Waterdogs"
+    "raw_text": "3:00 pm - Men's International Friendly: Morocco vs. Norway"
   },
   {
-    "league": "UFC",
-    "time_local": "5:00 pm",
-    "away_team": "",
-    "home_team": "",
+    "league": "INTLSC",
+    "time_local": "7:00 pm",
+    "away_team": "Men's International Friendly: Colombia",
+    "home_team": "Jordan",
     "tags": null,
     "channels_all": [
-      "Las Vegas",
-      "NV",
-      "Paramount+ | SN360"
+      "San Diego",
+      "CA",
+      "ESPN Unlimited",
+      "ESPN Deportes"
     ],
-    "raw_text": "5:00 pm - Prelims"
+    "raw_text": "7:00 pm - Men's International Friendly: Colombia vs. Jordan"
   },
   {
-    "league": "UFC",
-    "time_local": "9:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "Las Vegas",
-      "NV",
-      "Paramount+ | SN360"
-    ],
-    "raw_text": "9:00 pm - Main Card"
-  },
-  {
-    "league": "BOX",
-    "time_local": "12:00 pm",
-    "away_team": "Zuffa Boxing 7: Chris Billam-Smith",
-    "home_team": "Ryan Rozicki",
-    "tags": null,
-    "channels_all": [
-      "Bournemouth",
-      "England",
-      "Paramount+"
-    ],
-    "raw_text": "12:00 pm - Zuffa Boxing 7: Chris Billam-Smith vs. Ryan Rozicki"
-  },
-  {
-    "league": "BOX",
+    "league": "SAVB",
     "time_local": "2:00 pm",
-    "away_team": "Zuffa Boxing 7: Chris Billam-Smith",
-    "home_team": "Ryan Rozicki",
-    "tags": null,
-    "channels_all": [
-      "Bournemouth",
-      "England",
-      "Paramount+"
-    ],
-    "raw_text": "2:00 pm - Zuffa Boxing 7: Chris Billam-Smith vs. Ryan Rozicki"
-  },
-  {
-    "league": "SAVB",
-    "time_local": "7:00 pm",
-    "away_team": "Firefighters",
-    "home_team": "Texas Tailgaters",
-    "tags": null,
-    "channels_all": [
-      "Charlotte",
-      "NC"
-    ],
-    "raw_text": "7:00 pm - Firefighters vs. Texas Tailgaters"
-  },
-  {
-    "league": "SAVB",
-    "time_local": "7:00 pm",
-    "away_team": "Savannah Bananas",
-    "home_team": "Indianapolis Clowns",
-    "tags": null,
-    "channels_all": [
-      "Savannah",
-      "GA"
-    ],
-    "raw_text": "7:00 pm - Savannah Bananas vs. Indianapolis Clowns"
-  },
-  {
-    "league": "SAVB",
-    "time_local": "8:00 pm",
     "away_team": "Party Animals",
     "home_team": "Loco Beach Coconuts",
     "tags": null,
@@ -928,368 +627,19 @@
       "CW",
       "YouTube"
     ],
-    "raw_text": "8:00 pm - Party Animals vs. Loco Beach Coconuts"
+    "raw_text": "2:00 pm - Party Animals vs. Loco Beach Coconuts"
   },
   {
     "league": "USL",
-    "time_local": "6:00 pm",
-    "away_team": "USL Cup: Loudoun United FC",
-    "home_team": "Richmond Kickers",
+    "time_local": "3:00 pm",
+    "away_team": "USL Cup: Brooklyn FC",
+    "home_team": "Portland Hearts of Pine",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - USL Cup: Loudoun United FC vs. Richmond Kickers"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:00 pm",
-    "away_team": "USL Cup: Charleston Battery",
-    "home_team": "Pittsburgh Riverhounds SC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - USL Cup: Charleston Battery vs. Pittsburgh Riverhounds SC"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:00 pm",
-    "away_team": "USL Cup: Detroit City FC",
-    "home_team": "Lexington Sporting Club",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - USL Cup: Detroit City FC vs. Lexington Sporting Club"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:00 pm",
-    "away_team": "USL Cup: Indy Eleven",
-    "home_team": "Forward Madison FC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - USL Cup: Indy Eleven vs. Forward Madison FC"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:00 pm",
-    "away_team": "USL Cup: New York Cosmos",
-    "home_team": "Hartford Athletic",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - USL Cup: New York Cosmos vs. Hartford Athletic"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:00 pm",
-    "away_team": "USL Cup: Sporting Club Jacksonville",
-    "home_team": "Tampa Bay Rowdies",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - USL Cup: Sporting Club Jacksonville vs. Tampa Bay Rowdies"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:30 pm",
-    "away_team": "USL Cup: FC Naples",
-    "home_team": "Sarasota Paradise",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:30 pm - USL Cup: FC Naples vs. Sarasota Paradise"
-  },
-  {
-    "league": "USL",
-    "time_local": "7:30 pm",
-    "away_team": "USL Cup: Rhode Island FC",
-    "home_team": "Westchester SC",
-    "tags": null,
-    "channels_all": [
-      "CBS Sports Golazo Network",
-      "Paramount+"
-    ],
-    "raw_text": "7:30 pm - USL Cup: Rhode Island FC vs. Westchester SC"
-  },
-  {
-    "league": "USL",
-    "time_local": "8:00 pm",
-    "away_team": "USL Cup: Union Omaha",
-    "home_team": "Fort Wayne FC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "8:00 pm - USL Cup: Union Omaha vs. Fort Wayne FC"
-  },
-  {
-    "league": "USL",
-    "time_local": "8:30 pm",
-    "away_team": "USL Cup: FC Tulsa",
-    "home_team": "San Antonio FC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "8:30 pm - USL Cup: FC Tulsa vs. San Antonio FC"
-  },
-  {
-    "league": "USL",
-    "time_local": "9:00 pm",
-    "away_team": "USL Cup: Colorado Springs Switchbacks FC",
-    "home_team": "El Paso Locomotive FC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "9:00 pm - USL Cup: Colorado Springs Switchbacks FC vs. El Paso Locomotive FC"
-  },
-  {
-    "league": "USL",
-    "time_local": "9:00 pm",
-    "away_team": "USL Cup: Spokane Velocity FC",
-    "home_team": "Athletic Club Boise",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "9:00 pm - USL Cup: Spokane Velocity FC vs. Athletic Club Boise"
-  },
-  {
-    "league": "USL",
-    "time_local": "9:30 pm",
-    "away_team": "USL Cup: New Mexico United",
-    "home_team": "Phoenix Rising FC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "9:30 pm - USL Cup: New Mexico United vs. Phoenix Rising FC"
-  },
-  {
-    "league": "USL",
-    "time_local": "10:30 pm",
-    "away_team": "USL Cup: Las Vegas Lights FC",
-    "home_team": "Oakland Roots SC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:30 pm - USL Cup: Las Vegas Lights FC vs. Oakland Roots SC"
-  },
-  {
-    "league": "USL",
-    "time_local": "11:00 pm",
-    "away_team": "USL Cup: AV Alta FC",
-    "home_team": "Orange County SC",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "11:00 pm - USL Cup: AV Alta FC vs. Orange County SC"
-  },
-  {
-    "league": "USL",
-    "time_local": "11:00 pm",
-    "away_team": "USL Cup: Sacramento Republic FC",
-    "home_team": "Monterey FC",
-    "tags": null,
-    "channels_all": [
-      "CBS Sports Golazo Network",
-      "Paramount+"
-    ],
-    "raw_text": "11:00 pm - USL Cup: Sacramento Republic FC vs. Monterey FC"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "5:10 am",
-    "away_team": "Women's International Friendly: Australia",
-    "home_team": "Mexico",
-    "tags": null,
-    "channels_all": [
-      "Newcastle",
-      "Australia",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "5:10 am - Women's International Friendly: Australia vs. Mexico"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "2:30 pm",
-    "away_team": "Men's International Friendly: United States",
-    "home_team": "Germany",
-    "tags": null,
-    "channels_all": [
-      "Chicago",
-      "IL",
-      "TNT",
-      "truTV",
-      "HBO Max",
-      "Telemundo",
-      "Universo",
-      "Peacock"
-    ],
-    "raw_text": "2:30 pm - Men's International Friendly: United States vs. Germany"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "4:00 pm",
-    "away_team": "Men's International Friendly: Bolivia",
-    "home_team": "Scotland",
-    "tags": null,
-    "channels_all": [
-      "Harrison",
-      "NJ",
-      "ESPN Unlimited",
-      "ESPN Deportes"
-    ],
-    "raw_text": "4:00 pm - Men's International Friendly: Bolivia vs. Scotland"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "4:00 pm",
-    "away_team": "Men's International Friendly: England",
-    "home_team": "New Zealand",
-    "tags": null,
-    "channels_all": [
-      "Tampa",
-      "FL",
-      "FOX Soccer Plus"
-    ],
-    "raw_text": "4:00 pm - Men's International Friendly: England vs. New Zealand"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "5:00 pm",
-    "away_team": "Women's International Friendly: Brazil",
-    "home_team": "United States",
-    "tags": null,
-    "channels_all": [
-      "Sao Paulo",
-      "Brazil",
-      "TNT",
-      "HBO Max",
-      "truTV",
-      "Telemundo",
-      "Universo",
-      "Peacock"
-    ],
-    "raw_text": "5:00 pm - Women's International Friendly: Brazil vs. United States"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "6:00 pm",
-    "away_team": "Men's International Friendly: Brazil",
-    "home_team": "Egypt",
-    "tags": null,
-    "channels_all": [
-      "Cleveland",
-      "OH",
-      "ESPN Unlimited",
-      "ESPN Deportes"
-    ],
-    "raw_text": "6:00 pm - Men's International Friendly: Brazil vs. Egypt"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "6:00 pm",
-    "away_team": "Men's International Friendly: Venezuela",
-    "home_team": "Turkey",
-    "tags": null,
-    "channels_all": [
-      "Fort Lauderdale",
-      "FL",
-      "FOX Soccer Plus"
-    ],
-    "raw_text": "6:00 pm - Men's International Friendly: Venezuela vs. Turkey"
-  },
-  {
-    "league": "INTLSC",
-    "time_local": "8:00 pm",
-    "away_team": "Men's International Friendly: Argentina",
-    "home_team": "Honduras",
-    "tags": null,
-    "channels_all": [
-      "College Station",
-      "TX",
-      "ESPN Unlimited",
-      "ESPN Deportes"
-    ],
-    "raw_text": "8:00 pm - Men's International Friendly: Argentina vs. Honduras"
-  },
-  {
-    "league": "CFL",
-    "time_local": "7:00 pm",
-    "away_team": "Edmonton Elks",
-    "home_team": "Ottawa Redblacks",
-    "tags": null,
-    "channels_all": [
-      "CBSSN | TSN",
-      "TSN+",
-      "RDS"
-    ],
-    "raw_text": "7:00 pm - Edmonton Elks vs. Ottawa Redblacks"
-  },
-  {
-    "league": "TRACK",
-    "time_local": "7:45 am",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:45 am - Mastercard NY Mini 10K"
-  },
-  {
-    "league": "TRACK",
-    "time_local": "9:30 am",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "San Francisco",
-      "CA"
-    ],
-    "raw_text": "9:30 am - T100 Triathlon World Tour"
-  },
-  {
-    "league": "TRACK",
-    "time_local": "4:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "College Station",
-      "TX",
-      "NBC",
-      "Peacock"
-    ],
-    "raw_text": "4:00 pm - USATF Lone Star Grand Prix"
+    "raw_text": "3:00 pm - USL Cup: Brooklyn FC vs. Portland Hearts of Pine"
   },
   {
     "league": "TDF",
@@ -1301,7 +651,7 @@
       "Sarrians",
       "France"
     ],
-    "raw_text": "8:30 am - UCI BMX Racing World Cup: Day 1"
+    "raw_text": "8:30 am - UCI BMX Racing World Cup: Day 2"
   },
   {
     "league": "TDF",
@@ -1310,115 +660,151 @@
     "home_team": "",
     "tags": null,
     "channels_all": [],
-    "raw_text": "9:15 am - Giro D'Italia Women: Stage 8"
+    "raw_text": "9:15 am - Giro D'Italia Women: Stage 9"
   },
   {
-    "league": "ECHL",
-    "time_local": "7:05 pm",
-    "away_team": "Kelly Cup Finals: Florida Everblades",
-    "home_team": "Kansas City Mavericks",
+    "league": "AHL",
+    "time_local": "6:05 pm",
+    "away_team": "Calder Cup Conference Finals: Toronto Marlies",
+    "home_team": "Wilkes-Barre/Scranton Penguins",
     "tags": [
-      "Game 2"
+      "Game 6"
     ],
     "channels_all": [],
-    "raw_text": "7:05 pm - Kelly Cup Finals: Florida Everblades vs. Kansas City Mavericks"
+    "raw_text": "6:05 pm - Calder Cup Conference Finals: Toronto Marlies vs. Wilkes-Barre/Scranton Penguins"
+  },
+  {
+    "league": "AHL",
+    "time_local": "8:05 pm",
+    "away_team": "Calder Cup Conference Finals: Chicago Wolves",
+    "home_team": "Colorado Eagles",
+    "tags": [
+      "Game 6"
+    ],
+    "channels_all": [],
+    "raw_text": "8:05 pm - Calder Cup Conference Finals: Chicago Wolves vs. Colorado Eagles"
   },
   {
     "league": "IMSA",
-    "time_local": "12:40 pm",
+    "time_local": "7:55 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
       "Peacock"
     ],
-    "raw_text": "12:40 pm - IMSA VP Racing SportsCar Challenge: Mid-Ohio Round 1"
+    "raw_text": "7:55 am - IMSA VP Racing SportsCar Challenge: Mid-Ohio Round 2"
   },
   {
     "league": "IMSA",
-    "time_local": "1:50 pm",
+    "time_local": "9:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
       "Peacock"
     ],
-    "raw_text": "1:50 pm - Mustang Challenge North America: Mid-Ohio Round 1"
+    "raw_text": "9:00 am - Mustang Challenge North America: Mid-Ohio Round 2"
+  },
+  {
+    "league": "IMSA",
+    "time_local": "12:10 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Peacock"
+    ],
+    "raw_text": "12:10 pm - IMSA Michelin Pilot Challenge: Mid-Ohio"
   },
   {
     "league": "MOTOGP",
-    "time_local": "8:55 am",
+    "time_local": "7:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
       "FS2",
-      "FOX One | SN+"
+      "FOX One | SN1"
     ],
-    "raw_text": "8:55 am - Hungary Sprint Race"
+    "raw_text": "7:00 am - Hungary Grand Prix"
   },
   {
     "league": "NHRA",
-    "time_local": "10:00 pm",
+    "time_local": "3:00 pm",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
-      "Qualifying Show 2 - Epping",
+      "Finals - Epping",
       "NH",
-      "FS1",
+      "FOX",
       "FOX One"
     ],
-    "raw_text": "10:00 pm - New England Nationals"
+    "raw_text": "3:00 pm - NHRA New England Nationals"
   },
   {
-    "league": "ROW",
-    "time_local": "1:10 pm",
-    "away_team": "159th Yale-Harvard Regatta: Harvard",
-    "home_team": "Yale",
+    "league": "PICK",
+    "time_local": "1:00 pm",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
+      "St. Louis",
+      "MO"
     ],
-    "raw_text": "1:10 pm - 159th Yale-Harvard Regatta: Harvard vs. Yale"
+    "raw_text": "1:00 pm - Major League Pickleball: Championship Sunday"
   },
   {
     "league": "RUG",
-    "time_local": "4:00 pm",
-    "away_team": "Major League Rugby: Old Glory DC",
-    "home_team": "Anthem Rugby Carolina",
+    "time_local": "2:00 pm",
+    "away_team": "Major League Rugby: New England Free Jacks",
+    "home_team": "Chicago Hounds",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "4:00 pm - Major League Rugby: Old Glory DC vs. Anthem Rugby Carolina"
+    "raw_text": "2:00 pm - Major League Rugby: New England Free Jacks vs. Chicago Hounds"
   },
   {
-    "league": "SMX",
-    "time_local": "4:00 pm",
-    "away_team": "",
-    "home_team": "",
+    "league": "RUG",
+    "time_local": "10:00 pm",
+    "away_team": "Major League Rugby: Seattle Seawolves",
+    "home_team": "California Legion",
     "tags": null,
     "channels_all": [
-      "Peacock"
-    ],
-    "raw_text": "4:00 pm - Pro Motocross Championship from Sacramento, CA"
-  },
-  {
-    "league": "WLL",
-    "time_local": "1:00 pm",
-    "away_team": "Boston Guard",
-    "home_team": "California Palms",
-    "tags": null,
-    "channels_all": [
-      "Charlotte",
-      "NC",
+      "ESPN2",
       "ESPN+",
-      "ESPN Select/Unlimited | TSN+"
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "1:00 pm - Boston Guard vs. California Palms"
+    "raw_text": "10:00 pm - Major League Rugby: Seattle Seawolves vs. California Legion"
+  },
+  {
+    "league": "UFL",
+    "time_local": "3:00 pm",
+    "away_team": "UFL Semifinal: DC Defenders",
+    "home_team": "Orlando Storm",
+    "tags": null,
+    "channels_all": [
+      "From Columbus",
+      "OH",
+      "ABC",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "3:00 pm - UFL Semifinal: DC Defenders vs. Orlando Storm"
+  },
+  {
+    "league": "UFL",
+    "time_local": "6:00 pm",
+    "away_team": "UFL Semifinal: Louisville Kings",
+    "home_team": "St. Louis Battlehawks",
+    "tags": null,
+    "channels_all": [
+      "FOX",
+      "FOX One"
+    ],
+    "raw_text": "6:00 pm - UFL Semifinal: Louisville Kings vs. St. Louis Battlehawks"
   },
   {
     "league": "WSL",
@@ -1432,6 +818,6 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "9:30 am - 2026 WSL World Championship Tour: Surf City El Salvador Pro"
+    "raw_text": "9:30 am - 2026 WSL Championship Tour: Surf City El Salvador Pro"
   }
 ]
