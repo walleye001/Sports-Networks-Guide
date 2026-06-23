@@ -2,91 +2,122 @@
   {
     "league": "FIFA",
     "time_local": "1:00 pm",
-    "away_team": "2026 FIFA World Cup Group Stage: Argentina",
-    "home_team": "Austria",
+    "away_team": "2026 FIFA World Cup Group Stage: Portugal",
+    "home_team": "Uzbekistan",
     "tags": null,
     "channels_all": [
-      "Group J - Arlington",
+      "Group K - Houston",
       "TX",
       "FOX",
       "FOX One",
       "Telemundo",
       "Peacock | TSN1/3/4/5",
       "TSN+",
-      "RDS | ViX"
+      "RDS | ViX",
+      "Azteca 7",
+      "Azteca Deportes"
     ],
-    "raw_text": "1:00 pm - 2026 FIFA World Cup Group Stage: Argentina vs. Austria"
+    "raw_text": "1:00 pm - 2026 FIFA World Cup Group Stage: Portugal vs. Uzbekistan"
   },
   {
     "league": "FIFA",
-    "time_local": "5:00 pm",
-    "away_team": "2026 FIFA World Cup Group Stage: France",
-    "home_team": "Iraq",
+    "time_local": "4:00 pm",
+    "away_team": "2026 FIFA World Cup Group Stage: England",
+    "home_team": "Ghana",
     "tags": null,
     "channels_all": [
-      "Group I - Philadelphia",
-      "PA",
+      "Group L - Foxborough",
+      "MA",
+      "FOX",
+      "FOX One",
+      "Telemundo",
+      "Peacock | TSN1/3/4",
+      "TSN+",
+      "RDS | ViX"
+    ],
+    "raw_text": "4:00 pm - 2026 FIFA World Cup Group Stage: England vs. Ghana"
+  },
+  {
+    "league": "FIFA",
+    "time_local": "7:00 pm",
+    "away_team": "2026 FIFA World Cup Group Stage: Panama",
+    "home_team": "Croatia",
+    "tags": null,
+    "channels_all": [
       "FOX",
       "FOX One",
       "Telemundo",
       "Peacock | TSN1/3/4/5",
       "TSN+",
+      "CTV",
+      "Crave",
       "RDS | ViX"
     ],
-    "raw_text": "5:00 pm - 2026 FIFA World Cup Group Stage: France vs. Iraq"
+    "raw_text": "7:00 pm - 2026 FIFA World Cup Group Stage: Panama vs. Croatia"
   },
   {
     "league": "FIFA",
-    "time_local": "8:00 pm",
-    "away_team": "2026 FIFA World Cup Group Stage: Norway",
-    "home_team": "Senegal",
+    "time_local": "10:00 pm",
+    "away_team": "2026 FIFA World Cup Group Stage: Columbia",
+    "home_team": "Congo DR",
     "tags": null,
     "channels_all": [
-      "Group I - East Rutherford",
-      "NJ",
-      "FOX",
+      "FS1",
       "FOX One",
       "Telemundo",
       "Peacock | TSN1/3/4/5",
       "TSN+",
       "RDS | Canal 5",
       "ViX",
-      "TUDN"
+      "TUDN",
+      "Azteca 7",
+      "Azteca Deportes"
     ],
-    "raw_text": "8:00 pm - 2026 FIFA World Cup Group Stage: Norway vs. Senegal"
+    "raw_text": "10:00 pm - 2026 FIFA World Cup Group Stage: Columbia vs. Congo DR"
   },
   {
-    "league": "FIFA",
-    "time_local": "11:00 pm",
-    "away_team": "2026 FIFA World Cup Group Stage: Jordan",
-    "home_team": "Algeria",
+    "league": "NBA",
+    "time_local": "8:00 pm",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
-      "Group J - Santa Clara",
-      "CA",
-      "FS1",
-      "FOX One",
-      "Telemundo",
-      "Peacock | TSN1/3/4/5",
-      "TSN+",
-      "RDS | ViX"
-    ],
-    "raw_text": "11:00 pm - 2026 FIFA World Cup Group Stage: Jordan vs. Algeria"
-  },
-  {
-    "league": "BSBL",
-    "time_local": "7:00 pm",
-    "away_team": "NCAA Men's College World Series Final: Oklahoma",
-    "home_team": "5North Carolina",
-    "tags": null,
-    "channels_all": [
-      "Game 3 - Omaha",
-      "NE",
+      "ABC",
       "ESPN",
-      "ESPNU",
-      "ESPN Unlimited | TSN+"
+      "ESPN Unlimited | SN",
+      "SN+"
     ],
-    "raw_text": "7:00 pm - NCAA Men's College World Series Final: Oklahoma vs. 5North Carolina"
+    "raw_text": "8:00 pm - 2026 NBA Draft: First Round"
+  },
+  {
+    "league": "WNBA",
+    "time_local": "10:00 pm",
+    "away_team": "New York Liberty",
+    "home_team": "Las Vegas Aces",
+    "tags": null,
+    "channels_all": [
+      "USA Network |",
+      "WWOR |",
+      "KMCC"
+    ],
+    "raw_text": "10:00 pm - New York Liberty vs. Las Vegas Aces",
+    "away_channels": [
+      "WWOR |"
+    ],
+    "home_channels": [
+      "KMCC"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "4:07 pm",
+    "away_team": "Houston Astros",
+    "home_team": "Toronto Blue Jays , MLB.TV, MLB Extra Innings | [[AWAY]] SCHN | SN, SN+)",
+    "tags": null,
+    "channels_all": [
+      "MLBN (5 PM"
+    ],
+    "raw_text": "4:07 pm - Houston Astros vs. Toronto Blue Jays , MLB.TV, MLB Extra Innings | [[AWAY]] SCHN | SN, SN+)"
   },
   {
     "league": "MLB",
@@ -95,7 +126,6 @@
     "home_team": "Tampa Bay Rays",
     "tags": null,
     "channels_all": [
-      "MLBN",
       "MLB.TV",
       "MLB Extra Innings |",
       "Royals.TV |"
@@ -112,18 +142,43 @@
     "home_team": "Detroit Tigers",
     "tags": null,
     "channels_all": [
-      "MLBN",
       "MLB.TV",
       "MLB Extra Innings |",
       "YES |",
-      "DSN"
+      "DSN | SN",
+      "SN+",
+      "TVAS",
+      "TVAS+"
     ],
     "raw_text": "6:40 pm - New York Yankees vs. Detroit Tigers",
     "away_channels": [
       "YES |"
     ],
     "home_channels": [
-      "DSN"
+      "DSN | SN",
+      "SN+",
+      "TVAS",
+      "TVAS+"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "6:40 pm",
+    "away_team": "Seattle Mariners",
+    "home_team": "Pittsburgh Pirates",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Mariners.TV |",
+      "SNP"
+    ],
+    "raw_text": "6:40 pm - Seattle Mariners vs. Pittsburgh Pirates",
+    "away_channels": [
+      "Mariners.TV |"
+    ],
+    "home_channels": [
+      "SNP"
     ]
   },
   {
@@ -160,31 +215,11 @@
   },
   {
     "league": "MLB",
-    "time_local": "7:07 pm",
-    "away_team": "Houston Astros",
-    "home_team": "Toronto Blue Jays",
-    "tags": null,
-    "channels_all": [
-      "ESPN Unlimited GOTD",
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "SCHN | SN",
-      "SN+"
-    ],
-    "raw_text": "7:07 pm - Houston Astros vs. Toronto Blue Jays",
-    "away_channels": [
-      "SCHN | SN",
-      "SN+"
-    ]
-  },
-  {
-    "league": "MLB",
     "time_local": "7:10 pm",
     "away_team": "Chicago Cubs",
     "home_team": "New York Mets",
     "tags": null,
     "channels_all": [
-      "Peacock GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "MARQ |",
@@ -241,6 +276,9 @@
     "home_team": "Minnesota Twins",
     "tags": null,
     "channels_all": [
+      "TBS",
+      "truTV",
+      "HBO Max",
       "MLB.TV",
       "MLB Extra Innings |",
       "SNLA |"
@@ -289,120 +327,65 @@
     "home_team": "Los Angeles Angels",
     "tags": null,
     "channels_all": [
+      "Peacock GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "MASN |",
-      "ABTV"
+      "ABTV | TVAS",
+      "TVAS+"
     ],
     "raw_text": "9:38 pm - Baltimore Orioles vs. Los Angeles Angels",
     "away_channels": [
       "MASN |"
     ],
     "home_channels": [
-      "ABTV"
+      "ABTV | TVAS",
+      "TVAS+"
     ]
   },
   {
     "league": "MLB",
-    "time_local": "10:10 pm",
+    "time_local": "9:40 pm",
     "away_team": "Atlanta Braves",
     "home_team": "San Diego Padres",
     "tags": null,
     "channels_all": [
-      "ESPN",
-      "ESPN Deportes",
-      "ESPN Unlimited"
+      "ESPN Unlimited GOTD",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "BravesVision",
+      "Gray Media |"
     ],
-    "raw_text": "10:10 pm - Atlanta Braves vs. San Diego Padres"
-  },
-  {
-    "league": "WNBA",
-    "time_local": "7:00 pm",
-    "away_team": "Chicago Sky",
-    "home_team": "Connecticut Sun",
-    "tags": null,
-    "channels_all": [
-      "WNBA League Pass |",
-      "WCIU |",
-      "NBCSB"
-    ],
-    "raw_text": "7:00 pm - Chicago Sky vs. Connecticut Sun",
+    "raw_text": "9:40 pm - Atlanta Braves vs. San Diego Padres",
     "away_channels": [
-      "WCIU |"
-    ],
-    "home_channels": [
-      "NBCSB"
+      "BravesVision",
+      "Gray Media |"
     ]
   },
   {
-    "league": "WNBA",
-    "time_local": "7:30 pm",
-    "away_team": "Toronto Tempo",
-    "home_team": "Atlanta Dream",
+    "league": "MLB",
+    "time_local": "9:45 pm",
+    "away_team": "Athletics",
+    "home_team": "San Francisco Giants",
     "tags": null,
     "channels_all": [
-      "From State Farm Arena",
-      "Atlanta",
-      "GA",
-      "WNBA League Pass |",
-      "TSN",
-      "TSN+ |",
-      "WANF",
-      "WPCH.2"
+      "MLBN",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "NBCSCA |",
+      "NBCSBA"
     ],
-    "raw_text": "7:30 pm - Toronto Tempo vs. Atlanta Dream",
+    "raw_text": "9:45 pm - Athletics vs. San Francisco Giants",
     "away_channels": [
-      "TSN",
-      "TSN+ |"
+      "NBCSCA |"
     ],
     "home_channels": [
-      "WANF",
-      "WPCH.2"
-    ]
-  },
-  {
-    "league": "WNBA",
-    "time_local": "8:00 pm",
-    "away_team": "Phoenix Mercury",
-    "home_team": "Indiana Fever",
-    "tags": null,
-    "channels_all": [
-      "USA Network |",
-      "KTVK",
-      "KPHE |",
-      "WTHR"
-    ],
-    "raw_text": "8:00 pm - Phoenix Mercury vs. Indiana Fever",
-    "away_channels": [
-      "KTVK",
-      "KPHE |"
-    ],
-    "home_channels": [
-      "WTHR"
-    ]
-  },
-  {
-    "league": "WNBA",
-    "time_local": "10:00 pm",
-    "away_team": "Dallas Wings",
-    "home_team": "Seattle Storm",
-    "tags": null,
-    "channels_all": [
-      "WNBA League Pass |",
-      "KFAA |",
-      "KUNS"
-    ],
-    "raw_text": "10:00 pm - Dallas Wings vs. Seattle Storm",
-    "away_channels": [
-      "KFAA |"
-    ],
-    "home_channels": [
-      "KUNS"
+      "NBCSBA"
     ]
   },
   {
     "league": "TENN",
-    "time_local": "6:00 am",
+    "time_local": "5:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
@@ -411,7 +394,7 @@
       "WTA",
       "ATP"
     ],
-    "raw_text": "6:00 am - Eastbourne , Bad Homburg, & Mallorca"
+    "raw_text": "5:00 am - Eastbourne , Bad Homburg, & Mallorca"
   },
   {
     "league": "TENN",
@@ -429,29 +412,104 @@
     "raw_text": "6:00 am - Wimbledon: Qualifying"
   },
   {
-    "league": "AUSL",
-    "time_local": "8:00 pm",
-    "away_team": "Oklahoma City Spark",
-    "home_team": "Utah Talons",
-    "tags": null,
-    "channels_all": [
-      "ESPN2",
-      "ESPN Unlimited | TSN+"
-    ],
-    "raw_text": "8:00 pm - Oklahoma City Spark vs. Utah Talons"
-  },
-  {
-    "league": "WSL",
-    "time_local": "6:30 am",
+    "league": "MISC",
+    "time_local": "10:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
-      "Saquarema Rio de Janeiro",
-      "Brazil",
+      "Minneapolis",
+      "MN",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:30 am - WSL Championship Tour: VIVO Rio Pro"
+    "raw_text": "10:00 am - 2026 Special Olympics USA Games: Powerlifting"
+  },
+  {
+    "league": "MISC",
+    "time_local": "10:00 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Minneapolis",
+      "MN",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "10:00 am - 2026 Special Olympics USA Games: Athletics"
+  },
+  {
+    "league": "MISC",
+    "time_local": "10:00 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Minneapolis",
+      "MN",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "10:00 am - 2026 Special Olympics USA Games: Swimming"
+  },
+  {
+    "league": "AUSL",
+    "time_local": "7:00 pm",
+    "away_team": "Chicago Bandits",
+    "home_team": "Texas Volts",
+    "tags": null,
+    "channels_all": [
+      "ESPNU",
+      "ESPN Unlimited | TSN+"
+    ],
+    "raw_text": "7:00 pm - Chicago Bandits vs. Texas Volts"
+  },
+  {
+    "league": "AUSL",
+    "time_local": "9:00 pm",
+    "away_team": "Oklahoma City Spark",
+    "home_team": "Utah Talons",
+    "tags": null,
+    "channels_all": [
+      "CBSSN | TSN+"
+    ],
+    "raw_text": "9:00 pm - Oklahoma City Spark vs. Utah Talons"
+  },
+  {
+    "league": "CRIC",
+    "time_local": "5:30 am",
+    "away_team": "2026 ICC Women's T20 World Cup: New Zealand",
+    "home_team": "Scotland",
+    "tags": null,
+    "channels_all": [
+      "Group B - Bristol",
+      "England"
+    ],
+    "raw_text": "5:30 am - 2026 ICC Women's T20 World Cup: New Zealand vs. Scotland"
+  },
+  {
+    "league": "CRIC",
+    "time_local": "9:30 am",
+    "away_team": "2026 ICC Women's T20 World Cup: Ireland",
+    "home_team": "Sri Lanka",
+    "tags": null,
+    "channels_all": [
+      "Group B - Bristol",
+      "England"
+    ],
+    "raw_text": "9:30 am - 2026 ICC Women's T20 World Cup: Ireland vs. Sri Lanka"
+  },
+  {
+    "league": "CRIC",
+    "time_local": "1:30 pm",
+    "away_team": "2026 ICC Women's T20 World Cup: Australia",
+    "home_team": "Pakistan",
+    "tags": null,
+    "channels_all": [
+      "Group A - Leeds",
+      "England"
+    ],
+    "raw_text": "1:30 pm - 2026 ICC Women's T20 World Cup: Australia vs. Pakistan"
   }
 ]
