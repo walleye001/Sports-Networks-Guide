@@ -1,83 +1,25 @@
 [
   {
-    "league": "WNBA",
-    "time_local": "8:00 pm",
-    "away_team": "Las Vegas Aces",
-    "home_team": "Toronto Tempo",
+    "league": "MLB",
+    "time_local": "6:40 pm",
+    "away_team": "Los Angeles Dodgers",
+    "home_team": "Philadelphia Phillies",
     "tags": null,
     "channels_all": [
-      "Peacock",
-      "NBCSN |",
-      "KMCC |",
-      "TSN",
-      "TSN+"
+      "TBS",
+      "truTV",
+      "HBO Max",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "SNLA |",
+      "NBCSP | SN+"
     ],
-    "raw_text": "8:00 pm - Las Vegas Aces vs. Toronto Tempo",
+    "raw_text": "6:40 pm - Los Angeles Dodgers vs. Philadelphia Phillies",
     "away_channels": [
-      "KMCC |"
+      "SNLA |"
     ],
     "home_channels": [
-      "TSN",
-      "TSN+"
-    ]
-  },
-  {
-    "league": "WNBA",
-    "time_local": "8:00 pm",
-    "away_team": "New York Liberty",
-    "home_team": "Dallas Wings",
-    "tags": null,
-    "channels_all": [
-      "WNBA League Pass |",
-      "WWOR |",
-      "KFAA"
-    ],
-    "raw_text": "8:00 pm - New York Liberty vs. Dallas Wings",
-    "away_channels": [
-      "WWOR |"
-    ],
-    "home_channels": [
-      "KFAA"
-    ]
-  },
-  {
-    "league": "WNBA",
-    "time_local": "10:00 pm",
-    "away_team": "Minnesota Lynx",
-    "home_team": "Seattle Storm",
-    "tags": null,
-    "channels_all": [
-      "USA Network |",
-      "Victory+ |",
-      "KUNS"
-    ],
-    "raw_text": "10:00 pm - Minnesota Lynx vs. Seattle Storm",
-    "away_channels": [
-      "Victory+ |"
-    ],
-    "home_channels": [
-      "KUNS"
-    ]
-  },
-  {
-    "league": "WNBA",
-    "time_local": "10:00 pm",
-    "away_team": "Washington Mystics",
-    "home_team": "Golden State Valkyries",
-    "tags": null,
-    "channels_all": [
-      "WNBA League Pass |",
-      "MNMT |",
-      "KPIX",
-      "KOVR | NBA TV Canada"
-    ],
-    "raw_text": "10:00 pm - Washington Mystics vs. Golden State Valkyries",
-    "away_channels": [
-      "MNMT |"
-    ],
-    "home_channels": [
-      "KPIX",
-      "KOVR | NBA TV Canada"
+      "NBCSP | SN+"
     ]
   },
   {
@@ -107,8 +49,7 @@
       "MLB Extra Innings |",
       "SNP |",
       "YES | SN1",
-      "SN+",
-      "RDS"
+      "SN+"
     ],
     "raw_text": "7:05 pm - Pittsburgh Pirates vs. New York Yankees",
     "away_channels": [
@@ -116,8 +57,7 @@
     ],
     "home_channels": [
       "YES | SN1",
-      "SN+",
-      "RDS"
+      "SN+"
     ]
   },
   {
@@ -160,18 +100,6 @@
   },
   {
     "league": "MLB",
-    "time_local": "7:10 pm",
-    "away_team": "Los Angeles Dodgers",
-    "home_team": "Philadelphia Phillies",
-    "tags": null,
-    "channels_all": [
-      "ESPN",
-      "ESPN Unlimited | SN+"
-    ],
-    "raw_text": "7:10 pm - Los Angeles Dodgers vs. Philadelphia Phillies"
-  },
-  {
-    "league": "MLB",
     "time_local": "7:15 pm",
     "away_team": "San Diego Padres",
     "home_team": "Atlanta Braves",
@@ -179,11 +107,17 @@
     "channels_all": [
       "MLB.TV",
       "MLB Extra Innings |",
-      "Padres.TV |"
+      "Padres.TV |",
+      "BravesVision",
+      "Gray Media"
     ],
     "raw_text": "7:15 pm - San Diego Padres vs. Atlanta Braves",
     "away_channels": [
       "Padres.TV |"
+    ],
+    "home_channels": [
+      "BravesVision",
+      "Gray Media"
     ]
   },
   {
@@ -248,14 +182,16 @@
       "MLB.TV",
       "MLB Extra Innings |",
       "DSN |",
-      "MARQ"
+      "MARQ | TSN1/3/4",
+      "TSN+"
     ],
     "raw_text": "8:05 pm - Detroit Tigers vs. Chicago Cubs",
     "away_channels": [
       "DSN |"
     ],
     "home_channels": [
-      "MARQ"
+      "MARQ | TSN1/3/4",
+      "TSN+"
     ]
   },
   {
@@ -296,6 +232,26 @@
   },
   {
     "league": "MLB",
+    "time_local": "9:38 pm",
+    "away_team": "St. Louis Cardinals",
+    "home_team": "Los Angeles Angels",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Cardinals.TV |",
+      "ABTV"
+    ],
+    "raw_text": "9:38 pm - St. Louis Cardinals vs. Los Angeles Angels",
+    "away_channels": [
+      "Cardinals.TV |"
+    ],
+    "home_channels": [
+      "ABTV"
+    ]
+  },
+  {
+    "league": "MLB",
     "time_local": "9:40 pm",
     "away_team": "Athletics",
     "home_team": "Arizona Diamondbacks",
@@ -319,54 +275,12 @@
     "channels_all": [
       "MLB.TV",
       "MLB Extra Innings |",
-      "Reds.TV",
-      "Gray Media",
-      "WXIX-FOX19 |"
+      "Reds.TV |"
     ],
     "raw_text": "9:40 pm - Cincinnati Reds vs. Seattle Mariners",
     "away_channels": [
-      "Reds.TV",
-      "Gray Media",
-      "WXIX-FOX19 |"
+      "Reds.TV |"
     ]
-  },
-  {
-    "league": "MLB",
-    "time_local": "10:10 pm",
-    "away_team": "St. Louis Cardinals",
-    "home_team": "Los Angeles Angels",
-    "tags": null,
-    "channels_all": [
-      "ESPN",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "10:10 pm - St. Louis Cardinals vs. Los Angeles Angels"
-  },
-  {
-    "league": "TENN",
-    "time_local": "5:00 am",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "ATP",
-      "WTA",
-      "Tennis Channel",
-      "Tennis Channel app"
-    ],
-    "raw_text": "5:00 am - Kitzbuhel , Estoril , Hamburg & & Prague"
-  },
-  {
-    "league": "INDY",
-    "time_local": "3:00 pm",
-    "away_team": "",
-    "home_team": "",
-    "tags": null,
-    "channels_all": [
-      "FOX",
-      "FOX One"
-    ],
-    "raw_text": "3:00 pm - Racing from Nashville Superspeedway"
   },
   {
     "league": "CFB",
@@ -378,7 +292,7 @@
       "SEC Network",
       "ESPN Unlimited"
     ],
-    "raw_text": "9:00 am - SEC Football Kickoff - Day 1"
+    "raw_text": "9:00 am - SEC Football Kickoff - Day 2"
   },
   {
     "league": "CFB",
@@ -390,27 +304,25 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "11:00 am - CUSA Football Kickoff Show"
+    "raw_text": "11:00 am - MEAC Football Media Day"
+  },
+  {
+    "league": "CFB",
+    "time_local": "12:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:00 pm - UAC Football Kickoff"
   },
   {
     "league": "TBT",
     "time_local": "7:00 pm",
-    "away_team": "La Familia",
-    "home_team": "The Ville",
-    "tags": [
-      "Opening Round - Game 2 of 3"
-    ],
-    "channels_all": [
-      "FS1",
-      "FOX One"
-    ],
-    "raw_text": "7:00 pm - La Familia vs. The Ville"
-  },
-  {
-    "league": "TBT",
-    "time_local": "9:00 pm",
-    "away_team": "The Enchantment",
-    "home_team": "Aftershocks",
+    "away_team": "Boeheim's Army",
+    "home_team": "Hall In",
     "tags": [
       "Opening Round - Game 1 of 3"
     ],
@@ -418,13 +330,27 @@
       "FS1",
       "FOX One"
     ],
-    "raw_text": "9:00 pm - The Enchantment vs. Aftershocks"
+    "raw_text": "7:00 pm - Boeheim's Army vs. Hall In"
+  },
+  {
+    "league": "TBT",
+    "time_local": "9:00 pm",
+    "away_team": "JHX Hoops",
+    "home_team": "Purple Reign",
+    "tags": [
+      "Opening Round - Game 1 of 3"
+    ],
+    "channels_all": [
+      "FS1",
+      "FOX One"
+    ],
+    "raw_text": "9:00 pm - JHX Hoops vs. Purple Reign"
   },
   {
     "league": "LLWS",
-    "time_local": "10:00 am",
-    "away_team": "Little League Softball Regionals: St. Albans, VT",
-    "home_team": "Worcester, MA",
+    "time_local": "9:00 am",
+    "away_team": "Little League Softball Qualifying: Gorham, ME",
+    "home_team": "St. Albans, VT",
     "tags": null,
     "channels_all": [
       "New England Region - Bristol",
@@ -432,83 +358,13 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 am - Little League Softball Regionals: St. Albans, VT vs. Worcester, MA"
+    "raw_text": "9:00 am - Little League Softball Qualifying: Gorham, ME vs. St. Albans, VT"
   },
   {
     "league": "LLWS",
-    "time_local": "10:00 am",
-    "away_team": "Little League Softball Qualifying: Columbia, MO",
-    "home_team": "Elmhurst, IL",
-    "tags": null,
-    "channels_all": [
-      "Central Region - Whitestown",
-      "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:00 am - Little League Softball Qualifying: Columbia, MO vs. Elmhurst, IL"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "10:00 am",
-    "away_team": "Little League Softball Qualifying: Winterville, NC",
-    "home_team": "Lake Mary, FL",
-    "tags": null,
-    "channels_all": [
-      "Southeast Region - Warner Robins",
-      "GA",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:00 am - Little League Softball Qualifying: Winterville, NC vs. Lake Mary, FL"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "11:00 am",
-    "away_team": "Little League Softball Qualifying: Inez, TX",
-    "home_team": "Helotes, TX",
-    "tags": null,
-    "channels_all": [
-      "Southwest Region - Waco",
-      "TX",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "11:00 am - Little League Softball Qualifying: Inez, TX vs. Helotes, TX"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "12:00 pm",
-    "away_team": "Little League Softball Regionals: Sahuarita, AZ",
-    "home_team": "Honolulu, HI",
-    "tags": null,
-    "channels_all": [
-      "West Region - San Bernardino",
-      "CA",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "12:00 pm - Little League Softball Regionals: Sahuarita, AZ vs. Honolulu, HI"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "1:00 pm",
-    "away_team": "Little League Softball Qualifying: St. Clair, MI",
-    "home_team": "Saint Charles, MN",
-    "tags": null,
-    "channels_all": [
-      "Central Region - Whitestown",
-      "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "1:00 pm - Little League Softball Qualifying: St. Clair, MI vs. Saint Charles, MN"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "1:00 pm",
-    "away_team": "Little League Softball Qualifying: Delmar, MD",
-    "home_team": "Washington, DC",
+    "time_local": "11:30 am",
+    "away_team": "Little League Softball Qualifying: Massapequa, NY",
+    "home_team": "Delmar, MD",
     "tags": null,
     "channels_all": [
       "Mid-Atlantic Region - Bristol",
@@ -516,41 +372,13 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "1:00 pm - Little League Softball Qualifying: Delmar, MD vs. Washington, DC"
+    "raw_text": "11:30 am - Little League Softball Qualifying: Massapequa, NY vs. Delmar, MD"
   },
   {
     "league": "LLWS",
-    "time_local": "1:00 pm",
-    "away_team": "Little League Softball Qualifying: Taylors, SC",
-    "home_team": "Warner Robbins, GA",
-    "tags": null,
-    "channels_all": [
-      "Southeast Region - Warner Robins",
-      "GA",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "1:00 pm - Little League Softball Qualifying: Taylors, SC vs. Warner Robbins, GA"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "2:00 pm",
-    "away_team": "Little League Softball Qualifying: Tulsa, OK",
-    "home_team": "Kenner, LA",
-    "tags": null,
-    "channels_all": [
-      "Southwest Region - Waco",
-      "TX",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "2:00 pm - Little League Softball Qualifying: Tulsa, OK vs. Kenner, LA"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "3:00 pm",
-    "away_team": "Little League Softball Qualifying: San Marino, CA",
-    "home_team": "Santa Clara, UT",
+    "time_local": "12:00 pm",
+    "away_team": "Little League Softball Qualifying: Sahuarita, AZ",
+    "home_team": "San Marino, CA",
     "tags": null,
     "channels_all": [
       "West Region - San Bernardino",
@@ -558,41 +386,41 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "3:00 pm - Little League Softball Qualifying: San Marino, CA vs. Santa Clara, UT"
+    "raw_text": "12:00 pm - Little League Softball Qualifying: Sahuarita, AZ vs. San Marino, CA"
   },
   {
     "league": "LLWS",
-    "time_local": "4:00 pm",
-    "away_team": "Little League Softball Qualifying: Floyds Knobs, IN",
-    "home_team": "Owensboro, KY",
+    "time_local": "2:00 pm",
+    "away_team": "Little League Softball Qualifying: Toms River, NJ",
+    "home_team": "Minersville, PA",
     "tags": null,
     "channels_all": [
-      "Central Region - Whitestown",
-      "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "4:00 pm - Little League Softball Qualifying: Floyds Knobs, IN vs. Owensboro, KY"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "4:00 pm",
-    "away_team": "Little League Softball Qualifying: Gorham, ME",
-    "home_team": "Concord, NH",
-    "tags": null,
-    "channels_all": [
-      "New England Region - Bristol",
+      "Mid-Atlantic Region - Bristol",
       "CT",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "4:00 pm - Little League Softball Qualifying: Gorham, ME vs. Concord, NH"
+    "raw_text": "2:00 pm - Little League Softball Qualifying: Toms River, NJ vs. Minersville, PA"
   },
   {
     "league": "LLWS",
-    "time_local": "6:00 pm",
-    "away_team": "Little League Softball Qualifying: Soldotna, AK",
-    "home_team": "tbd",
+    "time_local": "2:00 pm",
+    "away_team": "Little League Softball Qualifying: Warner Robins, GA",
+    "home_team": "Winterville, NC",
+    "tags": null,
+    "channels_all": [
+      "Southeast Region - Warner Robins",
+      "GA",
+      "ESPN",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "2:00 pm - Little League Softball Qualifying: Warner Robins, GA vs. Winterville, NC"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "3:00 pm",
+    "away_team": "Little League Softball Qualifying: Hermiston, OR",
+    "home_team": "Missoula, MT",
     "tags": null,
     "channels_all": [
       "Northwest Region - San Bernardino",
@@ -600,55 +428,55 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "6:00 pm - Little League Softball Qualifying: Soldotna, AK vs. tbd"
+    "raw_text": "3:00 pm - Little League Softball Qualifying: Hermiston, OR vs. Missoula, MT"
   },
   {
     "league": "LLWS",
-    "time_local": "6:00 pm",
-    "away_team": "Little League Softball Qualifying: Anchorage, AK",
-    "home_team": "Hermiston, OR",
-    "tags": null,
-    "channels_all": [
-      "Northwest Region - San Bernardino",
-      "CA",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Little League Softball Qualifying: Anchorage, AK vs. Hermiston, OR"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "7:00 pm",
+    "time_local": "3:45 pm",
     "away_team": "Little League Softball Qualifying: tbd",
     "home_team": "tbd",
     "tags": null,
     "channels_all": [
       "Central Region - Whitestown",
       "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
+      "ESPN",
+      "ESPN Unlimited"
     ],
-    "raw_text": "7:00 pm - Little League Softball Qualifying: tbd vs. tbd"
+    "raw_text": "3:45 pm - Little League Softball Qualifying: tbd vs. tbd"
   },
   {
     "league": "LLWS",
-    "time_local": "7:00 pm",
-    "away_team": "Little League Softball Qualifying: Massapequa, NY",
-    "home_team": "Middletown, DE",
+    "time_local": "4:30 pm",
+    "away_team": "Little League Softball Qualifying: Bristol, CT",
+    "home_team": "Cranston, RI",
     "tags": null,
     "channels_all": [
-      "Mid-Atlantic Region - Bristol",
+      "New England Region - Bristol",
       "CT",
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "7:00 pm - Little League Softball Qualifying: Massapequa, NY vs. Middletown, DE"
+    "raw_text": "4:30 pm - Little League Softball Qualifying: Bristol, CT vs. Cranston, RI"
   },
   {
     "league": "LLWS",
-    "time_local": "9:00 pm",
-    "away_team": "Little League Softball Qualifying: Missoula, MT",
-    "home_team": "Monument, CO",
+    "time_local": "5:30 pm",
+    "away_team": "Little League Softball Qualifying: Helotes, TX",
+    "home_team": "River Ridge, LA",
+    "tags": null,
+    "channels_all": [
+      "Southwest Region - Waco",
+      "TX",
+      "ESPN",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "5:30 pm - Little League Softball Qualifying: Helotes, TX vs. River Ridge, LA"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "6:00 pm",
+    "away_team": "Little League Softball Qualifying: Boise, ID",
+    "home_team": "Snohomish, WA",
     "tags": null,
     "channels_all": [
       "Northwest Region - San Bernardino",
@@ -656,32 +484,73 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "9:00 pm - Little League Softball Qualifying: Missoula, MT vs. Monument, CO"
+    "raw_text": "6:00 pm - Little League Softball Qualifying: Boise, ID vs. Snohomish, WA"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "9:00 pm",
+    "away_team": "Little League Softball Qualifying: Las Vegas, NV",
+    "home_team": "Live Oak, CA",
+    "tags": null,
+    "channels_all": [
+      "West Region - San Bernardino",
+      "CA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - Little League Softball Qualifying: Las Vegas, NV vs. Live Oak, CA"
   },
   {
     "league": "MISC",
-    "time_local": "8:30 am",
+    "time_local": "9:55 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Oklahoma City",
+      "OK"
+    ],
+    "raw_text": "9:55 am - ICF Canoe Slalom World Championships: Day 3"
+  },
+  {
+    "league": "MISC",
+    "time_local": "3:20 pm",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
       "Oklahoma City",
       "OK",
-      "Peacock"
+      "Peacock",
+      "Planet Canoe on YouTube"
     ],
-    "raw_text": "8:30 am - ICF Canoe Slalom World Championships: Day 1"
+    "raw_text": "3:20 pm - ICF Canoe Slalom World Championships: Day 2"
   },
   {
-    "league": "AUSL",
-    "time_local": "7:00 pm",
-    "away_team": "Oklahoma City Spark",
-    "home_team": "Carolina Blaze",
+    "league": "MISC",
+    "time_local": "8:00 pm",
+    "away_team": "",
+    "home_team": "",
     "tags": null,
     "channels_all": [
-      "ESPN2",
-      "ESPN Unlimited | TSN+"
+      "Atlanta",
+      "GA",
+      "TNT",
+      "HBO Max"
     ],
-    "raw_text": "7:00 pm - Oklahoma City Spark vs. Carolina Blaze"
+    "raw_text": "8:00 pm - \"Dunkman\": Group Stage A"
+  },
+  {
+    "league": "TDF",
+    "time_local": "6:30 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Peacock",
+      "NBCSN"
+    ],
+    "raw_text": "6:30 am - Tour de France: Stage 16"
   },
   {
     "league": "DARTS",
@@ -695,6 +564,6 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "2:00 pm - 2026 World Matchplay: First Round"
+    "raw_text": "2:00 pm - 2026 World Matchplay: Second Round"
   }
 ]
