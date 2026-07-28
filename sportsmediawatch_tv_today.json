@@ -1,22 +1,92 @@
 [
   {
-    "league": "MLB",
-    "time_local": "2:35 pm",
-    "away_team": "Seattle Mariners",
-    "home_team": "Texas Rangers",
+    "league": "WNBA",
+    "time_local": "7:30 pm",
+    "away_team": "Connecticut Sun",
+    "home_team": "Washington Mystics",
     "tags": null,
     "channels_all": [
-      "MLB.TV",
-      "MLB Extra Innings |",
-      "Mariners.TV |",
-      "RSN"
+      "NBA TV |",
+      "NBCSB |",
+      "MNMT | NBA TV Canada"
     ],
-    "raw_text": "2:35 pm - Seattle Mariners vs. Texas Rangers",
+    "raw_text": "7:30 pm - Connecticut Sun vs. Washington Mystics",
     "away_channels": [
-      "Mariners.TV |"
+      "NBCSB |"
     ],
     "home_channels": [
-      "RSN"
+      "MNMT | NBA TV Canada"
+    ]
+  },
+  {
+    "league": "WNBA",
+    "time_local": "8:00 pm",
+    "away_team": "Toronto Tempo",
+    "home_team": "Minnesota Lynx",
+    "tags": null,
+    "channels_all": [
+      "WNBA League Pass |",
+      "TSN",
+      "TSN+ |"
+    ],
+    "raw_text": "8:00 pm - Toronto Tempo vs. Minnesota Lynx",
+    "away_channels": [
+      "TSN",
+      "TSN+ |"
+    ]
+  },
+  {
+    "league": "WNBA",
+    "time_local": "9:30 pm",
+    "away_team": "Indiana Fever",
+    "home_team": "Seattle Storm",
+    "tags": null,
+    "channels_all": [
+      "ESPN",
+      "ESPN Unlimited |",
+      "WALV"
+    ],
+    "raw_text": "9:30 pm - Indiana Fever vs. Seattle Storm",
+    "away_channels": [
+      "WALV"
+    ]
+  },
+  {
+    "league": "WNBA",
+    "time_local": "10:00 pm",
+    "away_team": "New York Liberty",
+    "home_team": "Los Angeles Sparks",
+    "tags": null,
+    "channels_all": [
+      "WNBA League Pass |",
+      "WWOR |",
+      "SPECSN | NBA TV Canada"
+    ],
+    "raw_text": "10:00 pm - New York Liberty vs. Los Angeles Sparks",
+    "away_channels": [
+      "WWOR |"
+    ],
+    "home_channels": [
+      "SPECSN | NBA TV Canada"
+    ]
+  },
+  {
+    "league": "WNBA",
+    "time_local": "10:00 pm",
+    "away_team": "Portland Fire",
+    "home_team": "Las Vegas Aces",
+    "tags": null,
+    "channels_all": [
+      "WNBA League Pass |",
+      "KPDX |",
+      "KMCC"
+    ],
+    "raw_text": "10:00 pm - Portland Fire vs. Las Vegas Aces",
+    "away_channels": [
+      "KPDX |"
+    ],
+    "home_channels": [
+      "KMCC"
     ]
   },
   {
@@ -77,6 +147,22 @@
   },
   {
     "league": "MLB",
+    "time_local": "6:40 pm",
+    "away_team": "Texas Rangers",
+    "home_team": "Tampa Bay Rays",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "RSN |"
+    ],
+    "raw_text": "6:40 pm - Texas Rangers vs. Tampa Bay Rays",
+    "away_channels": [
+      "RSN |"
+    ]
+  },
+  {
+    "league": "MLB",
     "time_local": "6:45 pm",
     "away_team": "Toronto Blue Jays",
     "home_team": "Washington Nationals",
@@ -85,12 +171,16 @@
       "MLB.TV",
       "MLB Extra Innings |",
       "Nationals.TV | SN",
-      "SN+"
+      "SN+",
+      "TVAS",
+      "TVAS+"
     ],
     "raw_text": "6:45 pm - Toronto Blue Jays vs. Washington Nationals",
     "home_channels": [
       "Nationals.TV | SN",
-      "SN+"
+      "SN+",
+      "TVAS",
+      "TVAS+"
     ]
   },
   {
@@ -102,12 +192,14 @@
     "channels_all": [
       "MLB.TV",
       "MLB Extra Innings |",
-      "BravesVision |",
+      "BravesVision",
+      "Gray Media |",
       "SNY"
     ],
     "raw_text": "7:10 pm - Atlanta Braves vs. New York Mets",
     "away_channels": [
-      "BravesVision |"
+      "BravesVision",
+      "Gray Media |"
     ],
     "home_channels": [
       "SNY"
@@ -120,10 +212,30 @@
     "home_team": "Cincinnati Reds",
     "tags": null,
     "channels_all": [
-      "ESPN",
-      "ESPN Unlimited"
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "CleGuardians.TV |"
     ],
-    "raw_text": "7:10 pm - Cleveland Guardians vs. Cincinnati Reds"
+    "raw_text": "7:10 pm - Cleveland Guardians vs. Cincinnati Reds",
+    "away_channels": [
+      "CleGuardians.TV |"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "7:40 pm",
+    "away_team": "Kansas City Royals",
+    "home_team": "Minnesota Twins",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Royals.TV |"
+    ],
+    "raw_text": "7:40 pm - Kansas City Royals vs. Minnesota Twins",
+    "away_channels": [
+      "Royals.TV |"
+    ]
   },
   {
     "league": "MLB",
@@ -135,14 +247,16 @@
       "MLB.TV",
       "MLB Extra Innings |",
       "YES |",
-      "CHSN"
+      "CHSN | SN1",
+      "SN+"
     ],
     "raw_text": "7:40 pm - New York Yankees vs. Chicago White Sox",
     "away_channels": [
       "YES |"
     ],
     "home_channels": [
-      "CHSN"
+      "CHSN | SN1",
+      "SN+"
     ]
   },
   {
@@ -152,6 +266,9 @@
     "home_team": "St. Louis Cardinals",
     "tags": null,
     "channels_all": [
+      "TBS",
+      "truTV",
+      "HBO Max",
       "MLB.TV",
       "MLB Extra Innings |",
       "MARQ |"
@@ -168,19 +285,18 @@
     "home_team": "Los Angeles Angels",
     "tags": null,
     "channels_all": [
+      "ESPN Unlimited GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "SCHN |",
-      "KCOP-FOX11+",
-      "FDSN W"
+      "ABTV"
     ],
     "raw_text": "9:38 pm - Houston Astros vs. Los Angeles Angels",
     "away_channels": [
       "SCHN |"
     ],
     "home_channels": [
-      "KCOP-FOX11+",
-      "FDSN W"
+      "ABTV"
     ]
   },
   {
@@ -193,14 +309,33 @@
       "MLB.TV",
       "MLB Extra Innings |",
       "NESN |",
-      "NBCSCA"
+      "NBCSCA | TVAS",
+      "TVAS+"
     ],
     "raw_text": "9:40 pm - Boston Red Sox vs. Athletics",
     "away_channels": [
       "NESN |"
     ],
     "home_channels": [
-      "NBCSCA"
+      "NBCSCA | TVAS",
+      "TVAS+"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "9:40 pm",
+    "away_team": "Colorado Rockies",
+    "home_team": "San Diego Padres",
+    "tags": null,
+    "channels_all": [
+      "MLBN Alt.",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Rockies.TV |"
+    ],
+    "raw_text": "9:40 pm - Colorado Rockies vs. San Diego Padres",
+    "away_channels": [
+      "Rockies.TV |"
     ]
   },
   {
@@ -210,6 +345,7 @@
     "home_team": "San Francisco Giants",
     "tags": null,
     "channels_all": [
+      "MLBN",
       "MLB.TV",
       "MLB Extra Innings |",
       "Brewers.TV |",
@@ -221,6 +357,27 @@
     ],
     "home_channels": [
       "NBCSBA"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "10:10 pm",
+    "away_team": "Seattle Mariners",
+    "home_team": "Los Angeles Dodgers",
+    "tags": null,
+    "channels_all": [
+      "Peacock GOTD",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Mariners.TV |",
+      "SNLA | SN+"
+    ],
+    "raw_text": "10:10 pm - Seattle Mariners vs. Los Angeles Dodgers",
+    "away_channels": [
+      "Mariners.TV |"
+    ],
+    "home_channels": [
+      "SNLA | SN+"
     ]
   },
   {
@@ -250,32 +407,74 @@
     "raw_text": "10:00 pm - Los Cabos : Early Rounds"
   },
   {
+    "league": "CFB",
+    "time_local": "11:30 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "11:30 am - Big Ten Media Days - Day 1"
+  },
+  {
+    "league": "MISC",
+    "time_local": "8:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Atlanta",
+      "GA",
+      "TNT",
+      "HBO Max"
+    ],
+    "raw_text": "8:00 pm - \"Dunkman\": Group Stage B"
+  },
+  {
     "league": "INTLSC",
-    "time_local": "7:00 pm",
-    "away_team": "CONCACAF U-20 Championship: Antigua and Barbuda",
-    "home_team": "Guatemala",
+    "time_local": "5:00 pm",
+    "away_team": "CONCACAF U-20 Championship: Haiti",
+    "home_team": "Cuba",
     "tags": null,
     "channels_all": [
       "Puebla",
       "Mexico",
       "FS2",
-      "FOX One"
+      "FOX One",
+      "ViX"
     ],
-    "raw_text": "7:00 pm - CONCACAF U-20 Championship: Antigua and Barbuda vs. Guatemala"
+    "raw_text": "5:00 pm - CONCACAF U-20 Championship: Haiti vs. Cuba"
   },
   {
     "league": "INTLSC",
     "time_local": "10:00 pm",
-    "away_team": "CONCACAF U-20 Championship: Costa Rica",
-    "home_team": "Mexico",
+    "away_team": "CONCACAF U-20 Championship: El Salvador",
+    "home_team": "United States",
     "tags": null,
     "channels_all": [
       "Puebla",
       "Mexico",
       "FS2",
-      "FOX One"
+      "FOX One",
+      "ViX"
     ],
-    "raw_text": "10:00 pm - CONCACAF U-20 Championship: Costa Rica vs. Mexico"
+    "raw_text": "10:00 pm - CONCACAF U-20 Championship: El Salvador vs. United States"
+  },
+  {
+    "league": "SWIM",
+    "time_local": "9:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Indianapolis",
+      "IN",
+      "Peacock",
+      "NBCSN"
+    ],
+    "raw_text": "9:00 pm - USA Swimming National Championships: Day 1"
   },
   {
     "league": "WSL",
