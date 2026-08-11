@@ -1,45 +1,136 @@
 [
   {
     "league": "WNBA",
-    "time_local": "8:00 pm",
-    "away_team": "Toronto Tempo",
-    "home_team": "Atlanta Dream",
+    "time_local": "7:30 pm",
+    "away_team": "New York Liberty",
+    "home_team": "Indiana Fever",
     "tags": null,
     "channels_all": [
-      "Peacock",
-      "NBCSN |",
-      "TSN",
-      "TSN+ |",
-      "WANF",
-      "WPCH.2"
+      "ESPN",
+      "ESPN Unlimited"
     ],
-    "raw_text": "8:00 pm - Toronto Tempo vs. Atlanta Dream",
+    "raw_text": "7:30 pm - New York Liberty vs. Indiana Fever"
+  },
+  {
+    "league": "WNBA",
+    "time_local": "10:00 pm",
+    "away_team": "Phoenix Mercury",
+    "home_team": "Los Angeles Sparks",
+    "tags": null,
+    "channels_all": [
+      "From Galen Center",
+      "Los Angeles",
+      "CA",
+      "WNBA League Pass |",
+      "KPHE |",
+      "SPECSN"
+    ],
+    "raw_text": "10:00 pm - Phoenix Mercury vs. Los Angeles Sparks",
     "away_channels": [
-      "TSN",
-      "TSN+ |"
+      "KPHE |"
     ],
     "home_channels": [
-      "WANF",
-      "WPCH.2"
+      "SPECSN"
     ]
   },
   {
     "league": "WNBA",
     "time_local": "10:00 pm",
-    "away_team": "Chicago Sky",
-    "home_team": "Seattle Storm",
+    "away_team": "Washington Mystics",
+    "home_team": "Las Vegas Aces",
     "tags": null,
     "channels_all": [
-      "USA Network |",
-      "WCIU |",
-      "KUNS"
+      "WNBA League Pass |",
+      "MNMT |",
+      "KMCC"
     ],
-    "raw_text": "10:00 pm - Chicago Sky vs. Seattle Storm",
+    "raw_text": "10:00 pm - Washington Mystics vs. Las Vegas Aces",
     "away_channels": [
-      "WCIU |"
+      "MNMT |"
     ],
     "home_channels": [
-      "KUNS"
+      "KMCC"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "6:40 pm",
+    "away_team": "Cleveland Guardians",
+    "home_team": "Detroit Tigers",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "CleGuardians.TV |",
+      "DSN"
+    ],
+    "raw_text": "6:40 pm - Cleveland Guardians vs. Detroit Tigers",
+    "away_channels": [
+      "CleGuardians.TV |"
+    ],
+    "home_channels": [
+      "DSN"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "6:40 pm",
+    "away_team": "Pittsburgh Pirates",
+    "home_team": "Miami Marlins",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "SNP |",
+      "Marlins.TV",
+      "WBFS-CW"
+    ],
+    "raw_text": "6:40 pm - Pittsburgh Pirates vs. Miami Marlins",
+    "away_channels": [
+      "SNP |"
+    ],
+    "home_channels": [
+      "Marlins.TV",
+      "WBFS-CW"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "6:45 pm",
+    "away_team": "Chicago Cubs",
+    "home_team": "Washington Nationals",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "MARQ |"
+    ],
+    "raw_text": "6:45 pm - Chicago Cubs vs. Washington Nationals",
+    "away_channels": [
+      "MARQ |"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "7:05 pm",
+    "away_team": "Seattle Mariners",
+    "home_team": "New York Yankees",
+    "tags": null,
+    "channels_all": [
+      "TBS",
+      "truTV",
+      "HBO Max",
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Mariners.TV |",
+      "YES | SN+"
+    ],
+    "raw_text": "7:05 pm - Seattle Mariners vs. New York Yankees",
+    "away_channels": [
+      "Mariners.TV |"
+    ],
+    "home_channels": [
+      "YES | SN+"
     ]
   },
   {
@@ -70,14 +161,16 @@
       "MLB.TV",
       "MLB Extra Innings |",
       "SNY |",
-      "BravesVision | RDS"
+      "BravesVision",
+      "Gray Media"
     ],
     "raw_text": "7:15 pm - New York Mets vs. Atlanta Braves",
     "away_channels": [
       "SNY |"
     ],
     "home_channels": [
-      "BravesVision | RDS"
+      "BravesVision",
+      "Gray Media"
     ]
   },
   {
@@ -89,11 +182,39 @@
     "channels_all": [
       "MLB.TV",
       "MLB Extra Innings |",
-      "MASN |"
+      "MASN |",
+      "Twins.TV",
+      "Gray Media",
+      "KMSP-FOX9"
     ],
     "raw_text": "7:40 pm - Baltimore Orioles vs. Minnesota Twins",
     "away_channels": [
       "MASN |"
+    ],
+    "home_channels": [
+      "Twins.TV",
+      "Gray Media",
+      "KMSP-FOX9"
+    ]
+  },
+  {
+    "league": "MLB",
+    "time_local": "7:40 pm",
+    "away_team": "Cincinnati Reds",
+    "home_team": "Chicago White Sox",
+    "tags": null,
+    "channels_all": [
+      "MLB.TV",
+      "MLB Extra Innings |",
+      "Reds.TV |",
+      "CHSN"
+    ],
+    "raw_text": "7:40 pm - Cincinnati Reds vs. Chicago White Sox",
+    "away_channels": [
+      "Reds.TV |"
+    ],
+    "home_channels": [
+      "CHSN"
     ]
   },
   {
@@ -103,19 +224,13 @@
     "home_team": "St. Louis Cardinals",
     "tags": null,
     "channels_all": [
-      "FS1",
-      "FOX One",
       "MLB.TV",
       "MLB Extra Innings |",
-      "NBCSP |",
-      "Cardinals.TV | SN+"
+      "NBCSP |"
     ],
     "raw_text": "7:45 pm - Philadelphia Phillies vs. St. Louis Cardinals",
     "away_channels": [
       "NBCSP |"
-    ],
-    "home_channels": [
-      "Cardinals.TV | SN+"
     ]
   },
   {
@@ -125,6 +240,7 @@
     "home_team": "Los Angeles Angels",
     "tags": null,
     "channels_all": [
+      "ESPN Unlimited GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "RSN |",
@@ -145,7 +261,6 @@
     "home_team": "Arizona Diamondbacks",
     "tags": null,
     "channels_all": [
-      "MLBN Alt.",
       "MLB.TV",
       "MLB Extra Innings |",
       "Rockies.TV |"
@@ -162,7 +277,7 @@
     "home_team": "San Diego Padres",
     "tags": null,
     "channels_all": [
-      "ESPN Unlimited GOTD",
+      "Peacock GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "Brewers.TV |"
@@ -180,7 +295,8 @@
     "tags": null,
     "channels_all": [
       "MLB.TV",
-      "MLB Extra Innings |",
+      "MLB Extra Innings",
+      "JIP on MLBN Alt. |",
       "Rays.TV |",
       "NBCSCA"
     ],
@@ -199,7 +315,6 @@
     "home_team": "San Francisco Giants",
     "tags": null,
     "channels_all": [
-      "Peacock GOTD",
       "MLB.TV",
       "MLB Extra Innings |",
       "SCHN |",
@@ -220,9 +335,9 @@
     "home_team": "Los Angeles Dodgers",
     "tags": null,
     "channels_all": [
-      "MLBN",
       "MLB.TV",
-      "MLB Extra Innings |",
+      "MLB Extra Innings",
+      "JIP on MLBN |",
       "Royals.TV |",
       "SNLA"
     ],
@@ -248,161 +363,9 @@
     "raw_text": "6:00 pm - Canada : Quarterfinals"
   },
   {
-    "league": "MCBB",
-    "time_local": "4:00 pm",
-    "away_team": "Baha Mar Hoops Summer League: South Carolina",
-    "home_team": "Bahamas",
-    "tags": null,
-    "channels_all": [
-      "Nassau",
-      "Bahamas"
-    ],
-    "raw_text": "4:00 pm - Baha Mar Hoops Summer League: South Carolina vs. Bahamas"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "9:00 am",
-    "away_team": "Little League Baseball Qualifying: Richmond, VT",
-    "home_team": "Bridgewater, MA",
-    "tags": null,
-    "channels_all": [
-      "New England Region - Bristol",
-      "CT",
-      "ESPN",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "9:00 am - Little League Baseball Qualifying: Richmond, VT vs. Bridgewater, MA"
-  },
-  {
     "league": "LLWS",
     "time_local": "10:00 am",
-    "away_team": "Little League Baseball Qualifying: Fargo, ND",
-    "home_team": "Whitefish Bay, WI",
-    "tags": null,
-    "channels_all": [
-      "Midwest Region - Whitestown",
-      "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:00 am - Little League Baseball Qualifying: Fargo, ND vs. Whitefish Bay, WI"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "10:00 am",
-    "away_team": "Junior League Baseball World Series: Taoyuan, Taiwan",
-    "home_team": "Matamoros, Mexico",
-    "tags": null,
-    "channels_all": [
-      "Taylor",
-      "MI",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:00 am - Junior League Baseball World Series: Taoyuan, Taiwan vs. Matamoros, Mexico"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "11:00 am",
-    "away_team": "Little League Baseball Qualifying: Nolensville, TN",
-    "home_team": "Tallahassee, FL",
-    "tags": null,
-    "channels_all": [
-      "Southeast Region - Warner Robins",
-      "GA",
-      "ESPN",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "11:00 am - Little League Baseball Qualifying: Nolensville, TN vs. Tallahassee, FL"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "1:00 pm",
-    "away_team": "Little League Baseball Qualifying: Port Washington, NY",
-    "home_team": "Bayonne, NJ",
-    "tags": null,
-    "channels_all": [
-      "Metro Region - Bristol",
-      "CT",
-      "ESPN",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "1:00 pm - Little League Baseball Qualifying: Port Washington, NY vs. Bayonne, NJ"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "1:00 pm",
-    "away_team": "Little League Baseball Qualifying: Jasper, IN",
-    "home_team": "Greater Bay, MI",
-    "tags": null,
-    "channels_all": [
-      "Great Lakes Region - Whitestown",
-      "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "1:00 pm - Little League Baseball Qualifying: Jasper, IN vs. Greater Bay, MI"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "1:00 pm",
-    "away_team": "Junior League Baseball World Series: La Mirada, CA",
-    "home_team": "Murfreesboro, TN",
-    "tags": null,
-    "channels_all": [
-      "Taylor",
-      "MI",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "1:00 pm - Junior League Baseball World Series: La Mirada, CA vs. Murfreesboro, TN"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "3:00 pm",
-    "away_team": "Little League Baseball Qualifying: Anchorage, AK",
-    "home_team": "Bend, OR",
-    "tags": null,
-    "channels_all": [
-      "Northwest Region - San Bernardino",
-      "CA",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "3:00 pm - Little League Baseball Qualifying: Anchorage, AK vs. Bend, OR"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "3:00 pm",
-    "away_team": "Little League Baseball Qualifying: Gonzales, LA",
-    "home_team": "Boerne, TX",
-    "tags": null,
-    "channels_all": [
-      "Southwest Region - Waco",
-      "TX",
-      "ESPN",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "3:00 pm - Little League Baseball Qualifying: Gonzales, LA vs. Boerne, TX"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "4:00 pm",
-    "away_team": "Little League Baseball Qualifying: Coon Rapids, MN",
-    "home_team": "Sioux Falls, SD",
-    "tags": null,
-    "channels_all": [
-      "Midwest Region - Whitestown",
-      "IN",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "4:00 pm - Little League Baseball Qualifying: Coon Rapids, MN vs. Sioux Falls, SD"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "4:00 pm",
-    "away_team": "Junior League Baseball World Series: Santa Cruz, Aruba",
+    "away_team": "Junior League Baseball World Series: Kingston, Canada",
     "home_team": "Bologna, Italy",
     "tags": null,
     "channels_all": [
@@ -411,13 +374,27 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "4:00 pm - Junior League Baseball World Series: Santa Cruz, Aruba vs. Bologna, Italy"
+    "raw_text": "10:00 am - Junior League Baseball World Series: Kingston, Canada vs. Bologna, Italy"
   },
   {
     "league": "LLWS",
-    "time_local": "5:00 pm",
-    "away_team": "Little League Baseball Qualifying: Naamans, DE",
-    "home_team": "Berlin, MD",
+    "time_local": "10:00 am",
+    "away_team": "Little League Baseball Qualifying: Whitefish Bay, WI",
+    "home_team": "Coon Rapids, MN",
+    "tags": null,
+    "channels_all": [
+      "Midwest Region - Whitestown",
+      "IN",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "10:00 am - Little League Baseball Qualifying: Whitefish Bay, WI vs. Coon Rapids, MN"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "11:00 am",
+    "away_team": "Little League Baseball Qualifying: Washington, DC",
+    "home_team": "West Chester, PA",
     "tags": null,
     "channels_all": [
       "Mid-Atlantic Region - Bristol",
@@ -425,41 +402,13 @@
       "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "5:00 pm - Little League Baseball Qualifying: Naamans, DE vs. Berlin, MD"
+    "raw_text": "11:00 am - Little League Baseball Qualifying: Washington, DC vs. West Chester, PA"
   },
   {
     "league": "LLWS",
-    "time_local": "6:00 pm",
-    "away_team": "Little League Baseball Qualifying: Danville, CA",
-    "home_team": "Chandler, AZ",
-    "tags": null,
-    "channels_all": [
-      "West Region - San Bernardino",
-      "CA",
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Little League Baseball Qualifying: Danville, CA vs. Chandler, AZ"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "7:00 pm",
-    "away_team": "Little League Baseball Qualifying: Hamilton, OH",
-    "home_team": "La Grange, KY",
-    "tags": null,
-    "channels_all": [
-      "Great Lakes Region - Whitestown",
-      "IN",
-      "ESPN",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "7:00 pm - Little League Baseball Qualifying: Hamilton, OH vs. La Grange, KY"
-  },
-  {
-    "league": "LLWS",
-    "time_local": "7:00 pm",
-    "away_team": "Junior League Baseball World Series: Albuquerque, NM",
-    "home_team": "Taylor, MI",
+    "time_local": "1:00 pm",
+    "away_team": "Junior League Baseball World Series: Freehold, NJ",
+    "home_team": "Murfreesboro, TN",
     "tags": null,
     "channels_all": [
       "Taylor",
@@ -467,38 +416,194 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "7:00 pm - Junior League Baseball World Series: Albuquerque, NM vs. Taylor, MI"
+    "raw_text": "1:00 pm - Junior League Baseball World Series: Freehold, NJ vs. Murfreesboro, TN"
   },
   {
     "league": "LLWS",
-    "time_local": "9:00 pm",
-    "away_team": "Little League Baseball Qualifying: Billings, MT",
-    "home_team": "Lafayette, CO",
+    "time_local": "1:00 pm",
+    "away_team": "Little League Baseball Qualifying: Henderson, NV",
+    "home_team": "Alpine, UT",
     "tags": null,
     "channels_all": [
       "Mountain Region - San Bernardino",
       "CA",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "1:00 pm - Little League Baseball Qualifying: Henderson, NV vs. Alpine, UT"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "1:00 pm",
+    "away_team": "Little League Baseball Qualifying: La Grange, KY",
+    "home_team": "Jaspier, IN",
+    "tags": null,
+    "channels_all": [
+      "Great Lakes Region - Whitestown",
+      "IN",
       "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "9:00 pm - Little League Baseball Qualifying: Billings, MT vs. Lafayette, CO"
+    "raw_text": "1:00 pm - Little League Baseball Qualifying: La Grange, KY vs. Jaspier, IN"
   },
   {
-    "league": "EFL",
+    "league": "LLWS",
     "time_local": "3:00 pm",
-    "away_team": "Carabao Cup: Plymouth Argyle",
-    "home_team": "Exeter City",
-    "tags": [
-      "First Round - Southern Section"
-    ],
+    "away_team": "Little League Baseball Qualifying: Phenix City, AL",
+    "home_team": "Nolensville, TN",
+    "tags": null,
     "channels_all": [
-      "Paramount+"
+      "Southeast Region Championship - Warner Robins",
+      "GA",
+      "ESPN",
+      "ESPN Unlimited"
     ],
-    "raw_text": "3:00 pm - Carabao Cup: Plymouth Argyle vs. Exeter City"
+    "raw_text": "3:00 pm - Little League Baseball Qualifying: Phenix City, AL vs. Nolensville, TN"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "4:00 pm",
+    "away_team": "Junior League Baseball World Series: Matamoros, Mexico",
+    "home_team": "Perth, Australia",
+    "tags": null,
+    "channels_all": [
+      "Taylor",
+      "MI",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Junior League Baseball World Series: Matamoros, Mexico vs. Perth, Australia"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "5:00 pm",
+    "away_team": "Little League Baseball Qualifying: Eagle, ID",
+    "home_team": "Tacoma, WA",
+    "tags": null,
+    "channels_all": [
+      "Northwest Region - San Bernardino",
+      "CA",
+      "ESPN",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "5:00 pm - Little League Baseball Qualifying: Eagle, ID vs. Tacoma, WA"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "7:00 pm",
+    "away_team": "Junior League Baseball World Series: Whitefish Bay, WI",
+    "home_team": "Albuquerque, NM",
+    "tags": null,
+    "channels_all": [
+      "Taylor",
+      "MI",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Junior League Baseball World Series: Whitefish Bay, WI vs. Albuquerque, NM"
+  },
+  {
+    "league": "LLWS",
+    "time_local": "9:30 pm",
+    "away_team": "Little League Baseball Qualifying: Bonita, CA",
+    "home_team": "Kapaa, HI",
+    "tags": null,
+    "channels_all": [
+      "West Region - San Bernardino",
+      "CA",
+      "ESPN",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "9:30 pm - Little League Baseball Qualifying: Bonita, CA vs. Kapaa, HI"
+  },
+  {
+    "league": "MISC",
+    "time_local": "8:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Atlanta",
+      "GA",
+      "TNT",
+      "HBO Max"
+    ],
+    "raw_text": "8:00 pm - \"Dunkman\": Group Stage D"
+  },
+  {
+    "league": "MLS",
+    "time_local": "7:30 pm",
+    "away_team": "Leagues Cup: Pachuca",
+    "home_team": "Charlotte FC",
+    "tags": null,
+    "channels_all": [
+      "Apple TV"
+    ],
+    "raw_text": "7:30 pm - Leagues Cup: Pachuca vs. Charlotte FC"
+  },
+  {
+    "league": "MLS",
+    "time_local": "7:30 pm",
+    "away_team": "Leagues Cup: Pumas UNAM",
+    "home_team": "Columbus FC",
+    "tags": null,
+    "channels_all": [
+      "Apple TV"
+    ],
+    "raw_text": "7:30 pm - Leagues Cup: Pumas UNAM vs. Columbus FC"
+  },
+  {
+    "league": "MLS",
+    "time_local": "8:00 pm",
+    "away_team": "Leagues Cup: Atlas",
+    "home_team": "FC Cincinnati",
+    "tags": null,
+    "channels_all": [
+      "FS1",
+      "UniMas",
+      "TUDN",
+      "FOX One",
+      "ViX",
+      "Apple TV"
+    ],
+    "raw_text": "8:00 pm - Leagues Cup: Atlas vs. FC Cincinnati"
+  },
+  {
+    "league": "MLS",
+    "time_local": "8:30 pm",
+    "away_team": "Leagues Cup: Atlante FC",
+    "home_team": "Minnesota United FC",
+    "tags": null,
+    "channels_all": [
+      "Apple TV"
+    ],
+    "raw_text": "8:30 pm - Leagues Cup: Atlante FC vs. Minnesota United FC"
+  },
+  {
+    "league": "MLS",
+    "time_local": "9:30 pm",
+    "away_team": "Leagues Cup: FC Juarez",
+    "home_team": "Real Salt Lake",
+    "tags": null,
+    "channels_all": [
+      "Apple TV"
+    ],
+    "raw_text": "9:30 pm - Leagues Cup: FC Juarez vs. Real Salt Lake"
+  },
+  {
+    "league": "MLS",
+    "time_local": "10:00 pm",
+    "away_team": "Leagues Cup: Vancouver Whitecaps FC",
+    "home_team": "Tigres UANL",
+    "tags": null,
+    "channels_all": [
+      "Apple TV in the USA"
+    ],
+    "raw_text": "10:00 pm - Leagues Cup: Vancouver Whitecaps FC vs. Tigres UANL"
   },
   {
     "league": "SWIM",
-    "time_local": "11:10 am",
+    "time_local": "11:00 am",
     "away_team": "",
     "home_team": "",
     "tags": null,
@@ -508,21 +613,7 @@
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "11:10 am - USA Diving National Championships: Men's Synchro 3m and Women's Synchro 10m"
-  },
-  {
-    "league": "AUSL",
-    "time_local": "7:00 pm",
-    "away_team": "AUSL All-Star Cup: Team Ricketts",
-    "home_team": "Team Garcia",
-    "tags": null,
-    "channels_all": [
-      "Game 3 - Rosemont",
-      "IL",
-      "ESPNU",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "7:00 pm - AUSL All-Star Cup: Team Ricketts vs. Team Garcia"
+    "raw_text": "11:00 am - USA Diving National Championships: Men's Synchro 10m and Women's Synchro 3m"
   },
   {
     "league": "WSL",
