@@ -1,145 +1,327 @@
 [
   {
-    "league": "MLB",
-    "time_local": "2:00 pm",
-    "away_team": "National League Wild Card Series: Philadelphia Phillies",
-    "home_team": "Atlanta Braves",
-    "tags": [
-      "Game 2"
-    ],
+    "league": "NFL",
+    "time_local": "8:15 pm",
+    "away_team": "Thursday Night Football: Pittsburgh Steelers",
+    "home_team": "Cleveland Browns",
+    "tags": null,
     "channels_all": [
-      "NBC",
-      "Peacock",
-      "Universo | SN",
-      "TVAS",
-      "TVAS+",
-      "SN+",
-      "TVAS Direct"
+      "Prime Video",
+      "NFL+ |",
+      "WTAE-ABC |",
+      "WEWS-ABC | CTV",
+      "Crave",
+      "TSN1/3/4",
+      "TSN Premium",
+      "RDS2"
     ],
-    "raw_text": "2:00 pm - National League Wild Card Series: Philadelphia Phillies vs. Atlanta Braves"
-  },
-  {
-    "league": "MLB",
-    "time_local": "5:00 pm",
-    "away_team": "American League Wild Card Series: Chicago White Sox",
-    "home_team": "Houston Astros",
-    "tags": [
-      "Game 2"
+    "raw_text": "8:15 pm - Thursday Night Football: Pittsburgh Steelers vs. Cleveland Browns",
+    "away_channels": [
+      "WTAE-ABC |"
     ],
-    "channels_all": [
-      "Peacock",
-      "NBCSN",
-      "Universo | SN1",
-      "RDS2",
-      "SN+"
-    ],
-    "raw_text": "5:00 pm - American League Wild Card Series: Chicago White Sox vs. Houston Astros"
+    "home_channels": [
+      "WEWS-ABC | CTV",
+      "Crave",
+      "TSN1/3/4",
+      "TSN Premium",
+      "RDS2"
+    ]
   },
   {
     "league": "MLB",
     "time_local": "8:00 pm",
-    "away_team": "American League Wild Card Series: Boston Red Sox",
-    "home_team": "New York Yankees",
+    "away_team": "National League Wild Card Series: Philadelphia Phillies",
+    "home_team": "Atlanta Braves",
     "tags": [
-      "Game 2"
+      "Game 3 of 3"
     ],
     "channels_all": [
       "NBC",
-      "Peacock",
-      "Universo | SN",
-      "RDS",
-      "SN+"
+      "Peacock"
     ],
-    "raw_text": "8:00 pm - American League Wild Card Series: Boston Red Sox vs. New York Yankees"
-  },
-  {
-    "league": "MLB",
-    "time_local": "10:00 pm",
-    "away_team": "National League Wild Card Series: Chicago Cubs",
-    "home_team": "San Diego Padres",
-    "tags": [
-      "Game 2"
-    ],
-    "channels_all": [
-      "Peacock",
-      "NBCSN | SN1",
-      "TVAS",
-      "TVAS+",
-      "SN+",
-      "TVAS Direct"
-    ],
-    "raw_text": "10:00 pm - National League Wild Card Series: Chicago Cubs vs. San Diego Padres"
-  },
-  {
-    "league": "WNBA",
-    "time_local": "7:00 pm",
-    "away_team": "First Round: Atlanta Dream",
-    "home_team": "Washington Mystics",
-    "tags": [
-      "Game 2"
-    ],
-    "channels_all": [
-      "ESPN",
-      "ESPN Unlimited | TSN",
-      "TSN Premium"
-    ],
-    "raw_text": "7:00 pm - First Round: Atlanta Dream vs. Washington Mystics"
+    "raw_text": "8:00 pm - National League Wild Card Series: Philadelphia Phillies vs. Atlanta Braves"
   },
   {
     "league": "WNBA",
     "time_local": "9:00 pm",
-    "away_team": "First Round: Golden State Valkyries",
-    "home_team": "Dallas Wings",
+    "away_team": "First Round: Indiana Fever",
+    "home_team": "Las Vegas Aces",
     "tags": [
-      "Game 2"
+      "Game 3 of 3"
     ],
     "channels_all": [
-      "ESPN",
-      "ESPN Unlimited | TSN",
-      "TSN Premium"
+      "USA Network",
+      "CNBC"
     ],
-    "raw_text": "9:00 pm - First Round: Golden State Valkyries vs. Dallas Wings"
+    "raw_text": "9:00 pm - First Round: Indiana Fever vs. Las Vegas Aces"
+  },
+  {
+    "league": "CFB",
+    "time_local": "8:00 pm",
+    "away_team": "Western Kentucky",
+    "home_team": "New Mexico State",
+    "tags": null,
+    "channels_all": [
+      "CBSSN"
+    ],
+    "raw_text": "8:00 pm - Western Kentucky vs. New Mexico State"
+  },
+  {
+    "league": "CFB",
+    "time_local": "9:00 pm",
+    "away_team": "North Texas",
+    "home_team": "Tulsa",
+    "tags": null,
+    "channels_all": [
+      "ESPN",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "9:00 pm - North Texas vs. Tulsa"
   },
   {
     "league": "NHL",
-    "time_local": "7:30 pm",
-    "away_team": "New York Islanders",
-    "home_team": "Toronto Maple Leafs",
+    "time_local": "7:00 pm",
+    "away_team": "Buffalo Sabres",
+    "home_team": "Columbus Blue Jackets",
     "tags": null,
     "channels_all": [
       "NHL Power Play on ESPN+ |",
-      "MSGSN | Prime Video"
+      "MSG-B |",
+      "CBJHN",
+      "CBJNHL"
     ],
-    "raw_text": "7:30 pm - New York Islanders vs. Toronto Maple Leafs",
+    "raw_text": "7:00 pm - Buffalo Sabres vs. Columbus Blue Jackets",
     "away_channels": [
-      "MSGSN | Prime Video"
+      "MSG-B |"
+    ],
+    "home_channels": [
+      "CBJHN",
+      "CBJNHL"
     ]
   },
   {
     "league": "NHL",
-    "time_local": "7:30 pm",
-    "away_team": "Pittsburgh Penguins",
-    "home_team": "Philadelphia Flyers",
+    "time_local": "7:00 pm",
+    "away_team": "Philadelphia Flyers",
+    "home_team": "New Jersey Devils",
     "tags": null,
     "channels_all": [
-      "TNT",
-      "truTV",
-      "HBO Max"
+      "ESPN+",
+      "ESPN Select/Unlimited",
+      "Disney+",
+      "Hulu"
     ],
-    "raw_text": "7:30 pm - Pittsburgh Penguins vs. Philadelphia Flyers"
+    "raw_text": "7:00 pm - Philadelphia Flyers vs. New Jersey Devils"
+  },
+  {
+    "league": "NHL",
+    "time_local": "7:00 pm",
+    "away_team": "Tampa Bay Lightning",
+    "home_team": "New York Rangers",
+    "tags": null,
+    "channels_all": [
+      "NHL Power Play on ESPN+ |",
+      "The Spot |",
+      "MSG | TVAS",
+      "TVAS+"
+    ],
+    "raw_text": "7:00 pm - Tampa Bay Lightning vs. New York Rangers",
+    "away_channels": [
+      "The Spot |"
+    ],
+    "home_channels": [
+      "MSG | TVAS",
+      "TVAS+"
+    ]
+  },
+  {
+    "league": "NHL",
+    "time_local": "8:00 pm",
+    "away_team": "Minnesota Wild",
+    "home_team": "Nashville Predators",
+    "tags": null,
+    "channels_all": [
+      "NHL Power Play on ESPN+ |",
+      "MINNHL",
+      "Wild+ |",
+      "SCRIPPS"
+    ],
+    "raw_text": "8:00 pm - Minnesota Wild vs. Nashville Predators",
+    "away_channels": [
+      "MINNHL",
+      "Wild+ |"
+    ],
+    "home_channels": [
+      "SCRIPPS"
+    ]
+  },
+  {
+    "league": "NHL",
+    "time_local": "9:00 pm",
+    "away_team": "Seattle Kraken",
+    "home_team": "Calgary Flames",
+    "tags": null,
+    "channels_all": [
+      "NHL Power Play on ESPN+ |",
+      "KONG",
+      "Prime Video | SNW"
+    ],
+    "raw_text": "9:00 pm - Seattle Kraken vs. Calgary Flames",
+    "away_channels": [
+      "KONG",
+      "Prime Video | SNW"
+    ]
+  },
+  {
+    "league": "NHL",
+    "time_local": "9:30 pm",
+    "away_team": "Chicago Blackhawks",
+    "home_team": "Utah Mammoth",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited",
+      "Disney+",
+      "Hulu"
+    ],
+    "raw_text": "9:30 pm - Chicago Blackhawks vs. Utah Mammoth"
   },
   {
     "league": "NHL",
     "time_local": "10:00 pm",
-    "away_team": "Los Angeles Kings",
-    "home_team": "Colorado Avalanche",
+    "away_team": "Edmonton Oilers",
+    "home_team": "Vancouver Canucks",
     "tags": null,
     "channels_all": [
-      "TNT",
-      "truTV",
-      "HBO Max"
+      "NHL Power Play on ESPN+ | SN1",
+      "SNP"
     ],
-    "raw_text": "10:00 pm - Los Angeles Kings vs. Colorado Avalanche"
+    "raw_text": "10:00 pm - Edmonton Oilers vs. Vancouver Canucks"
+  },
+  {
+    "league": "NHL",
+    "time_local": "10:00 pm",
+    "away_team": "Florida Panthers",
+    "home_team": "San Jose Sharks",
+    "tags": null,
+    "channels_all": [
+      "NHL Power Play on ESPN+ |",
+      "SCRIPPS |",
+      "NBCSCA | TVAS",
+      "TVAS+"
+    ],
+    "raw_text": "10:00 pm - Florida Panthers vs. San Jose Sharks",
+    "away_channels": [
+      "SCRIPPS |"
+    ],
+    "home_channels": [
+      "NBCSCA | TVAS",
+      "TVAS+"
+    ]
+  },
+  {
+    "league": "UEFA",
+    "time_local": "12:00 pm",
+    "away_team": "UEFA Nations League: Azerbaijan",
+    "home_team": "Liechtenstein",
+    "tags": null,
+    "channels_all": [
+      "FOX Soccer Plus",
+      "ViX"
+    ],
+    "raw_text": "12:00 pm - UEFA Nations League: Azerbaijan vs. Liechtenstein"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "12:45 pm",
+    "away_team": "UEFA Women's Champions League: Austria Wein",
+    "home_team": "Inter Milano",
+    "tags": null,
+    "channels_all": [
+      "CBSSN",
+      "Paramount+",
+      "ESPN Deportes",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:45 pm - UEFA Women's Champions League: Austria Wein vs. Inter Milano"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "12:45 pm",
+    "away_team": "UEFA Women's Champions League: HB Koge",
+    "home_team": "Servette FC Chenois",
+    "tags": null,
+    "channels_all": [
+      "Paramount+",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:45 pm - UEFA Women's Champions League: HB Koge vs. Servette FC Chenois"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Ireland",
+    "home_team": "Austria",
+    "tags": null,
+    "channels_all": [
+      "Fubo Sports Network 2",
+      "ViX"
+    ],
+    "raw_text": "2:45 pm - UEFA Nations League: Ireland vs. Austria"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Israel",
+    "home_team": "Kosovo",
+    "tags": null,
+    "channels_all": [
+      "Fubo Sports Network 4",
+      "ViX"
+    ],
+    "raw_text": "2:45 pm - UEFA Nations League: Israel vs. Kosovo"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Malta",
+    "home_team": "Gibraltar",
+    "tags": null,
+    "channels_all": [
+      "Fubo Sports Network 3",
+      "ViX"
+    ],
+    "raw_text": "2:45 pm - UEFA Nations League: Malta vs. Gibraltar"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "3:00 pm",
+    "away_team": "UEFA Women's Champions League: Manchester City",
+    "home_team": "Real Madrid",
+    "tags": null,
+    "channels_all": [
+      "Paramount+",
+      "ESPN Deportes",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - UEFA Women's Champions League: Manchester City vs. Real Madrid"
+  },
+  {
+    "league": "UEFA",
+    "time_local": "3:00 pm",
+    "away_team": "UEFA Women's Champions League: Paris Saint-Germain",
+    "home_team": "OH Leuven",
+    "tags": null,
+    "channels_all": [
+      "CBSSN",
+      "Paramount+",
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "3:00 pm - UEFA Women's Champions League: Paris Saint-Germain vs. OH Leuven"
   },
   {
     "league": "TENN",
@@ -173,535 +355,598 @@
       "Tennis Channel",
       "Tennis Channel app"
     ],
-    "raw_text": "10:00 pm - China Open First Round & Japan Open First Round"
+    "raw_text": "10:00 pm - China Open Second Round & Japan Open Second Round"
   },
   {
-    "league": "CVB",
-    "time_local": "6:00 pm",
-    "away_team": "Norfolk State",
-    "home_team": "Hampton",
-    "tags": null,
-    "channels_all": [],
-    "raw_text": "6:00 pm - Norfolk State vs. Hampton"
-  },
-  {
-    "league": "CVB",
-    "time_local": "6:00 pm",
-    "away_team": "Stonehill",
-    "home_team": "New Hampshire",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Stonehill vs. New Hampshire"
-  },
-  {
-    "league": "CVB",
-    "time_local": "7:00 pm",
-    "away_team": "Vanderbilt",
-    "home_team": "LSU",
-    "tags": null,
-    "channels_all": [
-      "SEC Network",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "7:00 pm - Vanderbilt vs. LSU"
-  },
-  {
-    "league": "CVB",
-    "time_local": "7:00 pm",
-    "away_team": "Notre Dame",
-    "home_team": "4Louisville",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "7:00 pm - Notre Dame vs. 4Louisville"
-  },
-  {
-    "league": "CVB",
-    "time_local": "7:00 pm",
-    "away_team": "UIC",
-    "home_team": "Valparaiso",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - UIC vs. Valparaiso"
-  },
-  {
-    "league": "CVB",
-    "time_local": "7:30 pm",
-    "away_team": "UAB",
-    "home_team": "Memphis",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:30 pm - UAB vs. Memphis"
-  },
-  {
-    "league": "CVB",
-    "time_local": "8:00 pm",
-    "away_team": "Marquette",
-    "home_team": "DePaul",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "8:00 pm - Marquette vs. DePaul"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "1:00 pm",
-    "away_team": "Rider",
-    "home_team": "Iona",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "1:00 pm - Rider vs. Iona"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "2:00 pm",
-    "away_team": "East Tennessee State",
-    "home_team": "Radford",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "2:00 pm - East Tennessee State vs. Radford"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "4:00 pm",
-    "away_team": "Eastern Mennonite",
-    "home_team": "VMI",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "4:00 pm - Eastern Mennonite vs. VMI"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "4:00 pm",
-    "away_team": "19San Diego",
-    "home_team": "Loyola Marymount",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "4:00 pm - 19San Diego vs. Loyola Marymount"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "4:00 pm",
-    "away_team": "Siena",
-    "home_team": "Niagara",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "4:00 pm - Siena vs. Niagara"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "6:00 pm",
-    "away_team": "Quinnipiac",
-    "home_team": "Manhattan",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Quinnipiac vs. Manhattan"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "7:00 pm",
-    "away_team": "West Florida",
-    "home_team": "North Carolina",
-    "tags": null,
-    "channels_all": [
-      "ACCNX",
-      "ESPN Unlimited"
-    ],
-    "raw_text": "7:00 pm - West Florida vs. North Carolina"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "8:00 pm",
-    "away_team": "Saint Mary's",
-    "home_team": "Portland",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "8:00 pm - Saint Mary's vs. Portland"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "9:00 pm",
-    "away_team": "Grand Canyon",
-    "home_team": "Utah Tech",
-    "tags": null,
-    "channels_all": [
-      "MW+"
-    ],
-    "raw_text": "9:00 pm - Grand Canyon vs. Utah Tech"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "9:00 pm",
-    "away_team": "UC Irvine",
-    "home_team": "24Utah Valley",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "9:00 pm - UC Irvine vs. 24Utah Valley"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
+    "league": "PGAT",
+    "time_local": "12:45 pm",
     "away_team": "",
     "home_team": "",
     "tags": null,
     "channels_all": [
-      "MW+"
+      "Ivins",
+      "UT",
+      "ESPN+",
+      "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 pm - UNLV"
+    "raw_text": "12:45 pm - Bank of Utah Championship: \"PGA TOUR Live\" Featured Groups"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
+    "league": "PGAT",
+    "time_local": "5:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Ivins",
+      "UT",
+      "Golf Channel",
+      "Golf Channel app"
+    ],
+    "raw_text": "5:00 pm - Bank of Utah Championship: First Round"
+  },
+  {
+    "league": "LPGA",
+    "time_local": "8:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Ewa Beach",
+      "Oahu",
+      "HI",
+      "Golf Channel",
+      "Golf Channel app"
+    ],
+    "raw_text": "8:00 pm - LOTTE Championship: First Round"
+  },
+  {
+    "league": "CVB",
+    "time_local": "12:30 pm",
+    "away_team": "Houston Christian",
+    "home_team": "Texas A&M-Corpus Christi",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "12:30 pm - Houston Christian vs. Texas A&M-Corpus Christi"
+  },
+  {
+    "league": "CVB",
+    "time_local": "1:00 pm",
+    "away_team": "Incarnate Word",
+    "home_team": "UT Rio Grande Valley",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "1:00 pm - Incarnate Word vs. UT Rio Grande Valley"
+  },
+  {
+    "league": "CVB",
+    "time_local": "5:00 pm",
+    "away_team": "Fresno State",
+    "home_team": "Utah State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "5:00 pm - Fresno State vs. Utah State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "Delaware State",
+    "home_team": "Howard",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "6:00 pm - Delaware State vs. Howard"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "Bowling Green",
+    "home_team": "Kent State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Bowling Green vs. Kent State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "Central Arkansas",
+    "home_team": "West Georgia",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Central Arkansas vs. West Georgia"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "Chattanooga",
+    "home_team": "Furman",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Chattanooga vs. Furman"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "James Madison",
+    "home_team": "Georgia State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - James Madison vs. Georgia State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "LSU New Orleans",
+    "home_team": "East Texas A&M",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - LSU New Orleans vs. East Texas A&M"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:00 pm",
+    "away_team": "Tarleton State",
+    "home_team": "Eastern Kentucky",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Tarleton State vs. Eastern Kentucky"
+  },
+  {
+    "league": "CVB",
+    "time_local": "6:30 pm",
+    "away_team": "Buffalo",
+    "home_team": "Miami-OH",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:30 pm - Buffalo vs. Miami-OH"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Iowa",
+    "home_team": "Maryland",
+    "tags": null,
+    "channels_all": [
+      "B1G+"
+    ],
+    "raw_text": "7:00 pm - Iowa vs. Maryland"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "1Nebraska",
+    "home_team": "14Penn State",
+    "tags": null,
+    "channels_all": [
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "7:00 pm - 1Nebraska vs. 14Penn State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Rutgers",
+    "home_team": "Ohio State",
+    "tags": null,
+    "channels_all": [
+      "B1G+"
+    ],
+    "raw_text": "7:00 pm - Rutgers vs. Ohio State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Arkansas State",
+    "home_team": "Louisiana",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Arkansas State vs. Louisiana"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Austin Peay",
+    "home_team": "Abilene Christian",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Austin Peay vs. Abilene Christian"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Little Rock",
+    "home_team": "UT Arlington",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Little Rock vs. UT Arlington"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Louisiana Tech",
+    "home_team": "South Alabama",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Louisiana Tech vs. South Alabama"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Northern Illinois",
+    "home_team": "Milwaukee",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Northern Illinois vs. Milwaukee"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Northern Iowa",
+    "home_team": "Illinois State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Northern Iowa vs. Illinois State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Stephen F. Austin",
+    "home_team": "McNeese",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Stephen F. Austin vs. McNeese"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:00 pm",
+    "away_team": "Utah",
+    "home_team": "19Kansas",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Utah vs. 19Kansas"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:15 pm",
+    "away_team": "South Dakota State",
+    "home_team": "Omaha",
+    "tags": null,
+    "channels_all": [
+      "MW+"
+    ],
+    "raw_text": "7:15 pm - South Dakota State vs. Omaha"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:30 pm",
+    "away_team": "22BYU",
+    "home_team": "Kansas State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:30 pm - 22BYU vs. Kansas State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:30 pm",
+    "away_team": "Lamar",
+    "home_team": "Nicholls",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:30 pm - Lamar vs. Nicholls"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:30 pm",
+    "away_team": "SE Louisiana",
+    "home_team": "Northwestern State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:30 pm - SE Louisiana vs. Northwestern State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "7:50 pm",
+    "away_team": "North Dakota State",
+    "home_team": "Oral Roberts",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "7:50 pm - North Dakota State vs. Oral Roberts"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "Northwestern",
+    "home_team": "15Minnesota",
+    "tags": null,
+    "channels_all": [
+      "B1G+"
+    ],
+    "raw_text": "8:00 pm - Northwestern vs. 15Minnesota"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "UNLV",
+    "home_team": "UTEP",
+    "tags": null,
+    "channels_all": [
+      "MW+"
+    ],
+    "raw_text": "8:00 pm - UNLV vs. UTEP"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "San Diego State",
+    "home_team": "Boise State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "8:00 pm - San Diego State vs. Boise State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "Northern Colorado",
+    "home_team": "Utah Tech",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Northern Colorado vs. Utah Tech"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "Portland State",
+    "home_team": "Weber State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Portland State vs. Weber State"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "UC Santa Barbara",
+    "home_team": "Utah Valley",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - UC Santa Barbara vs. Utah Valley"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "North Dakota",
+    "home_team": "Kansas City",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "8:00 pm - North Dakota vs. Kansas City"
+  },
+  {
+    "league": "CVB",
+    "time_local": "8:00 pm",
+    "away_team": "South Dakota",
+    "home_team": "St. Thomas-MN",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "8:00 pm - South Dakota vs. St. Thomas-MN"
+  },
+  {
+    "league": "CVB",
+    "time_local": "9:00 pm",
     "away_team": "Air Force",
     "home_team": "UC Davis",
     "tags": null,
     "channels_all": [
       "MW+"
     ],
-    "raw_text": "10:00 pm - Air Force vs. UC Davis"
+    "raw_text": "9:00 pm - Air Force vs. UC Davis"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
-    "away_team": "Cal Baptist",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "18Indiana",
+    "home_team": "6Wisconsin",
+    "tags": null,
+    "channels_all": [
+      "BTN",
+      "FOX One"
+    ],
+    "raw_text": "9:00 pm - 18Indiana vs. 6Wisconsin"
+  },
+  {
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Colorado State",
     "home_team": "Gonzaga",
     "tags": null,
     "channels_all": [],
-    "raw_text": "10:00 pm - Cal Baptist vs. Gonzaga"
+    "raw_text": "9:00 pm - Colorado State vs. Gonzaga"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
-    "away_team": "Cal Poly",
-    "home_team": "UC San Diego",
-    "tags": null,
-    "channels_all": [],
-    "raw_text": "10:00 pm - Cal Poly vs. UC San Diego"
-  },
-  {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
-    "away_team": "San Diego State",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Texas State",
     "home_team": "Oregon State",
     "tags": null,
     "channels_all": [],
-    "raw_text": "10:00 pm - San Diego State vs. Oregon State"
+    "raw_text": "9:00 pm - Texas State vs. Oregon State"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
-    "away_team": "Cal State Bakersfield",
-    "home_team": "Cal State Northridge",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Eastern Washington",
+    "home_team": "Montana",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 pm - Cal State Bakersfield vs. Cal State Northridge"
+    "raw_text": "9:00 pm - Eastern Washington vs. Montana"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
-    "away_team": "Cal State Fullerton",
-    "home_team": "UC Riverside",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Idaho",
+    "home_team": "Montana State",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 pm - Cal State Fullerton vs. UC Riverside"
+    "raw_text": "9:00 pm - Idaho vs. Montana State"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
-    "away_team": "Sacramento State",
-    "home_team": "UC Santa Barbara",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Northern Arizona",
+    "home_team": "Idaho State",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 pm - Sacramento State vs. UC Santa Barbara"
+    "raw_text": "9:00 pm - Northern Arizona vs. Idaho State"
   },
   {
-    "league": "MSOC",
-    "time_local": "10:00 pm",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Pacific",
+    "home_team": "Pepperdine",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - Pacific vs. Pepperdine"
+  },
+  {
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Saint Mary's",
+    "home_team": "Loyola Marymount",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - Saint Mary's vs. Loyola Marymount"
+  },
+  {
+    "league": "CVB",
+    "time_local": "9:00 pm",
     "away_team": "San Francisco",
-    "home_team": "Santa Clara",
+    "home_team": "Seattle U",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "10:00 pm - San Francisco vs. Santa Clara"
+    "raw_text": "9:00 pm - San Francisco vs. Seattle U"
   },
   {
-    "league": "MSOC",
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Santa Clara",
+    "home_team": "Portland",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - Santa Clara vs. Portland"
+  },
+  {
+    "league": "CVB",
+    "time_local": "9:00 pm",
+    "away_team": "Wyoming",
+    "home_team": "San Jose State",
+    "tags": null,
+    "channels_all": [
+      "MW+"
+    ],
+    "raw_text": "9:00 pm - Wyoming vs. San Jose State"
+  },
+  {
+    "league": "CVB",
     "time_local": "10:00 pm",
-    "away_team": "Seattle U",
-    "home_team": "Pacific",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:00 pm - Seattle U vs. Pacific"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "12:00 pm",
-    "away_team": "Villanova",
-    "home_team": "Creighton",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "12:00 pm - Villanova vs. Creighton"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "4:00 pm",
-    "away_team": "Rider",
-    "home_team": "Merrimack",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "4:00 pm - Rider vs. Merrimack"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:00 pm",
-    "away_team": "American University",
-    "home_team": "Loyola Maryland",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - American University vs. Loyola Maryland"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:00 pm",
-    "away_team": "Army",
-    "home_team": "Boston University",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Army vs. Boston University"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:00 pm",
-    "away_team": "Butler",
-    "home_team": "Seton Hall",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Butler vs. Seton Hall"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:00 pm",
-    "away_team": "Colgate",
-    "home_team": "Holy Cross",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Colgate vs. Holy Cross"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:00 pm",
-    "away_team": "Longwood",
-    "home_team": "Winthrop",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Longwood vs. Winthrop"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:00 pm",
-    "away_team": "Navy",
-    "home_team": "Lehigh",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:00 pm - Navy vs. Lehigh"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "6:30 pm",
-    "away_team": "DePaul",
-    "home_team": "Xavier",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "6:30 pm - DePaul vs. Xavier"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "7:00 pm",
-    "away_team": "Bucknell",
-    "home_team": "Lafayette",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - Bucknell vs. Lafayette"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "7:00 pm",
-    "away_team": "Marquette",
-    "home_team": "Georgetown",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - Marquette vs. Georgetown"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "7:00 pm",
-    "away_team": "Presbyterian",
-    "home_team": "South Carolina Upstate",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - Presbyterian vs. South Carolina Upstate"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "7:00 pm",
-    "away_team": "UC Riverside",
+    "away_team": "Cal Poly",
     "home_team": "Sacramento State",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "7:00 pm - UC Riverside vs. Sacramento State"
+    "raw_text": "10:00 pm - Cal Poly vs. Sacramento State"
   },
   {
-    "league": "WSOC",
-    "time_local": "7:00 pm",
-    "away_team": "UConn",
-    "home_team": "St. John's",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - UConn vs. St. John's"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "7:00 pm",
-    "away_team": "UNC Asheville",
-    "home_team": "Radford",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "7:00 pm - UNC Asheville vs. Radford"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "9:00 pm",
-    "away_team": "Cal Poly",
-    "home_team": "Cal State Fullerton",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "9:00 pm - Cal Poly vs. Cal State Fullerton"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "9:00 pm",
-    "away_team": "Utah Valley",
-    "home_team": "UC Irvine",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "9:00 pm - Utah Valley vs. UC Irvine"
-  },
-  {
-    "league": "WSOC",
-    "time_local": "10:00 pm",
-    "away_team": "Cal State Northridge",
-    "home_team": "Long Beach State",
-    "tags": null,
-    "channels_all": [
-      "ESPN+",
-      "ESPN Select/Unlimited"
-    ],
-    "raw_text": "10:00 pm - Cal State Northridge vs. Long Beach State"
-  },
-  {
-    "league": "WSOC",
+    "league": "CVB",
     "time_local": "10:00 pm",
     "away_team": "UC San Diego",
     "home_team": "California Baptist",
@@ -713,15 +958,944 @@
     "raw_text": "10:00 pm - UC San Diego vs. California Baptist"
   },
   {
-    "league": "MCWP",
+    "league": "INTLSC",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Denmark",
+    "home_team": "Portugal",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "2:45 pm - UEFA Nations League: Denmark vs. Portugal"
+  },
+  {
+    "league": "INTLSC",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Germany",
+    "home_team": "Serbia",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "2:45 pm - UEFA Nations League: Germany vs. Serbia"
+  },
+  {
+    "league": "INTLSC",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Greece",
+    "home_team": "Netherlands",
+    "tags": null,
+    "channels_all": [
+      "Fox Soccer Plus"
+    ],
+    "raw_text": "2:45 pm - UEFA Nations League: Greece vs. Netherlands"
+  },
+  {
+    "league": "INTLSC",
+    "time_local": "2:45 pm",
+    "away_team": "UEFA Nations League: Wales",
+    "home_team": "Norway",
+    "tags": null,
+    "channels_all": [
+      "FS2",
+      "FOX One"
+    ],
+    "raw_text": "2:45 pm - UEFA Nations League: Wales vs. Norway"
+  },
+  {
+    "league": "INTLSC",
+    "time_local": "6:00 pm",
+    "away_team": "Concacaf Nations League: Curacao",
+    "home_team": "Trinidad and Tobago",
+    "tags": null,
+    "channels_all": [
+      "FS2",
+      "FOX One"
+    ],
+    "raw_text": "6:00 pm - Concacaf Nations League: Curacao vs. Trinidad and Tobago"
+  },
+  {
+    "league": "INTLSC",
+    "time_local": "8:00 pm",
+    "away_team": "Concacaf Nations League: Dominican Republic",
+    "home_team": "Haiti",
+    "tags": null,
+    "channels_all": [
+      "FS2",
+      "FOX One"
+    ],
+    "raw_text": "8:00 pm - Concacaf Nations League: Dominican Republic vs. Haiti"
+  },
+  {
+    "league": "INTLSC",
+    "time_local": "10:00 pm",
+    "away_team": "Concacaf Nations League: Nicaragua",
+    "home_team": "Costa Rica",
+    "tags": null,
+    "channels_all": [
+      "FS2",
+      "FOX One"
+    ],
+    "raw_text": "10:00 pm - Concacaf Nations League: Nicaragua vs. Costa Rica"
+  },
+  {
+    "league": "WHKY",
+    "time_local": "6:00 pm",
+    "away_team": "St. Lawrence",
+    "home_team": "Maine",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - St. Lawrence vs. Maine"
+  },
+  {
+    "league": "WHKY",
+    "time_local": "7:00 pm",
+    "away_team": "Assumption",
+    "home_team": "Holy Cross",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Assumption vs. Holy Cross"
+  },
+  {
+    "league": "WHKY",
+    "time_local": "8:00 pm",
+    "away_team": "Boston University",
+    "home_team": "1Wisconsin",
+    "tags": null,
+    "channels_all": [
+      "B1G+"
+    ],
+    "raw_text": "8:00 pm - Boston University vs. 1Wisconsin"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "1:00 pm",
+    "away_team": "LIU",
+    "home_team": "Mercyhurst",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "1:00 pm - LIU vs. Mercyhurst"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "1:00 pm",
+    "away_team": "New Haven",
+    "home_team": "Le Moyne",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "1:00 pm - New Haven vs. Le Moyne"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Eastern Illinois",
+    "home_team": "Southern Indiana",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Eastern Illinois vs. Southern Indiana"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Howard",
+    "home_team": "Chicago State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "7:00 pm - Howard vs. Chicago State"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Howard University",
+    "home_team": "Chicago State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "7:00 pm - Howard University vs. Chicago State"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Western Illinois",
+    "home_team": "SIU Edwardsville",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Western Illinois vs. SIU Edwardsville"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "7:30 pm",
+    "away_team": "Houston Christian",
+    "home_team": "UT Rio Grande Valley",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:30 pm - Houston Christian vs. UT Rio Grande Valley"
+  },
+  {
+    "league": "MSOC",
+    "time_local": "8:00 pm",
+    "away_team": "Incarnate Word",
+    "home_team": "Lindenwood",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Incarnate Word vs. Lindenwood"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "1:00 pm",
+    "away_team": "Central Connecticut",
+    "home_team": "Howard",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "1:00 pm - Central Connecticut vs. Howard"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "3:00 pm",
+    "away_team": "Le Moyne",
+    "home_team": "Stonehill",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "3:00 pm - Le Moyne vs. Stonehill"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "4:00 pm",
+    "away_team": "Central Michigan",
+    "home_team": "Ohio",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Central Michigan vs. Ohio"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "4:00 pm",
+    "away_team": "Chattanooga",
+    "home_team": "VMI",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Chattanooga vs. VMI"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "4:00 pm",
+    "away_team": "East Carolina",
+    "home_team": "Temple",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - East Carolina vs. Temple"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "4:00 pm",
+    "away_team": "Eastern Michigan",
+    "home_team": "Ball State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "4:00 pm - Eastern Michigan vs. Ball State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "5:00 pm",
+    "away_team": "Northern Illinois",
+    "home_team": "Purdue Fort Wayne",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:00 pm - Northern Illinois vs. Purdue Fort Wayne"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "5:00 pm",
+    "away_team": "Sam Houston",
+    "home_team": "Western Kentucky",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:00 pm - Sam Houston vs. Western Kentucky"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "5:30 pm",
+    "away_team": "Jacksonville State",
+    "home_team": "Missouri State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "5:30 pm - Jacksonville State vs. Missouri State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Chicago State",
+    "home_team": "Fairleigh Dickinson",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "6:00 pm - Chicago State vs. Fairleigh Dickinson"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Bryant",
+    "home_team": "New Hampshire",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Bryant vs. New Hampshire"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Chicago State",
+    "home_team": "FDU",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "6:00 pm - Chicago State vs. FDU"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Delaware",
+    "home_team": "Florida International",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Delaware vs. Florida International"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Jacksonville",
+    "home_team": "Queens University",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Jacksonville vs. Queens University"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Montana",
+    "home_team": "Southern Utah",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Montana vs. Southern Utah"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "New Mexico State",
+    "home_team": "Kennesaw State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - New Mexico State vs. Kennesaw State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Tennessee Tech",
+    "home_team": "UNC Greensboro",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Tennessee Tech vs. UNC Greensboro"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Vermont",
+    "home_team": "UMass Lowell",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:00 pm - Vermont vs. UMass Lowell"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:00 pm",
+    "away_team": "Wagner",
+    "home_team": "New Haven",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "6:00 pm - Wagner vs. New Haven"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:30 pm",
+    "away_team": "Binghamton",
+    "home_team": "UAlbany",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:30 pm - Binghamton vs. UAlbany"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "6:30 pm",
+    "away_team": "Idaho State",
+    "home_team": "Eastern Washington",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "6:30 pm - Idaho State vs. Eastern Washington"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "9Tennessee",
+    "home_team": "Auburn",
+    "tags": null,
+    "channels_all": [
+      "SEC Network",
+      "ESPN Unlimited"
+    ],
+    "raw_text": "7:00 pm - 9Tennessee vs. Auburn"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Akron",
+    "home_team": "Toledo",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Akron vs. Toledo"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "App State",
+    "home_team": "James Madison",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - App State vs. James Madison"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "East Tennessee State",
+    "home_team": "Western Carolina",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - East Tennessee State vs. Western Carolina"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Florida Gulf Coast",
+    "home_team": "Lipscomb",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Florida Gulf Coast vs. Lipscomb"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Green Bay",
+    "home_team": "Wright State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Green Bay vs. Wright State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "IU Indianapolis",
+    "home_team": "Cleveland State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - IU Indianapolis vs. Cleveland State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Milwaukee",
+    "home_team": "Northern Kentucky",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Milwaukee vs. Northern Kentucky"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Robert Morris",
+    "home_team": "Detroit Mercy",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Robert Morris vs. Detroit Mercy"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "South Florida",
+    "home_team": "Florida Atlantic",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - South Florida vs. Florida Atlantic"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Stetson",
+    "home_team": "Bellarmine",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Stetson vs. Bellarmine"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "The Citadel",
+    "home_team": "Mercer",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - The Citadel vs. Mercer"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "UMBC",
+    "home_team": "NJIT",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - UMBC vs. NJIT"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Utah",
+    "home_team": "Iowa State",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Utah vs. Iowa State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Wofford",
+    "home_team": "Samford",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Wofford vs. Samford"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "7:00 pm",
+    "away_team": "Youngstown State",
+    "home_team": "Oakland",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Youngstown State vs. Oakland"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:00 pm",
+    "away_team": "Liberty",
+    "home_team": "Middle Tennessee",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Liberty vs. Middle Tennessee"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:00 pm",
+    "away_team": "North Texas",
+    "home_team": "UAB",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - North Texas vs. UAB"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:00 pm",
+    "away_team": "Northwestern State",
+    "home_team": "Incarnate Word",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Northwestern State vs. Incarnate Word"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:00 pm",
+    "away_team": "Rice",
+    "home_team": "UTSA",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Rice vs. UTSA"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:00 pm",
+    "away_team": "SE Louisiana",
+    "home_team": "Texas A&M-Corpus Christi",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - SE Louisiana vs. Texas A&M-Corpus Christi"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:00 pm",
+    "away_team": "Stephen F. Austin",
+    "home_team": "Houston Christian",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:00 pm - Stephen F. Austin vs. Houston Christian"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "8:30 pm",
+    "away_team": "Lamar",
+    "home_team": "East Texas A&M",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "8:30 pm - Lamar vs. East Texas A&M"
+  },
+  {
+    "league": "WSOC",
     "time_local": "9:00 pm",
-    "away_team": "McKendree",
+    "away_team": "Oregon State",
+    "home_team": "Washington State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "9:00 pm - Oregon State vs. Washington State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "9:00 pm",
+    "away_team": "Portland State",
+    "home_team": "Utah Tech",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "9:00 pm - Portland State vs. Utah Tech"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "9:30 pm",
+    "away_team": "24Texas State",
+    "home_team": "19Utah State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "9:30 pm - 24Texas State vs. 19Utah State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "10:00 pm",
+    "away_team": "Boise State",
+    "home_team": "San Diego State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "10:00 pm - Boise State vs. San Diego State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "10:00 pm",
+    "away_team": "Colorado State",
+    "home_team": "Fresno State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "10:00 pm - Colorado State vs. Fresno State"
+  },
+  {
+    "league": "WSOC",
+    "time_local": "10:00 pm",
+    "away_team": "Weber State",
+    "home_team": "Idaho",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "10:00 pm - Weber State vs. Idaho"
+  },
+  {
+    "league": "SWIM",
+    "time_local": "2:00 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Baku",
+      "Azerbaijan"
+    ],
+    "raw_text": "2:00 am - World Aquatics Swimming World Cup: Day 1 Morning Heats"
+  },
+  {
+    "league": "SWIM",
+    "time_local": "11:00 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Baku",
+      "Azerbaijan",
+      "Peacock"
+    ],
+    "raw_text": "11:00 am - World Aquatics Swimming World Cup: Day 1 Evening Heats"
+  },
+  {
+    "league": "KORN",
+    "time_local": "2:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Owasso",
+      "OK",
+      "Golf Channel",
+      "Golf Channel app"
+    ],
+    "raw_text": "2:00 pm - Compliance Solutions Championship: First Round"
+  },
+  {
+    "league": "MCWP",
+    "time_local": "3:00 pm",
+    "away_team": "UC Merced",
     "home_team": "Cal State Fullerton",
     "tags": null,
     "channels_all": [
       "ESPN+",
       "ESPN Select/Unlimited"
     ],
-    "raw_text": "9:00 pm - McKendree vs. Cal State Fullerton"
+    "raw_text": "3:00 pm - UC Merced vs. Cal State Fullerton"
+  },
+  {
+    "league": "MRUG",
+    "time_local": "7:00 pm",
+    "away_team": "Slippery Rock",
+    "home_team": "Robert Morris",
+    "tags": null,
+    "channels_all": [
+      "ESPN+",
+      "ESPN Select/Unlimited"
+    ],
+    "raw_text": "7:00 pm - Slippery Rock vs. Robert Morris"
+  },
+  {
+    "league": "CONCACAF",
+    "time_local": "3:00 pm",
+    "away_team": "Concacaf Nations League: British Virgin Islands",
+    "home_team": "Montserrat",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "3:00 pm - Concacaf Nations League: British Virgin Islands vs. Montserrat"
+  },
+  {
+    "league": "CONCACAF",
+    "time_local": "4:00 pm",
+    "away_team": "Concacaf Nations League: U.S. Virgin Islands",
+    "home_team": "Saint Martin",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "4:00 pm - Concacaf Nations League: U.S. Virgin Islands vs. Saint Martin"
+  },
+  {
+    "league": "CONCACAF",
+    "time_local": "5:00 pm",
+    "away_team": "Concacaf Nations League: Dominica",
+    "home_team": "Guyana",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "5:00 pm - Concacaf Nations League: Dominica vs. Guyana"
+  },
+  {
+    "league": "CONCACAF",
+    "time_local": "7:00 pm",
+    "away_team": "Concacaf Nations League: Anguilla",
+    "home_team": "Antigua and Barbuda",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "7:00 pm - Concacaf Nations League: Anguilla vs. Antigua and Barbuda"
+  },
+  {
+    "league": "CONCACAF",
+    "time_local": "8:00 pm",
+    "away_team": "Concacaf Nations League: Cayman Islands",
+    "home_team": "Puerto Rico",
+    "tags": null,
+    "channels_all": [
+      "FOX Soccer Plus",
+      "ViX"
+    ],
+    "raw_text": "8:00 pm - Concacaf Nations League: Cayman Islands vs. Puerto Rico"
+  },
+  {
+    "league": "DPWT",
+    "time_local": "7:00 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "St. Andrews",
+      "Scotland",
+      "Golf Channel",
+      "Golf Channel app"
+    ],
+    "raw_text": "7:00 am - Alfred Dunhill Links Championship: First Round"
+  },
+  {
+    "league": "IMSA",
+    "time_local": "1:05 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Peacock"
+    ],
+    "raw_text": "1:05 pm - IMSA VPRC: Road Atlanta R1"
+  },
+  {
+    "league": "IMSA",
+    "time_local": "2:10 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "IMSA TV",
+      "YouTube"
+    ],
+    "raw_text": "2:10 pm - IMSA Mazda MX-5 Cup: Road Atlanta R1"
+  },
+  {
+    "league": "IMSA",
+    "time_local": "5:20 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Peacock"
+    ],
+    "raw_text": "5:20 pm - IMSA Carrera Cup: Road Atlanta R1"
+  },
+  {
+    "league": "LALIGA",
+    "time_local": "10:30 pm",
+    "away_team": "Cruz Azul",
+    "home_team": "Club America",
+    "tags": null,
+    "channels_all": [
+      "UniMas",
+      "TUDN",
+      "ViX"
+    ],
+    "raw_text": "10:30 pm - Cruz Azul vs. Club America"
   }
 ]
