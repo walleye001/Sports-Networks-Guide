@@ -728,6 +728,18 @@
   },
   {
     "league": "MCBB",
+    "time_local": "7:00 pm",
+    "away_team": "Jack Jones Classic: Loyola Marymount",
+    "home_team": "McNeese",
+    "tags": null,
+    "channels_all": [
+      "Henderson",
+      "NV"
+    ],
+    "raw_text": "7:00 pm - Jack Jones Classic: Loyola Marymount vs. McNeese"
+  },
+  {
+    "league": "MCBB",
     "time_local": "8:00 pm",
     "away_team": "14UCLA",
     "home_team": "Washington",
@@ -737,6 +749,15 @@
       "FOX One"
     ],
     "raw_text": "8:00 pm - 14UCLA vs. Washington"
+  },
+  {
+    "league": "WCBB",
+    "time_local": "12:00 pm",
+    "away_team": "11Kentucky",
+    "home_team": "Le Moyne",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "12:00 pm - 11Kentucky vs. Le Moyne"
   },
   {
     "league": "WCBB",
@@ -783,6 +804,15 @@
       "ESPN Select/Unlimited"
     ],
     "raw_text": "12:00 pm - Drexel vs. Vermont"
+  },
+  {
+    "league": "WCBB",
+    "time_local": "1:00 pm",
+    "away_team": "Bryant",
+    "home_team": "Central Connecticut State",
+    "tags": null,
+    "channels_all": [],
+    "raw_text": "1:00 pm - Bryant vs. Central Connecticut State"
   },
   {
     "league": "WCBB",
@@ -1449,6 +1479,29 @@
   {
     "league": "WCBB",
     "time_local": "4:00 pm",
+    "away_team": "Tarleton State",
+    "home_team": "Texas Southern",
+    "tags": null,
+    "channels_all": [
+      "SWAC TV"
+    ],
+    "raw_text": "4:00 pm - Tarleton State vs. Texas Southern"
+  },
+  {
+    "league": "WCBB",
+    "time_local": "4:00 pm",
+    "away_team": "Jack Jones Classic: UC Santa Barbara",
+    "home_team": "UNLV",
+    "tags": null,
+    "channels_all": [
+      "Henderson",
+      "NV"
+    ],
+    "raw_text": "4:00 pm - Jack Jones Classic: UC Santa Barbara vs. UNLV"
+  },
+  {
+    "league": "WCBB",
+    "time_local": "4:00 pm",
     "away_team": "Oregon",
     "home_team": "Oregon State",
     "tags": null,
@@ -1891,14 +1944,14 @@
   {
     "league": "WRES",
     "time_local": "8:30 pm",
-    "away_team": "",
-    "home_team": "",
+    "away_team": "National Duals Invitational: 2Oklahoma State",
+    "home_team": "5Virginia Tech",
     "tags": null,
     "channels_all": [
       "ESPN",
       "ESPN Unlimited"
     ],
-    "raw_text": "8:30 pm - National Duals Invitational: Championship Round"
+    "raw_text": "8:30 pm - National Duals Invitational: 2Oklahoma State vs. 5Virginia Tech"
   },
   {
     "league": "EPL",
@@ -2220,8 +2273,8 @@
   {
     "league": "LAX",
     "time_local": "1:00 pm",
-    "away_team": "Global Lacrosse Games: tbd",
-    "home_team": "tbd",
+    "away_team": "Global Lacrosse Games: Haudenosaunee",
+    "home_team": "United States",
     "tags": null,
     "channels_all": [
       "Men's Championship - Springfield",
@@ -2230,13 +2283,13 @@
       "ESPN Unlimited | TSN2",
       "TSN Premium"
     ],
-    "raw_text": "1:00 pm - Global Lacrosse Games: tbd vs. tbd"
+    "raw_text": "1:00 pm - Global Lacrosse Games: Haudenosaunee vs. United States"
   },
   {
     "league": "LAX",
     "time_local": "3:00 pm",
-    "away_team": "Global Lacrosse Games: tbd",
-    "home_team": "tbd",
+    "away_team": "Global Lacrosse Games: Canada",
+    "home_team": "United States",
     "tags": null,
     "channels_all": [
       "Women's Championship - Springfield",
@@ -2245,7 +2298,7 @@
       "ESPN Unlimited | TSN2",
       "TSN Premium"
     ],
-    "raw_text": "3:00 pm - Global Lacrosse Games: tbd vs. tbd"
+    "raw_text": "3:00 pm - Global Lacrosse Games: Canada vs. United States"
   },
   {
     "league": "LIGAMX",
@@ -2614,5 +2667,29 @@
       "Paramount+"
     ],
     "raw_text": "9:00 am - West Ham United vs. Aston Villa"
+  },
+  {
+    "league": "wres",
+    "time_local": "12:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Tulsa",
+      "OK"
+    ],
+    "raw_text": "12:00 pm - National Duals Invitational: 17Oklahoma, 2Oklahoma State, 9Iowa State, 10Missouri, 20Rutgers, 13Arizona State & 5Virginia Tech"
+  },
+  {
+    "league": "wres",
+    "time_local": "1:00 pm",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Tulsa",
+      "OK"
+    ],
+    "raw_text": "1:00 pm - National Duals Invitational: 6Ohio State, 10Missouri, 17Oklahoma, 20Rutgers, 9Iowa State & 13Arizona State"
   }
 ]
