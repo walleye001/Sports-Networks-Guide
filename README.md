@@ -14,6 +14,9 @@ The site is informational only. It does not stream or host video, provide access
 - Shows the current date in Eastern Time at the top of the page. Open **Settings** to change the schedule and channel-reference JSON URLs; those choices are stored in the browser.
 - Adds optional animated background accents, while respecting the browser’s reduced-motion preference.
 - Lets visitors set or cancel a per-game browser notification for the listed start time. Notifications require browser permission and the page to remain open; they are scheduled reminders, not live game-status alerts.
+- Lets visitors follow teams and filter the schedule to followed teams; choices are saved in the browser.
+- Offers an **Upcoming** filter and a setting to display game start times in Eastern Time or the visitor’s local time. Schedule times are interpreted as Eastern Time.
+- Provides per-game calendar downloads and shareable links that open the game listing. Calendar entries use the listed start time and do not infer game duration.
 - Shows home/away channel details when present in the schedule data.
 - Optionally compares schedule channel names with entries in `IPTVChannels.json`. These are approximate name matches only; they do not establish that a channel is available or that any service is authorized.
 - Runs as a static page and can be hosted on GitHub Pages or another static web host. No app build step is required.
