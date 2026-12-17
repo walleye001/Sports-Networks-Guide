@@ -1,36 +1,33 @@
+# Sports on TV Today
 
-# Sports on TV Today — Frontend
+A lightweight, static sports-schedule viewer. It organizes game listings by league and time, shows reported broadcast-channel names, and can display possible text matches against a separate channel-name reference list.
 
-A single‑file React app (no build step) to display your `sportsmediawatch_tv_today.json` from the scraper.
+The site is informational only. It does not stream or host video, provide access to broadcasts, or sell or supply television or IPTV services.
 
-## Quick start
+## What it does
 
-1. Place `index.html` in a repo.  
-2. Place your scraper's JSON as `sportsmediawatch_tv_today.json` in the same folder (or host it elsewhere).  
-3. Turn on GitHub Pages for the repo (Settings → Pages → Deploy from branch).  
-4. Open the site → expand **Data source** and paste your JSON URL if it's not colocated. The app caches the URL in `localStorage` and adds a daily cache‑buster so you get fresh data each day.
+- Displays sports listings with league, start time, teams, tags, and channel names.
+- Lets visitors search listings and filter by league, and sort leagues seasonally or alphabetically.
+- Shows home/away channel details when present in the schedule data.
+- Optionally compares schedule channel names with entries in `IPTVChannels.json`. These are approximate name matches only; they do not establish that a channel is available or that any service is authorized.
+- Runs as a static page and can be hosted on GitHub Pages or another static web host. No app build step is required.
 
-## JSON schema (expected)
+## Data and operation
 
-Each item like:
+`index.html` is the browser-based interface. By default, it loads `sportsmediawatch_tv_today.json` for schedule information and `IPTVChannels.json` for optional channel-name comparisons. In **Data sources**, you can set different JSON URLs; those choices are stored in that browser's local storage. The page adds a daily cache-busting value when it fetches the JSON.
 
-```json
-{
-  "league": "NHL",
-  "time_local": "7:00 pm",
-  "away_team": "Toronto Maple Leafs",
-  "home_team": "Buffalo Sabres",
-  "tags": ["Game 1"],
-  "channels_all": ["ESPN+", "Hulu", "SN1", "TVAS2"],
-  "home_channels": ["YES"],
-  "away_channels": ["FDSN OH"],
-  "raw_text": "7:00 pm - Toronto Maple Leafs vs. Buffalo Sabres"
-}
-```
+This repository contains the site and its generated JSON data. The scraper source and scheduled data-generation workflows are maintained separately in a private repository; the workflows publish generated JSON files here and deploy the public site to the `gh-pages` branch. Schedule data is refreshed daily, and the optional channel-name reference list is refreshed monthly. To run these workflows, the private scraper repository needs a `PUBLIC_REPO_TOKEN` Actions secret with contents-write access to this repository.
 
-## Notes
+To view the checked-in page and JSON files locally, serve the repository directory over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Opening `index.html` directly as a local file may prevent the browser from loading the JSON files.
 
-- Mobile-first, Tailwind via CDN
-- React + ReactDOM + Babel Standalone (so you can write JSX with no build tool)
-- Filtering by league and free-form search across teams, channels, tags
-- Safe to host on GitHub Pages (static site)
+## Data limitations
+
+Schedule and channel information comes from third-party sources and may be incomplete, delayed, inaccurate, unavailable, or changed without notice. Channel matching is heuristic and can produce false positives or miss valid matches. Confirm schedules and broadcast availability with official leagues, broadcasters, and authorized providers.
+
+## Informational use and disclaimer
+
+This project is provided for general informational and educational purposes only. References to channel, network, service, or provider names are descriptive metadata, not recommendations, endorsements, or claims of affiliation. The optional channel-reference data is not an offer or provision of a service. This repository does not provide streaming links, video, playlists, credentials, subscriptions, or instructions for accessing third-party services. It does not verify the authorization, legality, quality, or availability of any third-party service or content.
+
+You are responsible for ensuring that your use of this project and any third-party sources or services complies with applicable law, rights, and terms of service in your jurisdiction. Use only sources and services that you are authorized to access. Third-party names and marks remain the property of their respective owners; their appearance here does not imply affiliation with or approval by those owners.
+
+This software and its data are provided “as is” and “as available,” without warranties of any kind, express or implied, to the maximum extent permitted by law. The project maintainers are not responsible for errors, omissions, interruptions, or decisions made in reliance on the information, or for any loss or damage arising from use of the project or third-party sources, to the extent permitted by law. Nothing in this notice excludes or limits liability where such exclusion or limitation is not permitted by applicable law. This notice is informational and is not legal advice; a disclaimer cannot guarantee protection from liability, and you should consult a qualified attorney about your specific circumstances.
