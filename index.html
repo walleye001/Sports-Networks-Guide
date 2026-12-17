@@ -204,6 +204,30 @@
         game.raw_text || ""
       ]);
 
+      const gameAnchorId = (game) => `game-${Array.from(gameReminderKey(game), character =>
+        character.codePointAt(0).toString(16)
+      ).join("-")}`;
+      const teamNameKey = (team) => String(team || "").trim().toLocaleLowerCase();
+
+      const gameTimeLabel = (game, now, timeZone) => {
+        if (timeZone === "eastern") return game.time_local || "Time TBA";
+        const start = easternStartTime(parseTimeMinutes(game.time_local), now);
+        if (!start) return game.time_local || "Time TBA";
+        return new Intl.DateTimeFormat(undefined, {
+          hour: "numeric",
+          minute: "2-digit",
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+        }).format(start);
+      };
+
+      const escapeCalendarText = (value) => String(value || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+
+      const calendarTimestamp = (date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+
       // --------------------- Matching helpers ---------------------
       const ALIAS_MAP = new Map([
         ["FOX ONE", "FOX 1"],
@@ -336,7 +360,10 @@
         </span>
       );
 
-      const GameCard = ({ game, query, iptvIndex, reminders, onToggleReminder, now }) => {
+      const GameCard = ({
+        game, query, iptvIndex, reminders, onToggleReminder, now,
+        favoriteTeams, onToggleFavoriteTeam, onAddToCalendar, onShareGame, timeZone
+      }) => {
         const {
           league, time_local, away_team, home_team,
           tags, channels_all = [], home_channels, away_channels
@@ -347,6 +374,8 @@
         const reminderSet = reminders.some(reminder => reminder.key === reminderKey);
         const scheduledStart = easternStartTime(parseTimeMinutes(time_local), now);
         const startPassed = scheduledStart && scheduledStart.getTime() <= now.getTime();
+        const gameId = gameAnchorId(game);
+        const favorite = (team) => favoriteTeams.some(name => teamNameKey(name) === teamNameKey(team));
 
         const Hi = ({ text }) => {
           if (!query) return text;
@@ -410,19 +439,38 @@
         );
 
         return (
-          <div class="game-card">
+          <div class="game-card" id={gameId}>
             <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div class="text-xs font-bold uppercase tracking-widest text-teal-700">{league || "—"}</div>
                 <div class="mt-1 text-lg font-bold tracking-tight text-slate-800"><Hi text={title} /></div>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {[away_team, home_team].filter(Boolean).map(team => (
+                    <button key={team} type="button" class="reminder-button"
+                            aria-pressed={favorite(team)}
+                            title={favorite(team) ? `Remove ${team} from followed teams` : `Follow ${team}`}
+                            onClick={() => onToggleFavoriteTeam(team)}>
+                      {favorite(team) ? "★" : "☆"} {favorite(team) ? "Following" : "Follow"} {team}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-0 sm:justify-end">
-                <span class="game-time">{time_local || "Time TBA"}</span>
+                <span class="game-time">{gameTimeLabel(game, now, timeZone)}{timeZone === "local" ? " local" : " ET"}</span>
                 <button type="button" class="reminder-button" aria-pressed={reminderSet}
                         disabled={!reminderSet && (!scheduledStart || startPassed)}
                         title={reminderSet ? "Cancel the scheduled browser reminder." : "Show a browser notification at the listed start time. Keep this page open."}
                         onClick={() => onToggleReminder(game)}>
                   {reminderSet ? "Reminder set · Cancel" : startPassed ? "Start time passed" : scheduledStart ? "Notify at start" : "Time unavailable"}
+                </button>
+                <button type="button" class="reminder-button"
+                        disabled={!parseTimeMinutes(time_local)}
+                        onClick={() => onAddToCalendar(game)} title="Download a calendar event for this listed start time">
+                  Add to calendar
+                </button>
+                <button type="button" class="reminder-button"
+                        onClick={() => onShareGame(game)} title="Copy a link to this game">
+                  Share game
                 </button>
               </div>
             </div>
@@ -503,6 +551,19 @@
             return [];
           }
         });
+        const [favoriteTeams, setFavoriteTeams] = React.useState(() => {
+          try {
+            const saved = JSON.parse(localStorage.getItem("smw_favorite_teams") || "[]");
+            return Array.isArray(saved) ? saved.filter(team => typeof team === "string" && team.trim()) : [];
+          } catch {
+            return [];
+          }
+        });
+        const [myTeamsOnly, setMyTeamsOnly] = React.useState(false);
+        const [upcomingOnly, setUpcomingOnly] = React.useState(false);
+        const [timeZone, setTimeZone] = React.useState(
+          localStorage.getItem("smw_time_zone") === "local" ? "local" : "eastern"
+        );
         const [happeningNow, setHappeningNow] = React.useState(false);
         const [now, setNow] = React.useState(() => new Date());
         const [settingsOpen, setSettingsOpen] = React.useState(false);
@@ -532,6 +593,12 @@
           window.addEventListener("keydown", closeOnEscape);
           return () => window.removeEventListener("keydown", closeOnEscape);
         }, [settingsOpen]);
+
+        React.useEffect(() => {
+          if (!window.location.hash || data.length === 0) return;
+          const anchor = window.location.hash.slice(1);
+          window.requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+        }, [data]);
 
         React.useEffect(() => {
           const timers = reminders.map(reminder => window.setTimeout(() => {
@@ -600,6 +667,10 @@
           const nowMinutes = easternMinutesNow(now);
           return data
             .filter(d => league === "All" || (d.league || "") === league)
+            .filter(d => !myTeamsOnly || favoriteTeams.some(team =>
+              teamNameKey(team) === teamNameKey(d.away_team) ||
+              teamNameKey(team) === teamNameKey(d.home_team)
+            ))
             .filter(d => selectedNetworks.length === 0 || selectedNetworks.some(label => {
               const network = MAIN_NETWORKS.find(item => item.label === label);
               return network && (d.channels_all || []).some(channel => channelHasNetwork(channel, network));
@@ -610,6 +681,11 @@
               return startMinutes !== null && Math.abs(startMinutes - nowMinutes) <= 20;
             })
             .filter(d => {
+              if (!upcomingOnly) return true;
+              const startMinutes = parseTimeMinutes(d.time_local);
+              return startMinutes !== null && startMinutes >= nowMinutes;
+            })
+            .filter(d => {
               if (!q) return true;
               const hay = [
                 d.league, d.time_local, d.away_team, d.home_team, d.raw_text,
@@ -618,7 +694,7 @@
               ].join(" ").toLowerCase();
               return hay.includes(q.toLowerCase());
             });
-        }, [data, league, q, selectedNetworks, happeningNow, now]);
+        }, [data, league, q, selectedNetworks, happeningNow, upcomingOnly, myTeamsOnly, favoriteTeams, now]);
 
         const month = new Date().getMonth() + 1;
         let leaguePriority = [];
@@ -683,11 +759,80 @@
           localStorage.setItem("smw_networks", JSON.stringify(next));
         };
 
+        const onToggleFavoriteTeam = (team) => {
+          const key = teamNameKey(team);
+          const next = favoriteTeams.some(name => teamNameKey(name) === key)
+            ? favoriteTeams.filter(name => teamNameKey(name) !== key)
+            : [...favoriteTeams, team];
+          setFavoriteTeams(next);
+          localStorage.setItem("smw_favorite_teams", JSON.stringify(next));
+        };
+
+        const onToggleTimeZone = (value) => {
+          setTimeZone(value);
+          localStorage.setItem("smw_time_zone", value);
+        };
+
+        const onAddToCalendar = (game) => {
+          const start = easternStartTime(parseTimeMinutes(game.time_local), now);
+          if (!start) {
+            setNotificationMessage("This game has no usable start time for a calendar event.");
+            return;
+          }
+          const title = game.away_team && game.home_team
+            ? `${game.away_team} @ ${game.home_team}`
+            : game.raw_text || "Sports game";
+          const channels = (game.channels_all || []).join(", ");
+          const description = [
+            `${game.league || "Sports"} game`,
+            `Scheduled start: ${game.time_local} Eastern Time`,
+            channels ? `Listed channels: ${channels}` : ""
+          ].filter(Boolean).join("\n");
+          const calendar = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Sports on TV Today//Game Guide//EN",
+            "CALSCALE:GREGORIAN",
+            "BEGIN:VEVENT",
+            `UID:${encodeURIComponent(gameReminderKey(game))}@sports-on-tv-today`,
+            `DTSTAMP:${calendarTimestamp(new Date())}`,
+            `DTSTART:${calendarTimestamp(start)}`,
+            `SUMMARY:${escapeCalendarText(title)}`,
+            `DESCRIPTION:${escapeCalendarText(description)}`,
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+          const blob = new Blob([calendar], { type: "text/calendar;charset=utf-8" });
+          const downloadUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = downloadUrl;
+          link.download = `${title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "sports-game"}.ics`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+          setNotificationMessage("Calendar event downloaded. The schedule provides a start time only, not a game duration.");
+        };
+
+        const onShareGame = async (game) => {
+          const shareUrl = new URL(window.location.href);
+          shareUrl.hash = gameAnchorId(game);
+          window.history.replaceState(null, "", shareUrl.toString());
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            setNotificationMessage("Game link copied to clipboard.");
+          } catch (error) {
+            setNotificationMessage(`Could not copy automatically. The shareable game link is now in the address bar: ${window.location.href}`);
+          }
+        };
+
         const onClearFilters = () => {
           setLeague("All");
           setQ("");
           setSelectedNetworks([]);
           setHappeningNow(false);
+          setUpcomingOnly(false);
+          setMyTeamsOnly(false);
           localStorage.setItem("smw_league", "All");
           localStorage.removeItem("smw_networks");
         };
@@ -780,13 +925,41 @@
                   <p class="mt-1 text-xs text-slate-500">Search the schedule or narrow it down with filters.</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => setHappeningNow(value => !value)}
+                  <button type="button" onClick={() => {
+                    setHappeningNow(value => !value);
+                    setUpcomingOnly(false);
+                  }}
                           aria-pressed={happeningNow}
                           title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
                           class={happeningNow
                             ? "rounded-xl bg-emerald-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
                             : "rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-100 hover:bg-emerald-100"}>
                     {happeningNow ? "● Happening Now" : "Happening Now"}
+                  </button>
+                  <button type="button" onClick={() => {
+                    setUpcomingOnly(value => !value);
+                    setHappeningNow(false);
+                  }}
+                          aria-pressed={upcomingOnly}
+                          class={upcomingOnly
+                            ? "rounded-xl bg-sky-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-800"
+                            : "rounded-xl bg-sky-50 px-3 py-2 text-sm font-semibold text-sky-900 ring-1 ring-sky-100 hover:bg-sky-100"}>
+                    Upcoming
+                  </button>
+                  <button type="button" onClick={() => {
+                    if (favoriteTeams.length) {
+                      setMyTeamsOnly(value => !value);
+                      setUpcomingOnly(false);
+                      setHappeningNow(false);
+                    } else {
+                      setNotificationMessage("Follow a team using the star button on a game to use My Teams.");
+                    }
+                  }}
+                          aria-pressed={myTeamsOnly} disabled={favoriteTeams.length === 0}
+                          class={myTeamsOnly
+                            ? "rounded-xl bg-amber-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-700"
+                            : "rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-100 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"}>
+                    ★ My Teams{favoriteTeams.length > 0 ? ` (${favoriteTeams.length})` : ""}
                   </button>
                   <button type="button" onClick={onToggleSort}
                           class="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200">
@@ -857,6 +1030,26 @@
                             value={iptvUrl} onChange={(e) => setIptvUrl(e.target.value)} placeholder="./IPTVChannels.json"/>
                       <p class="mt-2 text-xs leading-relaxed text-gray-500">Expected format: a JSON array with a <code>channel_name</code> field. Saved source URLs are stored only in this browser.</p>
                     </div>
+                    <fieldset>
+                      <legend class="filter-label">Game time display</legend>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" aria-pressed={timeZone === "eastern"}
+                                onClick={() => onToggleTimeZone("eastern")}
+                                class={timeZone === "eastern"
+                                  ? "rounded-xl bg-teal-700 px-3 py-2 text-sm font-semibold text-white"
+                                  : "rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700"}>
+                          Eastern Time
+                        </button>
+                        <button type="button" aria-pressed={timeZone === "local"}
+                                onClick={() => onToggleTimeZone("local")}
+                                class={timeZone === "local"
+                                  ? "rounded-xl bg-teal-700 px-3 py-2 text-sm font-semibold text-white"
+                                  : "rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700"}>
+                          My local time
+                        </button>
+                      </div>
+                      <p class="mt-2 text-xs leading-relaxed text-gray-500">Schedule source times are Eastern Time. Your choice is saved in this browser.</p>
+                    </fieldset>
                   </div>
                   <div class="settings-actions">
                     <button type="button" onClick={onSaveSources}
@@ -891,7 +1084,9 @@
                   <h2 class="game-section-title">{section}<span class="text-xs font-medium text-slate-400">{items.length}</span></h2>
                   <div class="grid grid-cols-1 gap-3">
                     {items.map((g, idx) => <GameCard key={gameReminderKey(g) || idx} game={g} query={q}
-                      iptvIndex={iptvIndex} reminders={reminders} onToggleReminder={onToggleReminder} now={now} />)}
+                      iptvIndex={iptvIndex} reminders={reminders} onToggleReminder={onToggleReminder} now={now}
+                      favoriteTeams={favoriteTeams} onToggleFavoriteTeam={onToggleFavoriteTeam}
+                      onAddToCalendar={onAddToCalendar} onShareGame={onShareGame} timeZone={timeZone} />)}
                   </div>
                 </section>
               ))}
