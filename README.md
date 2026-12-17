@@ -1,6 +1,6 @@
 # Sports on TV Today
 
-A lightweight, static sports-schedule viewer with small Python scrapers that prepare JSON data for the page. It organizes game listings by league and time, shows reported broadcast-channel names, and can display possible text matches against a separate channel-name reference list.
+A lightweight, static sports-schedule viewer. It organizes game listings by league and time, shows reported broadcast-channel names, and can display possible text matches against a separate channel-name reference list.
 
 The site is informational only. It does not stream or host video, provide access to broadcasts, or sell or supply television or IPTV services.
 
@@ -16,7 +16,7 @@ The site is informational only. It does not stream or host video, provide access
 
 `index.html` is the browser-based interface. By default, it loads `sportsmediawatch_tv_today.json` for schedule information and `IPTVChannels.json` for optional channel-name comparisons. In **Data sources**, you can set different JSON URLs; those choices are stored in that browser's local storage. The page adds a daily cache-busting value when it fetches the JSON.
 
-The repository includes Python scripts that produce the schedule and channel-reference JSON files. The schedule scraper extracts the listed event details and channel names from a third-party schedule page. The separate channel-list scraper collects channel-name metadata from a third-party listing. GitHub Actions workflows are configured to refresh these datasets periodically and publish the static page to the `gh-pages` branch.
+This repository contains the site and its generated JSON data. The scraper source and scheduled data-generation workflows are maintained separately in a private repository; the workflows publish generated JSON files here and deploy the public site to the `gh-pages` branch. Schedule data is refreshed daily, and the optional channel-name reference list is refreshed monthly. To run these workflows, the private scraper repository needs a `PUBLIC_REPO_TOKEN` Actions secret with contents-write access to this repository.
 
 To view the checked-in page and JSON files locally, serve the repository directory over HTTP (for example, `python -m http.server 8000`) and open `http://localhost:8000`. Opening `index.html` directly as a local file may prevent the browser from loading the JSON files.
 
