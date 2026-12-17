@@ -12,9 +12,55 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f4f6f8; color: #172033; }
       ::-webkit-scrollbar { height: 8px; width: 10px; }
-      ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 9999px; }
-      ::-webkit-scrollbar-track { background: #f3f4f6; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+      ::-webkit-scrollbar-track { background: #edf1f5; }
+      .app-shell { max-width: 1160px; padding: 28px 24px 64px; }
+      .site-header { position: relative; overflow: hidden; margin-bottom: 24px; padding: 28px 32px 30px; border-radius: 24px; color: #fff; background: linear-gradient(120deg, #10243a 0%, #173d56 58%, #126d70 100%); box-shadow: 0 18px 40px rgba(20, 42, 59, .16); }
+      .site-header::after { position: absolute; right: -80px; bottom: -180px; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; content: ""; box-shadow: 0 0 0 36px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025); pointer-events: none; }
+      .site-topbar, .header-copy, .header-date { position: relative; z-index: 1; }
+      .site-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .brand-lockup { display: flex; align-items: center; gap: 12px; }
+      .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 14px; background: rgba(255,255,255,.13); font-size: 15px; font-weight: 800; letter-spacing: -.05em; }
+      .brand-name { font-size: 14px; font-weight: 750; letter-spacing: .01em; }
+      .settings-trigger { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 9px 13px; color: white; background: rgba(255,255,255,.1); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+      .settings-trigger:hover { transform: translateY(-1px); background: rgba(255,255,255,.18); }
+      .header-copy { margin-top: 40px; }
+      .header-eyebrow { color: #a4d8d1; font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+      .header-title { margin: 8px 0 7px; color: white; font-size: clamp(30px, 5vw, 44px); font-weight: 780; letter-spacing: -.045em; line-height: 1.08; }
+      .header-subtitle { max-width: 620px; margin: 0; color: rgba(239,248,250,.8); font-size: 14px; line-height: 1.6; }
+      .header-date { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 8px 13px; background: rgba(7,25,39,.2); color: #f4fbfb; font-size: 13px; font-weight: 650; }
+      .filter-panel { margin-bottom: 22px; border: 1px solid #e3e8ee; border-radius: 20px; padding: 18px; background: #fff; box-shadow: 0 8px 24px rgba(20,42,59,.045); }
+      .filter-label { display: block; margin-bottom: 7px; color: #566579; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+      .filter-input { min-height: 44px; border-color: #dce3e9 !important; border-radius: 12px !important; box-shadow: none !important; }
+      .network-filter { border-color: #e6ebf0 !important; border-radius: 14px !important; }
+      .game-section-title { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; color: #25364a; font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
+      .game-section-title::before { width: 4px; height: 20px; border-radius: 3px; background: #12a594; content: ""; }
+      .game-card { border: 1px solid #e2e8ee; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 5px 16px rgba(20,42,59,.045); transition: transform .16s ease, box-shadow .16s ease; }
+      .game-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(20,42,59,.09); }
+      .game-time { border: 1px solid #dfe8eb; border-radius: 10px; padding: 7px 10px; color: #146b68; background: #f1faf8; font-size: 13px; font-weight: 750; white-space: nowrap; }
+      .channel-label { color: #647386; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+      .section-heading { color: #26364a; }
+      .settings-backdrop { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(9,20,33,.52); backdrop-filter: blur(4px); }
+      .settings-dialog { width: min(100%, 560px); max-height: min(86vh, 760px); overflow: auto; border: 1px solid rgba(255,255,255,.5); border-radius: 22px; padding: 24px; background: #fff; box-shadow: 0 30px 90px rgba(5,18,30,.3); }
+      .settings-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+      .settings-title { margin: 0; color: #172a3d; font-size: 22px; font-weight: 780; letter-spacing: -.03em; }
+      .settings-description { margin: 6px 0 0; color: #68778a; font-size: 13px; line-height: 1.5; }
+      .settings-close { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid #e2e8ee; border-radius: 10px; background: #f8fafb; color: #4a5a6c; font-size: 20px; cursor: pointer; }
+      .settings-section { border-top: 1px solid #edf0f3; padding-top: 18px; }
+      .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; }
+      .site-footer { margin-top: 42px; color: #778596; font-size: 12px; line-height: 1.6; text-align: center; }
+      @media (max-width: 640px) {
+        .app-shell { padding: 14px 14px 40px; }
+        .site-header { margin-bottom: 16px; padding: 20px 20px 23px; border-radius: 19px; }
+        .header-copy { margin-top: 32px; }
+        .header-subtitle { font-size: 13px; }
+        .filter-panel { padding: 14px; }
+        .game-card { padding: 15px; }
+      }
     </style>
   </head>
   <body class="bg-gray-50 text-gray-900">
@@ -287,14 +333,14 @@
         );
 
         return (
-          <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div class="game-card">
             <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div class="text-sm uppercase tracking-wide text-gray-500">{league || "—"}</div>
-                <div class="mt-0.5 text-lg font-semibold"><Hi text={title} /></div>
+                <div class="text-xs font-bold uppercase tracking-widest text-teal-700">{league || "—"}</div>
+                <div class="mt-1 text-lg font-bold tracking-tight text-slate-800"><Hi text={title} /></div>
               </div>
               <div class="mt-1 sm:mt-0">
-                <span class="inline-flex items-center rounded-md bg-gray-100 px-2 py-1 text-sm text-gray-700">🕗 {time_local || "TBA"}</span>
+                <span class="game-time">{time_local || "Time TBA"}</span>
               </div>
             </div>
 
@@ -305,7 +351,7 @@
             )}
 
             <div class="mt-3">
-              <div class="text-xs font-semibold text-gray-500 mb-1">All Channels</div>
+              <div class="channel-label mb-1">Broadcast channels</div>
               <div class="flex flex-wrap gap-1.5">
                 {dedupe(channels_all).map((c, i) => <Chip key={i}>{c}</Chip>)}
                 {channels_all.length === 0 && <span class="text-sm text-gray-500">—</span>}
@@ -316,7 +362,7 @@
               <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {away_channels && away_channels.length > 0 && (
                   <div>
-                    <div class="text-xs font-semibold text-gray-500 mb-1">Away</div>
+                    <div class="channel-label mb-1">Away</div>
                     <div class="flex flex-wrap gap-1.5">
                       {dedupe(away_channels).map((c, i) => <Chip key={i}>{c}</Chip>)}
                     </div>
@@ -324,7 +370,7 @@
                 )}
                 {home_channels && home_channels.length > 0 && (
                   <div>
-                    <div class="text-xs font-semibold text-gray-500 mb-1">Home</div>
+                    <div class="channel-label mb-1">Home</div>
                     <div class="flex flex-wrap gap-1.5">
                       {dedupe(home_channels).map((c, i) => <Chip key={i}>{c}</Chip>)}
                     </div>
@@ -334,7 +380,7 @@
             )}
 
             <div class="mt-3">
-              <div class="text-xs font-semibold text-gray-500 mb-1">Potential TREX IPTV channels</div>
+              <div class="channel-label mb-1">Possible channel-name matches</div>
 
               {totalCount > 5 ? (
                 <details class="rounded-xl border border-gray-200 bg-white p-2 shadow-sm" open>
@@ -376,11 +422,21 @@
         });
         const [happeningNow, setHappeningNow] = React.useState(false);
         const [now, setNow] = React.useState(() => new Date());
+        const [settingsOpen, setSettingsOpen] = React.useState(false);
 
         React.useEffect(() => {
           const timer = window.setInterval(() => setNow(new Date()), 30000);
           return () => window.clearInterval(timer);
         }, []);
+
+        React.useEffect(() => {
+          if (!settingsOpen) return;
+          const closeOnEscape = (event) => {
+            if (event.key === "Escape") setSettingsOpen(false);
+          };
+          window.addEventListener("keydown", closeOnEscape);
+          return () => window.removeEventListener("keydown", closeOnEscape);
+        }, [settingsOpen]);
 
         const loadJson = React.useCallback(async (src) => {
           setLoading(true); setError(null);
@@ -487,6 +543,14 @@
           localStorage.setItem("smw_json_url", url);
           localStorage.setItem("smw_iptv_url", iptvUrl);
           loadJson(url); loadIptv(iptvUrl);
+          setSettingsOpen(false);
+        };
+
+        const onResetSources = () => {
+          localStorage.removeItem("smw_json_url");
+          localStorage.removeItem("smw_iptv_url");
+          setUrl("./sportsmediawatch_tv_today.json");
+          setIptvUrl("./IPTVChannels.json");
         };
 
         const onToggleNetwork = (label) => {
@@ -507,30 +571,74 @@
         };
 
         return (
-          <div class="mx-auto max-w-screen-md px-3 py-4 sm:py-6">
-            <header class="mb-4 sm:mb-6">
-              <h1 class="text-2xl font-bold tracking-tight">Sports on TV Today — All Channels</h1>
-              <p class="mt-1 text-sm text-gray-600">
-                Daily list of games with every channel/stream we can find.
-                Shows a possible match to your TREX IPTV lineup when available.
-              </p>
+          <div class="app-shell mx-auto">
+            <header class="site-header">
+              <div class="site-topbar">
+                <div class="brand-lockup">
+                  <div class="brand-mark" aria-hidden="true">ST</div>
+                  <div class="brand-name">SPORTS GUIDE</div>
+                </div>
+                <button type="button" class="settings-trigger" onClick={() => setSettingsOpen(true)}
+                        aria-haspopup="dialog" aria-expanded={settingsOpen}>
+                  <span aria-hidden="true">⚙</span> Settings
+                </button>
+              </div>
+              <div class="header-date">
+                <span aria-hidden="true">●</span>
+                <time dateTime={new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(now)}>
+                  {new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(now)}
+                </time>
+                <span>· Eastern Time</span>
+              </div>
+              <div class="header-copy">
+                <div class="header-eyebrow">Your daily game guide</div>
+                <h1 class="header-title">Sports on TV Today</h1>
+                <p class="header-subtitle">Find today’s games, see their listed broadcast channels, and make your own quick filters.</p>
+              </div>
             </header>
 
-            <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="col-span-2">
-                <label class="block text-xs font-medium text-gray-600 mb-1">Search teams / channels</label>
-                <input type="search" value={q} onChange={(e) => setQ(e.target.value)}
-                       placeholder="e.g., Maple Leafs, FOX, ESPN+, YES…"
-                       class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500"/>
+            <section class="filter-panel" aria-label="Schedule filters">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="section-heading m-0 text-base font-bold">Find a game</h2>
+                  <p class="mt-1 text-xs text-slate-500">Search the schedule or narrow it down with filters.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setHappeningNow(value => !value)}
+                          aria-pressed={happeningNow}
+                          title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
+                          class={happeningNow
+                            ? "rounded-xl bg-emerald-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+                            : "rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-100 hover:bg-emerald-100"}>
+                    {happeningNow ? "● Happening Now" : "Happening Now"}
+                  </button>
+                  <button type="button" onClick={onToggleSort}
+                          class="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200">
+                    {sortMode === "seasonal" ? "Seasonal order" : "A–Z order"}
+                  </button>
+                  <button type="button" onClick={onClearFilters}
+                          class="rounded-xl px-2 py-2 text-sm font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                    Clear filters
+                  </button>
+                </div>
               </div>
-              <div>
-                <label class="block text-xs font-medium text-gray-600 mb-1">League</label>
-                <select value={league} onChange={(e)=>{setLeague(e.target.value); localStorage.setItem("smw_league", e.target.value);}}
-                        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500">
-                  {leagues.map(l => <option key={l} value={l}>{l}</option>)}
-                </select>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="col-span-2">
+                  <label class="filter-label" htmlFor="schedule-search">Search teams or channels</label>
+                  <input id="schedule-search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+                         placeholder="Try a team, league, or network"
+                         class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+                </div>
+                <div>
+                  <label class="filter-label" htmlFor="league-filter">League</label>
+                  <select id="league-filter" value={league} onChange={(e)=>{setLeague(e.target.value); localStorage.setItem("smw_league", e.target.value);}}
+                          class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    {leagues.map(l => <option key={l} value={l}>{l}</option>)}
+                  </select>
+                </div>
               </div>
-              <details class="col-span-full rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm">
+              <details class="network-filter mt-4 rounded-xl border bg-slate-50 p-3 text-sm">
                 <summary class="cursor-pointer font-medium">
                   Main networks {selectedNetworks.length > 0 ? `(${selectedNetworks.length} selected)` : ""}
                 </summary>
@@ -540,70 +648,64 @@
                     <label key={network.label} class="flex items-center gap-2 text-sm">
                       <input type="checkbox" checked={selectedNetworks.includes(network.label)}
                              onChange={() => onToggleNetwork(network.label)}
-                             class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"/>
+                             class="rounded border-gray-300 text-teal-600 focus:ring-teal-500"/>
                       <span>{network.label}</span>
                     </label>
                   ))}
                   {availableNetworks.length === 0 && <span class="col-span-full text-xs text-gray-500">No matching main networks found in the schedule data.</span>}
                 </div>
               </details>
-            </div>
+            </section>
 
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap gap-2">
-                <button onClick={() => setHappeningNow(value => !value)}
-                        aria-pressed={happeningNow}
-                        title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
-                        class={happeningNow
-                          ? "rounded-xl bg-green-700 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-green-800"
-                          : "rounded-xl bg-green-100 px-3 py-1.5 text-sm font-semibold text-green-900 shadow hover:bg-green-200"}>
-                  {happeningNow ? "Happening Now: On" : "Happening Now"}
-                </button>
-                <button onClick={onToggleSort}
-                      class="rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-blue-700">
-                  Sort: {sortMode === "seasonal" ? "Seasonal Popularity" : "Alphabetical"}
-                </button>
-                <button onClick={onClearFilters}
-                        class="rounded-xl bg-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-800 shadow hover:bg-gray-300">
-                  Clear filters
-                </button>
+            {settingsOpen && (
+              <div class="settings-backdrop" onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setSettingsOpen(false);
+              }}>
+                <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+                  <div class="settings-heading">
+                    <div>
+                      <h2 id="settings-title" class="settings-title">Settings</h2>
+                      <p class="settings-description">Choose where this page loads its schedule and channel reference data.</p>
+                    </div>
+                    <button type="button" class="settings-close" aria-label="Close settings" autoFocus onClick={() => setSettingsOpen(false)}>×</button>
+                  </div>
+                  <div class="settings-section space-y-4 text-gray-700">
+                    <div>
+                      <label class="filter-label" htmlFor="games-json-url">Games schedule JSON URL</label>
+                      <input id="games-json-url" type="url" class="filter-input w-full rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
+                            value={url} onChange={(e) => setUrl(e.target.value)} placeholder="./sportsmediawatch_tv_today.json"/>
+                    </div>
+                    <div>
+                      <label class="filter-label" htmlFor="channel-json-url">Channel reference JSON URL</label>
+                      <input id="channel-json-url" type="url" class="filter-input w-full rounded-xl border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"
+                            value={iptvUrl} onChange={(e) => setIptvUrl(e.target.value)} placeholder="./IPTVChannels.json"/>
+                      <p class="mt-2 text-xs leading-relaxed text-gray-500">Expected format: a JSON array with a <code>channel_name</code> field. Saved source URLs are stored only in this browser.</p>
+                    </div>
+                  </div>
+                  <div class="settings-actions">
+                    <button type="button" onClick={onSaveSources}
+                            class="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800">Save &amp; reload</button>
+                    <button type="button" onClick={onResetSources}
+                            class="rounded-xl bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200">Restore defaults</button>
+                  </div>
+                </section>
               </div>
-              <details class="rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm w-full sm:w-auto">
-                <summary class="cursor-pointer font-medium">Data sources</summary>
-                <div class="mt-2 space-y-3 text-gray-700">
-                  <div>
-                    <label class="block text-xs font-medium text-gray-600 mb-1">Games JSON URL</label>
-                    <input type="url" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
-                          value={url} onChange={(e) => setUrl(e.target.value)} placeholder="./sportsmediawatch_tv_today.json"/>
-                  </div>
-                  <div>
-                    <label class="block text-xs font-medium text-gray-600 mb-1">TREX IPTV Channels JSON URL</label>
-                    <input type="url" class="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
-                          value={iptvUrl} onChange={(e) => setIptvUrl(e.target.value)} placeholder="./IPTVChannels.json"/>
-                    <p class="mt-1 text-xs text-gray-500">
-                      Expected: array of objects with a <code>channel_name</code> field.
-                    </p>
-                  </div>
-                  <div class="flex gap-2">
-                    <button onClick={onSaveSources}
-                            class="rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-blue-700">Save & Reload</button>
-                    <button onClick={()=>{localStorage.removeItem("smw_json_url"); localStorage.removeItem("smw_iptv_url"); location.reload();}}
-                            class="rounded-xl bg-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-800 shadow hover:bg-gray-300">Reset</button>
-                  </div>
-                </div>
-              </details>
-            </div>
+            )}
 
             {loading && <div class="mb-3 text-sm text-gray-600">Loading…</div>}
             {error && <div class="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200">Error: {error}</div>}
 
-            <div class="flex flex-col gap-4">
+            <div class="mb-3 flex items-center justify-between">
+              <h2 class="section-heading m-0 text-sm font-bold uppercase tracking-wider">Today’s schedule</h2>
+              <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">{filtered.length} {filtered.length === 1 ? "event" : "events"}</span>
+            </div>
+            <div class="flex flex-col gap-5">
               {grouped.length === 0 && !loading && !error && (
-                <div class="text-sm text-gray-600">No games match your filters.</div>
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">No games match those filters. Try changing your search or clearing the filters.</div>
               )}
               {grouped.map(([section, items]) => (
                 <section key={section} class="space-y-3">
-                  <h2 class="text-base font-semibold text-gray-700">{section}</h2>
+                  <h2 class="game-section-title">{section}<span class="text-xs font-medium text-slate-400">{items.length}</span></h2>
                   <div class="grid grid-cols-1 gap-3">
                     {items.map((g, idx) => <GameCard key={idx} game={g} query={q} iptvIndex={iptvIndex} />)}
                   </div>
@@ -611,7 +713,7 @@
               ))}
             </div>
 
-            <footer class="mt-10 text-center text-xs text-gray-500">
+            <footer class="site-footer">
               Static React page. “Happening Now” uses listed start times within ±20 minutes of Eastern Time; it cannot confirm whether an event is currently in progress.
             </footer>
           </div>
