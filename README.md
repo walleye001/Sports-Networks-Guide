@@ -12,6 +12,8 @@ The site is informational only. It does not stream or host video, provide access
 - Offers checkboxes for selected major networks found in the schedule JSON's `channels_all` field. The available options are based on schedule data, not the separate IPTV channel-reference list; selections are saved in the browser.
 - Includes a **Clear filters** control to reset the search, league, network, and Happening Now filters.
 - Shows the current date in Eastern Time at the top of the page. Open **Settings** to change the schedule and channel-reference JSON URLs; those choices are stored in the browser.
+- Adds optional animated background accents, while respecting the browser’s reduced-motion preference.
+- Lets visitors set or cancel a per-game browser notification for the listed start time. Notifications require browser permission and the page to remain open; they are scheduled reminders, not live game-status alerts.
 - Shows home/away channel details when present in the schedule data.
 - Optionally compares schedule channel names with entries in `IPTVChannels.json`. These are approximate name matches only; they do not establish that a channel is available or that any service is authorized.
 - Runs as a static page and can be hosted on GitHub Pages or another static web host. No app build step is required.
