@@ -15,10 +15,15 @@
       :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
       * { box-sizing: border-box; }
       body { margin: 0; background: #f4f6f8; color: #172033; }
+      body::before, body::after { position: fixed; z-index: 0; width: 360px; height: 360px; border-radius: 50%; content: ""; filter: blur(55px); opacity: .35; pointer-events: none; animation: ambient-drift 28s ease-in-out infinite alternate; }
+      body::before { top: 8vh; left: -150px; background: radial-gradient(circle, rgba(91,190,173,.34), rgba(91,190,173,0) 70%); }
+      body::after { right: -150px; bottom: 4vh; background: radial-gradient(circle, rgba(91,145,207,.24), rgba(91,145,207,0) 70%); animation-delay: -12s; }
+      @keyframes ambient-drift { from { transform: translate3d(0, -18px, 0) scale(.96); } to { transform: translate3d(34px, 28px, 0) scale(1.08); } }
+      #root { position: relative; z-index: 1; }
       ::-webkit-scrollbar { height: 8px; width: 10px; }
       ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
       ::-webkit-scrollbar-track { background: #edf1f5; }
-      .app-shell { max-width: 1160px; padding: 28px 24px 64px; }
+      .app-shell { position: relative; z-index: 1; max-width: 1160px; padding: 28px 24px 64px; }
       .site-header { position: relative; overflow: hidden; margin-bottom: 24px; padding: 28px 32px 30px; border-radius: 24px; color: #fff; background: linear-gradient(120deg, #10243a 0%, #173d56 58%, #126d70 100%); box-shadow: 0 18px 40px rgba(20, 42, 59, .16); }
       .site-header::after { position: absolute; right: -80px; bottom: -180px; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; content: ""; box-shadow: 0 0 0 36px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025); pointer-events: none; }
       .site-topbar, .header-copy, .header-date { position: relative; z-index: 1; }
@@ -42,6 +47,10 @@
       .game-card { border: 1px solid #e2e8ee; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 5px 16px rgba(20,42,59,.045); transition: transform .16s ease, box-shadow .16s ease; }
       .game-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(20,42,59,.09); }
       .game-time { border: 1px solid #dfe8eb; border-radius: 10px; padding: 7px 10px; color: #146b68; background: #f1faf8; font-size: 13px; font-weight: 750; white-space: nowrap; }
+      .reminder-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; border: 1px solid #d9e7e5; border-radius: 10px; padding: 7px 10px; color: #28645f; background: #f7fbfa; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+      .reminder-button:hover:not(:disabled) { border-color: #9dcac3; background: #edf8f5; }
+      .reminder-button[aria-pressed="true"] { border-color: #9dd5c9; color: #12645a; background: #e7f7f1; }
+      .reminder-button:disabled { color: #98a3af; background: #f5f6f7; cursor: not-allowed; }
       .channel-label { color: #647386; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
       .section-heading { color: #26364a; }
       .settings-backdrop { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(9,20,33,.52); backdrop-filter: blur(4px); }
@@ -60,6 +69,9 @@
         .header-subtitle { font-size: 13px; }
         .filter-panel { padding: 14px; }
         .game-card { padding: 15px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       }
     </style>
   </head>
@@ -130,6 +142,57 @@
         if (values.dayPeriod.toLowerCase() === "pm") hours += 12;
         return hours * 60 + Number(values.minute);
       };
+
+      const EASTERN_DATE_TIME_FORMAT = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+        hour: "numeric",
+        minute: "numeric",
+        hourCycle: "h23"
+      });
+
+      const easternStartTime = (minutes, now = new Date()) => {
+        if (minutes === null) return null;
+        const partsFor = (date) => Object.fromEntries(
+          EASTERN_DATE_TIME_FORMAT.formatToParts(date).map(part => [part.type, Number(part.value)])
+        );
+        const today = partsFor(now);
+        const target = {
+          year: today.year,
+          month: today.month,
+          day: today.day,
+          hour: Math.floor(minutes / 60),
+          minute: minutes % 60
+        };
+        const wallClockAsUtc = Date.UTC(target.year, target.month - 1, target.day, target.hour, target.minute);
+        const offsets = new Set();
+        for (const hours of [-36, -12, 0, 12, 36]) {
+          const probe = new Date(wallClockAsUtc + hours * 60 * 60 * 1000);
+          const zoned = partsFor(probe);
+          const zonedAsUtc = Date.UTC(zoned.year, zoned.month - 1, zoned.day, zoned.hour, zoned.minute);
+          offsets.add(zonedAsUtc - Math.floor(probe.getTime() / 60000) * 60000);
+        }
+        const candidates = Array.from(offsets, offset => wallClockAsUtc - offset)
+          .filter(timestamp => {
+            const zoned = partsFor(new Date(timestamp));
+            return zoned.year === target.year && zoned.month === target.month &&
+              zoned.day === target.day && zoned.hour === target.hour && zoned.minute === target.minute;
+          })
+          .sort((a, b) => a - b);
+        if (candidates.length === 0) return null;
+        const nextStart = candidates.find(timestamp => timestamp > now.getTime());
+        return new Date(nextStart ?? candidates[candidates.length - 1]);
+      };
+
+      const gameReminderKey = (game) => JSON.stringify([
+        game.league || "",
+        game.time_local || "",
+        game.away_team || "",
+        game.home_team || "",
+        game.raw_text || ""
+      ]);
 
       // --------------------- Matching helpers ---------------------
       const ALIAS_MAP = new Map([
@@ -263,13 +326,17 @@
         </span>
       );
 
-      const GameCard = ({ game, query, iptvIndex }) => {
+      const GameCard = ({ game, query, iptvIndex, reminders, onToggleReminder, now }) => {
         const {
           league, time_local, away_team, home_team,
           tags, channels_all = [], home_channels, away_channels
         } = game;
 
         const title = away_team && home_team ? `${away_team} @ ${home_team}` : game.raw_text || "";
+        const reminderKey = gameReminderKey(game);
+        const reminderSet = reminders.some(reminder => reminder.key === reminderKey);
+        const scheduledStart = easternStartTime(parseTimeMinutes(time_local), now);
+        const startPassed = scheduledStart && scheduledStart.getTime() <= now.getTime();
 
         const Hi = ({ text }) => {
           if (!query) return text;
@@ -339,8 +406,14 @@
                 <div class="text-xs font-bold uppercase tracking-widest text-teal-700">{league || "—"}</div>
                 <div class="mt-1 text-lg font-bold tracking-tight text-slate-800"><Hi text={title} /></div>
               </div>
-              <div class="mt-1 sm:mt-0">
+              <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-0 sm:justify-end">
                 <span class="game-time">{time_local || "Time TBA"}</span>
+                <button type="button" class="reminder-button" aria-pressed={reminderSet}
+                        disabled={!reminderSet && (!scheduledStart || startPassed)}
+                        title={reminderSet ? "Cancel the scheduled browser reminder." : "Show a browser notification at the listed start time. Keep this page open."}
+                        onClick={() => onToggleReminder(game)}>
+                  {reminderSet ? "Reminder set · Cancel" : startPassed ? "Start time passed" : scheduledStart ? "Notify at start" : "Time unavailable"}
+                </button>
               </div>
             </div>
 
@@ -423,6 +496,18 @@
         const [happeningNow, setHappeningNow] = React.useState(false);
         const [now, setNow] = React.useState(() => new Date());
         const [settingsOpen, setSettingsOpen] = React.useState(false);
+        const [notificationMessage, setNotificationMessage] = React.useState("");
+        const [reminders, setReminders] = React.useState(() => {
+          try {
+            const saved = JSON.parse(localStorage.getItem("smw_game_reminders") || "[]");
+            return Array.isArray(saved)
+              ? saved.filter(reminder => reminder && typeof reminder.key === "string" &&
+                  typeof reminder.startsAt === "number" && reminder.startsAt > Date.now())
+              : [];
+          } catch {
+            return [];
+          }
+        });
 
         React.useEffect(() => {
           const timer = window.setInterval(() => setNow(new Date()), 30000);
@@ -437,6 +522,33 @@
           window.addEventListener("keydown", closeOnEscape);
           return () => window.removeEventListener("keydown", closeOnEscape);
         }, [settingsOpen]);
+
+        React.useEffect(() => {
+          const timers = reminders.map(reminder => window.setTimeout(() => {
+            if (typeof Notification === "undefined" || Notification.permission !== "granted") {
+              setNotificationMessage("A game reminder was due, but browser notifications are not currently permitted.");
+            } else {
+              try {
+                const notification = new Notification(`${reminder.title} is starting`, {
+                  body: `${reminder.league} · scheduled for ${reminder.time_local} Eastern Time`,
+                  tag: reminder.key
+                });
+                notification.onclick = () => {
+                  window.focus();
+                  notification.close();
+                };
+              } catch (error) {
+                setNotificationMessage(`Could not show the game reminder: ${error.message || "notification error"}`);
+              }
+            }
+            setReminders(current => {
+              const next = current.filter(item => item.key !== reminder.key);
+              localStorage.setItem("smw_game_reminders", JSON.stringify(next));
+              return next;
+            });
+          }, Math.max(0, reminder.startsAt - Date.now())));
+          return () => timers.forEach(window.clearTimeout);
+        }, [reminders]);
 
         const loadJson = React.useCallback(async (src) => {
           setLoading(true); setError(null);
@@ -570,6 +682,55 @@
           localStorage.removeItem("smw_networks");
         };
 
+        const onToggleReminder = async (game) => {
+          const key = gameReminderKey(game);
+          const existing = reminders.find(reminder => reminder.key === key);
+          if (existing) {
+            const next = reminders.filter(reminder => reminder.key !== key);
+            setReminders(next);
+            localStorage.setItem("smw_game_reminders", JSON.stringify(next));
+            setNotificationMessage("Game reminder cancelled.");
+            return;
+          }
+
+          if (typeof Notification === "undefined") {
+            setNotificationMessage("This browser does not support desktop notifications.");
+            return;
+          }
+
+          const startsAt = easternStartTime(parseTimeMinutes(game.time_local), now);
+          if (!startsAt || startsAt.getTime() <= Date.now()) {
+            setNotificationMessage("A reminder is available only before the listed game start time.");
+            return;
+          }
+
+          try {
+            const permission = Notification.permission === "granted"
+              ? "granted"
+              : await Notification.requestPermission();
+            if (permission !== "granted") {
+              setNotificationMessage("Notifications were not enabled. Allow notifications in your browser to set a reminder.");
+              return;
+            }
+
+            const title = game.away_team && game.home_team
+              ? `${game.away_team} @ ${game.home_team}`
+              : game.raw_text || "Game";
+            const next = [...reminders, {
+              key,
+              title,
+              league: game.league || "Sports",
+              time_local: game.time_local,
+              startsAt: startsAt.getTime()
+            }];
+            setReminders(next);
+            localStorage.setItem("smw_game_reminders", JSON.stringify(next));
+            setNotificationMessage(`Reminder set for ${game.time_local} Eastern Time. Keep this page open for the alert.`);
+          } catch (error) {
+            setNotificationMessage(`Could not set a game reminder: ${error.message || "notification error"}`);
+          }
+        };
+
         return (
           <div class="app-shell mx-auto">
             <header class="site-header">
@@ -694,6 +855,13 @@
 
             {loading && <div class="mb-3 text-sm text-gray-600">Loading…</div>}
             {error && <div class="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200">Error: {error}</div>}
+            {notificationMessage && (
+              <div role="status" class="mb-4 flex items-start justify-between gap-3 rounded-xl border border-teal-100 bg-teal-50 px-4 py-3 text-sm text-teal-900">
+                <span>{notificationMessage}</span>
+                <button type="button" class="shrink-0 font-semibold text-teal-800 hover:text-teal-950"
+                        aria-label="Dismiss reminder message" onClick={() => setNotificationMessage("")}>×</button>
+              </div>
+            )}
 
             <div class="mb-3 flex items-center justify-between">
               <h2 class="section-heading m-0 text-sm font-bold uppercase tracking-wider">Today’s schedule</h2>
@@ -707,14 +875,15 @@
                 <section key={section} class="space-y-3">
                   <h2 class="game-section-title">{section}<span class="text-xs font-medium text-slate-400">{items.length}</span></h2>
                   <div class="grid grid-cols-1 gap-3">
-                    {items.map((g, idx) => <GameCard key={idx} game={g} query={q} iptvIndex={iptvIndex} />)}
+                    {items.map((g, idx) => <GameCard key={gameReminderKey(g) || idx} game={g} query={q}
+                      iptvIndex={iptvIndex} reminders={reminders} onToggleReminder={onToggleReminder} now={now} />)}
                   </div>
                 </section>
               ))}
             </div>
 
             <footer class="site-footer">
-              Static React page. “Happening Now” uses listed start times within ±20 minutes of Eastern Time; it cannot confirm whether an event is currently in progress.
+              “Happening Now” uses listed start times within ±20 minutes of Eastern Time. Game reminders use browser notifications at the listed start time and require this page to stay open.
             </footer>
           </div>
         );
