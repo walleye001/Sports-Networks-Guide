@@ -31,6 +31,60 @@
       const cx = (...classes) => classes.filter(Boolean).join(" ");
       const dedupe = (arr=[]) => Array.from(new Set(arr.filter(Boolean)));
 
+      const MAIN_NETWORKS = [
+        { label: "ABC", aliases: ["ABC"] },
+        { label: "Apple TV+", aliases: ["APPLE TV", "APPLE TV+"] },
+        { label: "CBS", aliases: ["CBS"] },
+        { label: "CBS Sports Network", aliases: ["CBSSN", "CBS SPORTS NETWORK"] },
+        { label: "ESPN", aliases: ["ESPN", "ESPN2", "ESPNU", "ESPNEWS", "ESPN+"] },
+        { label: "FOX", aliases: ["FOX"] },
+        { label: "FS1", aliases: ["FS1", "FOX SPORTS 1"] },
+        { label: "FS2", aliases: ["FS2", "FOX SPORTS 2"] },
+        { label: "Golf Channel", aliases: ["GOLF CHANNEL"] },
+        { label: "MLB Network", aliases: ["MLB NETWORK", "MLBN"] },
+        { label: "NBA TV", aliases: ["NBA TV"] },
+        { label: "NBC", aliases: ["NBC"] },
+        { label: "NBC Sports", aliases: ["NBC SPORTS", "NBCSP"] },
+        { label: "NFL Network", aliases: ["NFL NETWORK", "NFLN"] },
+        { label: "NHL Network", aliases: ["NHL NETWORK", "NHLN"] },
+        { label: "Peacock", aliases: ["PEACOCK"] },
+        { label: "Prime Video", aliases: ["PRIME VIDEO"] },
+        { label: "TBS", aliases: ["TBS"] },
+        { label: "TNT", aliases: ["TNT"] },
+        { label: "USA Network", aliases: ["USA NETWORK", "USA"] },
+        { label: "Sportsnet", aliases: ["SPORTSNET", "SN1", "SN360"] },
+        { label: "TSN", aliases: ["TSN", "TSN1", "TSN2", "TSN3", "TSN4", "TSN5"] }
+      ];
+
+      const channelHasNetwork = (channel, network) => {
+        const normalized = ` ${String(channel || "").toUpperCase().replace(/[^A-Z0-9+]+/g, " ").trim()} `;
+        return network.aliases.some(alias => {
+          const term = ` ${alias.toUpperCase().replace(/[^A-Z0-9+]+/g, " ").trim()} `;
+          return normalized.includes(term);
+        });
+      };
+
+      const parseTimeMinutes = (time) => {
+        const match = String(time || "").match(/(\d{1,2}):(\d{2})\s*(am|pm)/i);
+        if (!match) return null;
+        let hours = Number(match[1]) % 12;
+        if (match[3].toLowerCase() === "pm") hours += 12;
+        return hours * 60 + Number(match[2]);
+      };
+
+      const easternMinutesNow = (date) => {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: true
+        }).formatToParts(date);
+        const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+        let hours = Number(values.hour) % 12;
+        if (values.dayPeriod.toLowerCase() === "pm") hours += 12;
+        return hours * 60 + Number(values.minute);
+      };
+
       // --------------------- Matching helpers ---------------------
       const ALIAS_MAP = new Map([
         ["FOX ONE", "FOX 1"],
@@ -312,6 +366,21 @@
         const [league, setLeague] = React.useState(localStorage.getItem("smw_league") || "All");
         const [q, setQ] = React.useState("");
         const [sortMode, setSortMode] = React.useState(localStorage.getItem("smw_sortMode") || "seasonal");
+        const [selectedNetworks, setSelectedNetworks] = React.useState(() => {
+          try {
+            const saved = JSON.parse(localStorage.getItem("smw_networks") || "[]");
+            return Array.isArray(saved) ? saved : [];
+          } catch {
+            return [];
+          }
+        });
+        const [happeningNow, setHappeningNow] = React.useState(false);
+        const [now, setNow] = React.useState(() => new Date());
+
+        React.useEffect(() => {
+          const timer = window.setInterval(() => setNow(new Date()), 30000);
+          return () => window.clearInterval(timer);
+        }, []);
 
         const loadJson = React.useCallback(async (src) => {
           setLoading(true); setError(null);
@@ -345,9 +414,23 @@
           return ["All", ...Array.from(set).sort()];
         }, [data]);
 
+        const availableNetworks = React.useMemo(() => MAIN_NETWORKS.filter(network =>
+          data.some(game => (game.channels_all || []).some(channel => channelHasNetwork(channel, network)))
+        ), [data]);
+
         const filtered = React.useMemo(() => {
+          const nowMinutes = easternMinutesNow(now);
           return data
             .filter(d => league === "All" || (d.league || "") === league)
+            .filter(d => selectedNetworks.length === 0 || selectedNetworks.some(label => {
+              const network = MAIN_NETWORKS.find(item => item.label === label);
+              return network && (d.channels_all || []).some(channel => channelHasNetwork(channel, network));
+            }))
+            .filter(d => {
+              if (!happeningNow) return true;
+              const startMinutes = parseTimeMinutes(d.time_local);
+              return startMinutes !== null && Math.abs(startMinutes - nowMinutes) <= 20;
+            })
             .filter(d => {
               if (!q) return true;
               const hay = [
@@ -357,7 +440,7 @@
               ].join(" ").toLowerCase();
               return hay.includes(q.toLowerCase());
             });
-        }, [data, league, q]);
+        }, [data, league, q, selectedNetworks, happeningNow, now]);
 
         const month = new Date().getMonth() + 1;
         let leaguePriority = [];
@@ -406,6 +489,23 @@
           loadJson(url); loadIptv(iptvUrl);
         };
 
+        const onToggleNetwork = (label) => {
+          const next = selectedNetworks.includes(label)
+            ? selectedNetworks.filter(network => network !== label)
+            : [...selectedNetworks, label];
+          setSelectedNetworks(next);
+          localStorage.setItem("smw_networks", JSON.stringify(next));
+        };
+
+        const onClearFilters = () => {
+          setLeague("All");
+          setQ("");
+          setSelectedNetworks([]);
+          setHappeningNow(false);
+          localStorage.setItem("smw_league", "All");
+          localStorage.removeItem("smw_networks");
+        };
+
         return (
           <div class="mx-auto max-w-screen-md px-3 py-4 sm:py-6">
             <header class="mb-4 sm:mb-6">
@@ -430,13 +530,44 @@
                   {leagues.map(l => <option key={l} value={l}>{l}</option>)}
                 </select>
               </div>
+              <details class="col-span-full rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm">
+                <summary class="cursor-pointer font-medium">
+                  Main networks {selectedNetworks.length > 0 ? `(${selectedNetworks.length} selected)` : ""}
+                </summary>
+                <p class="mt-2 text-xs text-gray-500">Options are detected from the schedule JSON’s channel list, not the IPTV reference data.</p>
+                <div class="mt-2 grid max-h-40 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-4">
+                  {availableNetworks.map(network => (
+                    <label key={network.label} class="flex items-center gap-2 text-sm">
+                      <input type="checkbox" checked={selectedNetworks.includes(network.label)}
+                             onChange={() => onToggleNetwork(network.label)}
+                             class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"/>
+                      <span>{network.label}</span>
+                    </label>
+                  ))}
+                  {availableNetworks.length === 0 && <span class="col-span-full text-xs text-gray-500">No matching main networks found in the schedule data.</span>}
+                </div>
+              </details>
             </div>
 
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <button onClick={onToggleSort}
+              <div class="flex flex-wrap gap-2">
+                <button onClick={() => setHappeningNow(value => !value)}
+                        aria-pressed={happeningNow}
+                        title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
+                        class={happeningNow
+                          ? "rounded-xl bg-green-700 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-green-800"
+                          : "rounded-xl bg-green-100 px-3 py-1.5 text-sm font-semibold text-green-900 shadow hover:bg-green-200"}>
+                  {happeningNow ? "Happening Now: On" : "Happening Now"}
+                </button>
+                <button onClick={onToggleSort}
                       class="rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow hover:bg-blue-700">
-                Sort: {sortMode === "seasonal" ? "Seasonal Popularity" : "Alphabetical"}
-              </button>
+                  Sort: {sortMode === "seasonal" ? "Seasonal Popularity" : "Alphabetical"}
+                </button>
+                <button onClick={onClearFilters}
+                        class="rounded-xl bg-gray-200 px-3 py-1.5 text-sm font-semibold text-gray-800 shadow hover:bg-gray-300">
+                  Clear filters
+                </button>
+              </div>
               <details class="rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm w-full sm:w-auto">
                 <summary class="cursor-pointer font-medium">Data sources</summary>
                 <div class="mt-2 space-y-3 text-gray-700">
@@ -481,7 +612,7 @@
             </div>
 
             <footer class="mt-10 text-center text-xs text-gray-500">
-              Static React page. Seasonal/alpha sorting; TREX IPTV matching with grouping for locals, FOX SPORTS RSNs & ESPN Play.
+              Static React page. “Happening Now” uses listed start times within ±20 minutes of Eastern Time; it cannot confirm whether an event is currently in progress.
             </footer>
           </div>
         );

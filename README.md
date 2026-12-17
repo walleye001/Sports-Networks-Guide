@@ -7,7 +7,10 @@ The site is informational only. It does not stream or host video, provide access
 ## What it does
 
 - Displays sports listings with league, start time, teams, tags, and channel names.
-- Lets visitors search listings and filter by league, and sort leagues seasonally or alphabetically.
+- Lets visitors search listings, filter by league, and sort leagues seasonally or alphabetically.
+- Provides a **Happening Now** filter for listed start times within 20 minutes before or after the current Eastern Time. It uses scheduled start times only and cannot determine whether a game is still in progress.
+- Offers checkboxes for selected major networks found in the schedule JSON's `channels_all` field. The available options are based on schedule data, not the separate IPTV channel-reference list; selections are saved in the browser.
+- Includes a **Clear filters** control to reset the search, league, network, and Happening Now filters.
 - Shows home/away channel details when present in the schedule data.
 - Optionally compares schedule channel names with entries in `IPTVChannels.json`. These are approximate name matches only; they do not establish that a channel is available or that any service is authorized.
 - Runs as a static page and can be hosted on GitHub Pages or another static web host. No app build step is required.
