@@ -7,7 +7,8 @@ The site is informational only. It does not stream or host video, provide access
 ## What it does
 
 - Displays sports listings with league, start time, teams, tags, and channel names.
-- Highlights the next listed game using the daily schedule JSON and its start times. This is a schedule-based overview, not a live game-status feed.
+- Shows a followed team's game near its listed start time only when that start is within two hours before or after now. The schedule does not confirm whether the game is live.
+- Adds a separate **LIVE** view for in-progress NFL, college football, NBA, college basketball, MLB, and NHL games, refreshed every 60 seconds from ESPN's public scoreboard endpoints. This is an unofficial integration, not an ESPN product.
 - Keeps the main controls focused on team/network search, league selection, and **Happening Now** (scheduled starts within 20 minutes before or after the current Eastern Time).
 - Groups less-used filters under **More filters**, including Upcoming, followed teams, sort order, and major-network checkboxes. Network options are detected from the schedule JSON's `channels_all` field, not the separate IPTV channel-reference list.
 - Includes a **Clear filters** control within **More filters** to reset search, league, network, and time/team filters.
@@ -32,7 +33,7 @@ To view the checked-in page and JSON files locally, serve the repository directo
 
 ## Data limitations
 
-Schedule and channel information comes from third-party sources and may be incomplete, delayed, inaccurate, unavailable, or changed without notice. Channel matching is heuristic and can produce false positives or miss valid matches. Confirm schedules and broadcast availability with official leagues, broadcasters, and authorized providers.
+Schedule and channel information comes from third-party sources and may be incomplete, delayed, inaccurate, unavailable, or changed without notice. The LIVE view uses ESPN's public-facing scoreboard endpoints, which are not a supported developer API; access can be restricted or changed, and browser network or CORS policies may prevent it from loading. It displays only events the feed marks in progress and does not guarantee real-time accuracy. Channel matching is heuristic and can produce false positives or miss valid matches. Confirm schedules, scores, and broadcast availability with official leagues, broadcasters, and authorized providers.
 
 ## Informational use and disclaimer
 
