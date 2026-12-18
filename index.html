@@ -48,6 +48,11 @@
       .header-subtitle { max-width: 620px; margin: 0; color: rgba(239,248,250,.8); font-size: 14px; line-height: 1.6; }
       .header-date { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 8px 13px; background: rgba(7,25,39,.2); color: #f4fbfb; font-size: 13px; font-weight: 650; }
       .filter-panel { margin-bottom: 22px; border: 1px solid #e3e8ee; border-radius: 20px; padding: 18px; background: #fff; box-shadow: 0 8px 24px rgba(20,42,59,.045); }
+      .dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: -4px 0 22px; }
+      .stat-card { display: flex; align-items: center; gap: 12px; min-height: 78px; border: 1px solid #e2e8ee; border-radius: 16px; padding: 14px 16px; background: rgba(255,255,255,.86); box-shadow: 0 5px 16px rgba(20,42,59,.035); }
+      .stat-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: #116960; background: #e8f7f3; font-size: 16px; font-weight: 800; }
+      .stat-value { color: #1d3145; font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+      .stat-label { margin-top: 5px; color: #718094; font-size: 11px; font-weight: 650; }
       .filter-label { display: block; margin-bottom: 7px; color: #566579; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
       .filter-input { min-height: 44px; border-color: #dce3e9 !important; border-radius: 12px !important; box-shadow: none !important; }
       .network-filter { border-color: #e6ebf0 !important; border-radius: 14px !important; }
@@ -55,6 +60,15 @@
       .game-section-title::before { width: 4px; height: 20px; border-radius: 3px; background: #12a594; content: ""; }
       .game-card { border: 1px solid #e2e8ee; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 5px 16px rgba(20,42,59,.045); transition: transform .16s ease, box-shadow .16s ease; }
       .game-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(20,42,59,.09); }
+      .game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .game-grid .game-card { height: 100%; }
+      .game-card-compact { padding: 12px 15px; }
+      .game-card-compact .game-extra { display: none; }
+      .game-card-compact .game-card-header { align-items: center; }
+      .league-jumps { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: thin; }
+      .league-jump { flex: 0 0 auto; border: 1px solid #dfe7ed; border-radius: 999px; padding: 7px 11px; color: #526276; background: rgba(255,255,255,.82); font-size: 11px; font-weight: 750; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+      .league-jump:hover { border-color: #9dcac3; color: #176a63; background: #eff9f6; }
+      .filter-hint { color: #97a2af; font-size: 11px; }
       .game-time { border: 1px solid #dfe8eb; border-radius: 10px; padding: 7px 10px; color: #146b68; background: #f1faf8; font-size: 13px; font-weight: 750; white-space: nowrap; }
       .reminder-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; border: 1px solid #d9e7e5; border-radius: 10px; padding: 7px 10px; color: #28645f; background: #f7fbfa; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
       .reminder-button:hover:not(:disabled) { border-color: #9dcac3; background: #edf8f5; }
@@ -78,7 +92,13 @@
         .header-subtitle { font-size: 13px; }
         .filter-panel { padding: 14px; }
         .game-card { padding: 15px; }
+        .dashboard-stats { gap: 7px; }
+        .stat-card { min-height: 72px; gap: 8px; padding: 10px 9px; }
+        .stat-icon { width: 30px; height: 30px; border-radius: 10px; font-size: 13px; }
+        .stat-value { font-size: 17px; }
+        .stat-label { font-size: 9px; }
       }
+      @media (max-width: 800px) { .game-grid { grid-template-columns: 1fr; } }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         .ambient-orb { animation: none !important; }
@@ -204,10 +224,17 @@
         game.raw_text || ""
       ]);
 
-      const gameAnchorId = (game) => `game-${Array.from(gameReminderKey(game), character =>
-        character.codePointAt(0).toString(16)
-      ).join("-")}`;
+      const gameAnchorId = (game) => {
+        let hash = 2166136261;
+        const key = gameReminderKey(game);
+        for (let index = 0; index < key.length; index += 1) {
+          hash ^= key.charCodeAt(index);
+          hash = Math.imul(hash, 16777619);
+        }
+        return `game-${(hash >>> 0).toString(36)}`;
+      };
       const teamNameKey = (team) => String(team || "").trim().toLocaleLowerCase();
+      const sectionAnchorId = (name) => `league-${String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
       const gameTimeLabel = (game, now, timeZone) => {
         if (timeZone === "eastern") return game.time_local || "Time TBA";
@@ -227,6 +254,39 @@
         .replace(/;/g, "\\;");
 
       const calendarTimestamp = (date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+
+      const createCalendarFile = (games, now) => {
+        const events = games.flatMap(game => {
+          const start = easternStartTime(parseTimeMinutes(game.time_local), now);
+          if (!start) return [];
+          const title = game.away_team && game.home_team
+            ? `${game.away_team} @ ${game.home_team}`
+            : game.raw_text || "Sports game";
+          const details = [
+            `${game.league || "Sports"} game`,
+            `Scheduled start: ${game.time_local} Eastern Time`,
+            (game.channels_all || []).length ? `Listed channels: ${game.channels_all.join(", ")}` : ""
+          ].filter(Boolean).join("\n");
+          return [
+            "BEGIN:VEVENT",
+            `UID:${gameAnchorId(game)}@sports-on-tv-today`,
+            `DTSTAMP:${calendarTimestamp(now)}`,
+            `DTSTART:${calendarTimestamp(start)}`,
+            `SUMMARY:${escapeCalendarText(title)}`,
+            `DESCRIPTION:${escapeCalendarText(details)}`,
+            "END:VEVENT"
+          ];
+        });
+        if (events.length === 0) return null;
+        return [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Sports on TV Today//Game Guide//EN",
+          "CALSCALE:GREGORIAN",
+          ...events.flat(),
+          "END:VCALENDAR"
+        ].join("\r\n");
+      };
 
       // --------------------- Matching helpers ---------------------
       const ALIAS_MAP = new Map([
@@ -362,7 +422,7 @@
 
       const GameCard = ({
         game, query, iptvIndex, reminders, onToggleReminder, now,
-        favoriteTeams, onToggleFavoriteTeam, onAddToCalendar, onShareGame, timeZone
+        favoriteTeams, onToggleFavoriteTeam, onAddToCalendar, onShareGame, timeZone, compact
       }) => {
         const {
           league, time_local, away_team, home_team,
@@ -439,8 +499,8 @@
         );
 
         return (
-          <div class="game-card" id={gameId}>
-            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <div class={compact ? "game-card game-card-compact" : "game-card"} id={gameId}>
+            <div class="game-card-header flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div class="text-xs font-bold uppercase tracking-widest text-teal-700">{league || "—"}</div>
                 <div class="mt-1 text-lg font-bold tracking-tight text-slate-800"><Hi text={title} /></div>
@@ -464,7 +524,7 @@
                   {reminderSet ? "Reminder set · Cancel" : startPassed ? "Start time passed" : scheduledStart ? "Notify at start" : "Time unavailable"}
                 </button>
                 <button type="button" class="reminder-button"
-                        disabled={!parseTimeMinutes(time_local)}
+                        disabled={parseTimeMinutes(time_local) === null}
                         onClick={() => onAddToCalendar(game)} title="Download a calendar event for this listed start time">
                   Add to calendar
                 </button>
@@ -476,12 +536,12 @@
             </div>
 
             {tags && tags.length > 0 && (
-              <div class="mt-2 flex flex-wrap gap-1.5">
+              <div class="game-extra mt-2 flex flex-wrap gap-1.5">
                 {tags.map((t, i) => <Chip key={i} title="Tag">{t}</Chip>)}
               </div>
             )}
 
-            <div class="mt-3">
+            <div class="game-extra mt-3">
               <div class="channel-label mb-1">Broadcast channels</div>
               <div class="flex flex-wrap gap-1.5">
                 {dedupe(channels_all).map((c, i) => <Chip key={i}>{c}</Chip>)}
@@ -490,7 +550,7 @@
             </div>
 
             {(home_channels || away_channels) && (
-              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="game-extra mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {away_channels && away_channels.length > 0 && (
                   <div>
                     <div class="channel-label mb-1">Away</div>
@@ -510,7 +570,7 @@
               </div>
             )}
 
-            <div class="mt-3">
+            <div class="game-extra mt-3">
               <div class="channel-label mb-1">Possible channel-name matches</div>
 
               {totalCount > 5 ? (
@@ -536,6 +596,7 @@
         const [url, setUrl] = React.useState(JSON_URL);
         const [iptvUrl, setIptvUrl] = React.useState(IPTV_URL);
         const [data, setData] = React.useState([]);
+        const [dataUpdatedAt, setDataUpdatedAt] = React.useState(null);
         const [loading, setLoading] = React.useState(false);
         const [error, setError] = React.useState(null);
         const [iptvIndex, setIptvIndex] = React.useState(null);
@@ -561,6 +622,7 @@
         });
         const [myTeamsOnly, setMyTeamsOnly] = React.useState(false);
         const [upcomingOnly, setUpcomingOnly] = React.useState(false);
+        const [compactView, setCompactView] = React.useState(localStorage.getItem("smw_compact_view") === "true");
         const [timeZone, setTimeZone] = React.useState(
           localStorage.getItem("smw_time_zone") === "local" ? "local" : "eastern"
         );
@@ -586,6 +648,18 @@
         }, []);
 
         React.useEffect(() => {
+          const onKeyDown = (event) => {
+            if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+            const target = event.target;
+            if (target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+            event.preventDefault();
+            document.getElementById("schedule-search")?.focus();
+          };
+          window.addEventListener("keydown", onKeyDown);
+          return () => window.removeEventListener("keydown", onKeyDown);
+        }, []);
+
+        React.useEffect(() => {
           if (!settingsOpen) return;
           const closeOnEscape = (event) => {
             if (event.key === "Escape") setSettingsOpen(false);
@@ -597,7 +671,15 @@
         React.useEffect(() => {
           if (!window.location.hash || data.length === 0) return;
           const anchor = window.location.hash.slice(1);
-          window.requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+          const sharedGameExists = data.some(game => gameAnchorId(game) === anchor);
+          if (!sharedGameExists) return;
+          setLeague("All");
+          setQ("");
+          setMyTeamsOnly(false);
+          setHappeningNow(false);
+          setUpcomingOnly(false);
+          setSelectedNetworks([]);
+          window.setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
         }, [data]);
 
         React.useEffect(() => {
@@ -635,6 +717,7 @@
             if (!res.ok) throw new Error(`(games) HTTP ${res.status}`);
             const json = await res.json();
             setData(Array.isArray(json) ? json : []);
+            setDataUpdatedAt(new Date());
           } catch (e) { setError(e.message || "Failed to load games JSON"); setData([]); }
           finally { setLoading(false); }
         }, []);
@@ -709,32 +792,50 @@
         };
 
         const grouped = React.useMemo(() => {
+          const parseTime = parseTimeMinutes;
           const map = new Map();
+          if (sortMode === "time") {
+            const chronological = filtered
+              .filter(item => parseTime(item.time_local) !== null)
+              .slice()
+              .sort((a, b) => parseTime(a.time_local) - parseTime(b.time_local));
+            if (chronological.length > 0) map.set("By start time", chronological);
+            const unscheduled = filtered.filter(item => parseTime(item.time_local) === null);
+            if (unscheduled.length > 0) map.set("Time not listed", unscheduled);
+            return Array.from(map.entries());
+          }
           for (const item of filtered) {
             const k = item.league || "Other";
             if (!map.has(k)) map.set(k, []);
             map.get(k).push(item);
           }
-          const parseTime = (t) => {
-            if (!t) return 999999;
-            const m = (t || "").match(/(\d{1,2}):(\d{2})\s*(am|pm)/i);
-            if (!m) return 999999;
-            let h = parseInt(m[1], 10);
-            const mm = parseInt(m[2], 10);
-            const ampm = m[3].toLowerCase();
-            if (ampm === "pm" && h !== 12) h += 12;
-            if (ampm === "am" && h === 12) h = 0;
-            return h * 100 + mm;
-          };
           for (const [k, arr] of map) arr.sort((a, b) => parseTime(a.time_local) - parseTime(b.time_local));
           if (sortMode === "alpha") return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
           return Array.from(map.entries()).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
         }, [filtered, sortMode]);
 
+        const nextGame = React.useMemo(() => {
+          const currentMinutes = easternMinutesNow(now);
+          return data
+            .filter(game => {
+              const start = parseTimeMinutes(game.time_local);
+              return start !== null && start >= currentMinutes;
+            })
+            .slice()
+            .sort((a, b) => parseTimeMinutes(a.time_local) - parseTimeMinutes(b.time_local))[0] || null;
+        }, [data, now]);
+
         const onToggleSort = () => {
-          const newMode = sortMode === "seasonal" ? "alpha" : "seasonal";
+          const modes = ["seasonal", "alpha", "time"];
+          const newMode = modes[(modes.indexOf(sortMode) + 1) % modes.length];
           setSortMode(newMode);
           localStorage.setItem("smw_sortMode", newMode);
+        };
+
+        const onToggleCompactView = () => {
+          const next = !compactView;
+          setCompactView(next);
+          localStorage.setItem("smw_compact_view", String(next));
         };
 
         const onSaveSources = () => {
@@ -765,6 +866,7 @@
             ? favoriteTeams.filter(name => teamNameKey(name) !== key)
             : [...favoriteTeams, team];
           setFavoriteTeams(next);
+          if (next.length === 0) setMyTeamsOnly(false);
           localStorage.setItem("smw_favorite_teams", JSON.stringify(next));
         };
 
@@ -774,34 +876,14 @@
         };
 
         const onAddToCalendar = (game) => {
-          const start = easternStartTime(parseTimeMinutes(game.time_local), now);
-          if (!start) {
+          const calendar = createCalendarFile([game], now);
+          if (!calendar) {
             setNotificationMessage("This game has no usable start time for a calendar event.");
             return;
           }
           const title = game.away_team && game.home_team
             ? `${game.away_team} @ ${game.home_team}`
             : game.raw_text || "Sports game";
-          const channels = (game.channels_all || []).join(", ");
-          const description = [
-            `${game.league || "Sports"} game`,
-            `Scheduled start: ${game.time_local} Eastern Time`,
-            channels ? `Listed channels: ${channels}` : ""
-          ].filter(Boolean).join("\n");
-          const calendar = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Sports on TV Today//Game Guide//EN",
-            "CALSCALE:GREGORIAN",
-            "BEGIN:VEVENT",
-            `UID:${encodeURIComponent(gameReminderKey(game))}@sports-on-tv-today`,
-            `DTSTAMP:${calendarTimestamp(new Date())}`,
-            `DTSTART:${calendarTimestamp(start)}`,
-            `SUMMARY:${escapeCalendarText(title)}`,
-            `DESCRIPTION:${escapeCalendarText(description)}`,
-            "END:VEVENT",
-            "END:VCALENDAR"
-          ].join("\r\n");
           const blob = new Blob([calendar], { type: "text/calendar;charset=utf-8" });
           const downloadUrl = URL.createObjectURL(blob);
           const link = document.createElement("a");
@@ -812,6 +894,24 @@
           link.remove();
           window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
           setNotificationMessage("Calendar event downloaded. The schedule provides a start time only, not a game duration.");
+        };
+
+        const onExportSchedule = () => {
+          const calendar = createCalendarFile(filtered, now);
+          if (!calendar) {
+            setNotificationMessage("There are no games with usable start times to export.");
+            return;
+          }
+          const blob = new Blob([calendar], { type: "text/calendar;charset=utf-8" });
+          const downloadUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = downloadUrl;
+          link.download = "sports-on-tv-today.ics";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+          setNotificationMessage("Filtered schedule downloaded as a calendar file. Games without a listed start time were skipped.");
         };
 
         const onShareGame = async (game) => {
@@ -914,9 +1014,29 @@
               <div class="header-copy">
                 <div class="header-eyebrow">Your daily game guide</div>
                 <h1 class="header-title">Sports on TV Today</h1>
-                <p class="header-subtitle">Find today’s games, see their listed broadcast channels, and make your own quick filters.</p>
+                <p class="header-subtitle">Find today’s games, see their listed broadcast channels, and make your own quick filters.
+                  {dataUpdatedAt && <span class="ml-1">Schedule loaded {new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(dataUpdatedAt)} ET.</span>}
+                </p>
               </div>
             </header>
+
+            <section class="dashboard-stats" aria-label="Schedule overview">
+              <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">▦</div>
+                <div><div class="stat-value">{data.length}</div><div class="stat-label">games listed</div></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">◉</div>
+                <div><div class="stat-value">{leagues.length - 1}</div><div class="stat-label">leagues today</div></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">↗</div>
+                <div>
+                  <div class="stat-value">{nextGame ? gameTimeLabel(nextGame, now, timeZone) : "—"}</div>
+                  <div class="stat-label">{nextGame ? `next up · ${nextGame.league || "Sports"}` : "no more listed start times"}</div>
+                </div>
+              </div>
+            </section>
 
             <section class="filter-panel" aria-label="Schedule filters">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -955,15 +1075,15 @@
                       setNotificationMessage("Follow a team using the star button on a game to use My Teams.");
                     }
                   }}
-                          aria-pressed={myTeamsOnly} disabled={favoriteTeams.length === 0}
+                          aria-pressed={myTeamsOnly}
                           class={myTeamsOnly
                             ? "rounded-xl bg-amber-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-700"
-                            : "rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-100 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"}>
+                            : "rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-100 hover:bg-amber-100"}>
                     ★ My Teams{favoriteTeams.length > 0 ? ` (${favoriteTeams.length})` : ""}
                   </button>
                   <button type="button" onClick={onToggleSort}
                           class="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200">
-                    {sortMode === "seasonal" ? "Seasonal order" : "A–Z order"}
+                    {sortMode === "seasonal" ? "Seasonal order" : sortMode === "alpha" ? "A–Z order" : "Start-time order"}
                   </button>
                   <button type="button" onClick={onClearFilters}
                           class="rounded-xl px-2 py-2 text-sm font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800">
@@ -978,6 +1098,7 @@
                   <input id="schedule-search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
                          placeholder="Try a team, league, or network"
                          class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+                  <div class="filter-hint mt-1">Tip: press <kbd class="rounded border border-slate-200 bg-slate-50 px-1">/</kbd> to jump to search.</div>
                 </div>
                 <div>
                   <label class="filter-label" htmlFor="league-filter">League</label>
@@ -1050,6 +1171,19 @@
                       </div>
                       <p class="mt-2 text-xs leading-relaxed text-gray-500">Schedule source times are Eastern Time. Your choice is saved in this browser.</p>
                     </fieldset>
+                    <fieldset>
+                      <legend class="filter-label">Followed teams</legend>
+                      {favoriteTeams.length ? (
+                        <div class="flex flex-wrap gap-2">
+                          {favoriteTeams.map(team => (
+                            <button key={team} type="button" class="reminder-button"
+                                    onClick={() => onToggleFavoriteTeam(team)} title={`Stop following ${team}`}>
+                              ★ {team} <span aria-hidden="true">×</span>
+                            </button>
+                          ))}
+                        </div>
+                      ) : <p class="text-xs text-gray-500">Follow a team from its game card to find it quickly later.</p>}
+                    </fieldset>
                   </div>
                   <div class="settings-actions">
                     <button type="button" onClick={onSaveSources}
@@ -1071,22 +1205,48 @@
               </div>
             )}
 
-            <div class="mb-3 flex items-center justify-between">
-              <h2 class="section-heading m-0 text-sm font-bold uppercase tracking-wider">Today’s schedule</h2>
-              <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">{filtered.length} {filtered.length === 1 ? "event" : "events"}</span>
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="section-heading m-0 text-sm font-bold uppercase tracking-wider">Today’s schedule</h2>
+                <p class="mt-1 text-xs text-slate-500">{filtered.length} {filtered.length === 1 ? "game" : "games"}{filtered.length !== data.length ? ` · ${data.length - filtered.length} hidden by filters` : ""}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={onToggleCompactView}
+                        class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50">
+                  {compactView ? "Detailed cards" : "Compact cards"}
+                </button>
+                <button type="button" onClick={onExportSchedule} disabled={filtered.length === 0}
+                        class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-teal-800 ring-1 ring-teal-100 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-50">
+                  Export filtered schedule
+                </button>
+                <button type="button" onClick={() => { loadJson(url); loadIptv(iptvUrl); }}
+                        class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                        disabled={loading}>
+                  {loading ? "Refreshing…" : "Refresh"}
+                </button>
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">{filtered.length} {filtered.length === 1 ? "event" : "events"}</span>
+              </div>
             </div>
+            {grouped.length > 1 && (
+              <nav class="league-jumps mb-3" aria-label="Jump to league">
+                {grouped.map(([section]) => (
+                  <a key={section} class="league-jump" href={`#${sectionAnchorId(section)}`}>{section}</a>
+                ))}
+              </nav>
+            )}
             <div class="flex flex-col gap-5">
               {grouped.length === 0 && !loading && !error && (
                 <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">No games match those filters. Try changing your search or clearing the filters.</div>
               )}
               {grouped.map(([section, items]) => (
-                <section key={section} class="space-y-3">
+                <section key={section} id={sectionAnchorId(section)} class="space-y-3 scroll-mt-4">
                   <h2 class="game-section-title">{section}<span class="text-xs font-medium text-slate-400">{items.length}</span></h2>
-                  <div class="grid grid-cols-1 gap-3">
+                  <div class={compactView ? "game-grid" : "grid grid-cols-1 gap-3"}>
                     {items.map((g, idx) => <GameCard key={gameReminderKey(g) || idx} game={g} query={q}
                       iptvIndex={iptvIndex} reminders={reminders} onToggleReminder={onToggleReminder} now={now}
                       favoriteTeams={favoriteTeams} onToggleFavoriteTeam={onToggleFavoriteTeam}
-                      onAddToCalendar={onAddToCalendar} onShareGame={onShareGame} timeZone={timeZone} />)}
+                      onAddToCalendar={onAddToCalendar} onShareGame={onShareGame} timeZone={timeZone}
+                      compact={compactView} />)}
                   </div>
                 </section>
               ))}

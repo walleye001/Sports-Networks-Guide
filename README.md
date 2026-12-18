@@ -17,6 +17,8 @@ The site is informational only. It does not stream or host video, provide access
 - Lets visitors follow teams and filter the schedule to followed teams; choices are saved in the browser.
 - Offers an **Upcoming** filter and a setting to display game start times in Eastern Time or the visitor’s local time. Schedule times are interpreted as Eastern Time.
 - Provides per-game calendar downloads and shareable links that open the game listing. Calendar entries use the listed start time and do not infer game duration.
+- Exports the currently filtered schedule as a calendar file, shows the next listed start time, and provides quick links to jump between leagues.
+- Supports compact two-column game cards, manual schedule refresh, and `/` as a keyboard shortcut to focus search.
 - Shows home/away channel details when present in the schedule data.
 - Optionally compares schedule channel names with entries in `IPTVChannels.json`. These are approximate name matches only; they do not establish that a channel is available or that any service is authorized.
 - Runs as a static page and can be hosted on GitHub Pages or another static web host. No app build step is required.
