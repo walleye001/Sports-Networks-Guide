@@ -7,9 +7,10 @@ The site is informational only. It does not stream or host video, provide access
 ## What it does
 
 - Displays sports listings with league, start time, teams, tags, and channel names.
-- Shows a followed team's game near its listed start time only when that start is within two hours before or after now. The schedule does not confirm whether the game is live.
-- Adds a separate **LIVE** view for in-progress NFL, college football, NBA, college basketball, MLB, and NHL games, refreshed every 60 seconds from ESPN's public scoreboard endpoints. This is an unofficial integration, not an ESPN product.
-- Keeps the main controls focused on team/network search, league selection, and **Happening Now** (scheduled starts within 20 minutes before or after the current Eastern Time).
+- Adds ESPN live status, scores, and game clocks directly to matching schedule cards for supported leagues. The **Happening Now** filter uses events the feed currently marks in progress, while **About to start** groups listed games beginning within the next hour.
+- Highlights a followed team's game when its listed start is within two hours before or after the current time; that highlight alone does not confirm live status.
+- Applies the selected search, league, network, and followed-team filters to live and upcoming groups. Seasonal, alphabetical, and start-time ordering remain available.
+- Refreshes live scoreboards every 60 seconds while the page is visible, limits requests to mapped leagues present in the daily schedule, and retains successful scores for up to five minutes if a refresh fails or ESPN asks the page to slow down.
 - Groups less-used filters under **More filters**, including Upcoming, followed teams, sort order, and major-network checkboxes. Network options are detected from the schedule JSON's `channels_all` field, not the separate IPTV channel-reference list.
 - Includes a **Clear filters** control within **More filters** to reset search, league, network, and time/team filters.
 - Shows the current date in Eastern Time at the top of the page. Open **Settings** to change the schedule and channel-reference JSON URLs; those choices are stored in the browser.
@@ -33,7 +34,9 @@ To view the checked-in page and JSON files locally, serve the repository directo
 
 ## Data limitations
 
-Schedule and channel information comes from third-party sources and may be incomplete, delayed, inaccurate, unavailable, or changed without notice. The LIVE view uses ESPN's public-facing scoreboard endpoints, which are not a supported developer API; access can be restricted or changed, and browser network or CORS policies may prevent it from loading. It displays only events the feed marks in progress and does not guarantee real-time accuracy. Channel matching is heuristic and can produce false positives or miss valid matches. Confirm schedules, scores, and broadcast availability with official leagues, broadcasters, and authorized providers.
+Schedule and channel information comes from third-party sources and may be incomplete, delayed, inaccurate, unavailable, or changed without notice. Live status uses ESPN's public-facing scoreboard endpoints, which are not a supported developer API; access can be restricted or changed, and browser network or CORS policies may prevent updates. Live events are matched to schedule entries heuristically, so a score can be missed or mismatched. Only leagues with a configured ESPN mapping receive live-score lookups. Channel matching is also approximate. Confirm schedules, scores, and broadcast availability with official leagues, broadcasters, and authorized providers.
+
+[VesperTV's](https://github.com/NoXqc/VesperTV) publicly available sports-mode documentation was reviewed as a reference for source selection, refresh behavior, caching, and rate-limit handling. This site independently uses ESPN scoreboards for live status; it does not reuse VesperTV code or use TheSportsDB as a live-score source. VesperTV notes that TheSportsDB's free tier does not provide the live clock/score detail needed for this view. This project is not affiliated with ESPN, VesperTV, or TheSportsDB.
 
 ## Informational use and disclaimer
 

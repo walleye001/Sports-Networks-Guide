@@ -48,18 +48,13 @@
       .header-subtitle { max-width: 620px; margin: 0; color: rgba(239,248,250,.8); font-size: 14px; line-height: 1.6; }
       .header-date { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 8px 13px; background: rgba(7,25,39,.2); color: #f4fbfb; font-size: 13px; font-weight: 650; }
       .filter-panel { margin-bottom: 22px; border: 1px solid #e3e8ee; border-radius: 20px; padding: 18px; background: #fff; box-shadow: 0 8px 24px rgba(20,42,59,.045); }
-      .view-tabs { display: flex; gap: 8px; margin: 0 0 16px; }
-      .view-tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dfe7ed; border-radius: 11px; padding: 9px 14px; color: #536376; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
-      .view-tab[aria-pressed="true"] { border-color: #1d766c; color: #fff; background: #1d766c; }
       .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #e53e4e; box-shadow: 0 0 0 3px rgba(229,62,78,.12); }
-      .live-scoreboard { border: 1px solid #e2e8ee; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 5px 16px rgba(20,42,59,.045); }
-      .live-score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .live-score-card { border: 1px solid #e6ebf0; border-radius: 14px; padding: 14px; background: #fbfcfd; }
-      .live-score-team { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; color: #26384a; font-size: 14px; font-weight: 700; }
-      .live-score-value { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
-      .live-game-status { margin-top: 9px; color: #687789; font-size: 12px; }
-      @media (max-width: 640px) { .live-score-grid { grid-template-columns: 1fr; } }
-      .next-game-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: -4px 0 20px; border: 1px solid #dcebe8; border-radius: 16px; padding: 15px 18px; background: rgba(255,255,255,.86); box-shadow: 0 6px 20px rgba(20,42,59,.035); }
+      .live-score-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; border: 1px solid #f3d9dc; border-radius: 12px; padding: 10px 12px; background: #fff8f8; color: #344356; font-size: 13px; }
+      .live-score-label { display: inline-flex; align-items: center; gap: 7px; color: #b42332; font-size: 10px; font-weight: 850; letter-spacing: .08em; }
+      .live-score-result { font-weight: 800; font-variant-numeric: tabular-nums; }
+      .live-score-status { margin-left: auto; color: #687789; font-size: 11px; font-weight: 650; }
+      .starting-soon-note { margin-top: 12px; color: #176a63; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+      .next-game-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: -4px 0 20px; border: 1px solid #dcebe8; border-radius: 16px; padding: 15px 18px; background: rgba(255,255,255,.86); }
       .next-game-label { color: #24766c; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
       .next-game-title { margin-top: 4px; color: #23384b; font-size: 16px; font-weight: 750; }
       .next-game-note { margin-top: 3px; color: #788697; font-size: 11px; }
@@ -103,11 +98,7 @@
         .filter-panel { padding: 14px; }
         .game-card { padding: 15px; }
       }
-      @media (max-width: 640px) {
-        .next-game-card { align-items: flex-start; padding: 13px 14px; }
-        .next-game-time { font-size: 15px; }
-        .game-grid { grid-template-columns: 1fr; }
-      }
+      @media (max-width: 640px) { .game-grid { grid-template-columns: 1fr; } }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         .ambient-orb { animation: none !important; }
@@ -121,14 +112,31 @@
       const JSON_URL = localStorage.getItem("smw_json_url") || "./sportsmediawatch_tv_today.json";
       const IPTV_URL = localStorage.getItem("smw_iptv_url") || "./IPTVChannels.json";
       const LIVE_REFRESH_MS = 60 * 1000;
+      const LIVE_START_WINDOW_MS = 60 * 60 * 1000;
+      const LIVE_MAX_AGE_MS = 5 * 60 * 1000;
       const FAVORITE_GAME_WINDOW_MS = 2 * 60 * 60 * 1000;
       const ESPN_LIVE_LEAGUES = [
-        { label: "NFL", path: "football/nfl" },
-        { label: "College Football", path: "football/college-football" },
-        { label: "NBA", path: "basketball/nba" },
-        { label: "College Basketball", path: "basketball/mens-college-basketball" },
-        { label: "MLB", path: "baseball/mlb" },
-        { label: "NHL", path: "hockey/nhl" }
+        { label: "NFL", path: "football/nfl", aliases: ["NFL"] },
+        { label: "NCAAF", path: "football/college-football", aliases: ["NCAAF", "CFB", "COLLEGE FOOTBALL"] },
+        { label: "NBA", path: "basketball/nba", aliases: ["NBA"] },
+        { label: "MCBB", path: "basketball/mens-college-basketball", aliases: ["MCBB", "NCAAB", "COLLEGE BASKETBALL"] },
+        { label: "WCBB", path: "basketball/womens-college-basketball", aliases: ["WCBB", "WOMEN'S COLLEGE BASKETBALL"] },
+        { label: "WNBA", path: "basketball/wnba", aliases: ["WNBA"] },
+        { label: "MLB", path: "baseball/mlb", aliases: ["MLB"] },
+        { label: "NHL", path: "hockey/nhl", aliases: ["NHL"] },
+        { label: "MLS", path: "soccer/usa.1", aliases: ["MLS"] },
+        { label: "EPL", path: "soccer/eng.1", aliases: ["EPL", "PREMIER LEAGUE"] },
+        { label: "UCL", path: "soccer/uefa.champions", aliases: ["UCL", "CHAMPIONS LEAGUE"] },
+        { label: "Europa League", path: "soccer/uefa.europa", aliases: ["EUROPA LEAGUE"] },
+        { label: "Conference League", path: "soccer/uefa.europa.conf", aliases: ["CONFERENCE LEAGUE"] },
+        { label: "EFL Cup", path: "soccer/eng.league_cup", aliases: ["CARABAO CUP", "EFL CUP"] },
+        { label: "Copa del Rey", path: "soccer/esp.copa_del_rey", aliases: ["COPA DEL REY"] },
+        { label: "LaLiga", path: "soccer/esp.1", aliases: ["LALIGA", "LA LIGA"] },
+        { label: "EFL", path: "soccer/eng.2", aliases: ["EFL", "CHAMPIONSHIP"] },
+        { label: "EF2", path: "soccer/eng.4", aliases: ["EF2", "LEAGUE TWO"] },
+        { label: "Bundesliga", path: "soccer/ger.1", aliases: ["BUNDESLIGA"] },
+        { label: "Serie A", path: "soccer/ita.1", aliases: ["SERIE A"] },
+        { label: "Ligue 1", path: "soccer/fra.1", aliases: ["LIGUE 1"] }
       ];
 
       const parseESPNLiveEvents = (events, league) => events.flatMap(event => {
@@ -142,18 +150,24 @@
         const away = competitors.find(team => team.homeAway === "away");
         const home = competitors.find(team => team.homeAway === "home");
         if (!away || !home) return [];
+        const teamName = team => typeof team.team === "string"
+          ? team.team
+          : team.team?.displayName || team.team?.shortDisplayName || team.team?.name || "Team";
+        const teamAliases = team => typeof team.team === "object"
+          ? [team.team?.shortDisplayName, team.team?.abbreviation].filter(Boolean)
+          : [team.abbreviation].filter(Boolean);
         return [{
           id: `${league.path}-${event.id}`,
           league: league.label,
-          away: typeof away.team === "string"
-            ? away.team
-            : away.team?.displayName || away.team?.shortDisplayName || away.team?.name || "Away",
-          home: typeof home.team === "string"
-            ? home.team
-            : home.team?.displayName || home.team?.shortDisplayName || home.team?.name || "Home",
+          leaguePath: league.path,
+          away: teamName(away),
+          home: teamName(home),
+          awayAliases: teamAliases(away),
+          homeAliases: teamAliases(home),
           awayScore: away.score ?? "—",
           homeScore: home.score ?? "—",
-          status: status.type.shortDetail || status.type.detail || status.displayClock || "In progress"
+          status: status.type.shortDetail || status.type.detail || status.displayClock || "In progress",
+          startsAt: event.date || ""
         }];
       });
 
@@ -279,23 +293,56 @@
         return `game-${(hash >>> 0).toString(36)}`;
       };
       const teamNameKey = (team) => String(team || "").trim().toLocaleLowerCase();
-      const findFavoriteGameNearStart = (games, favoriteTeams, now) => {
-        if (favoriteTeams.length === 0) return null;
-        return games
-          .map(game => ({
-            game,
-            start: easternStartTime(parseTimeMinutes(game.time_local), now)
-          }))
-          .filter(({ game, start }) =>
-            start &&
-            Math.abs(start.getTime() - now.getTime()) <= FAVORITE_GAME_WINDOW_MS &&
-            [game.away_team, game.home_team].some(team =>
-              favoriteTeams.some(favorite => teamNameKey(favorite) === teamNameKey(team))
-            )
-          )
-          .sort((a, b) =>
-            Math.abs(a.start.getTime() - now.getTime()) - Math.abs(b.start.getTime() - now.getTime())
-          )[0]?.game || null;
+      const normalizeTeamName = (team) => String(team || "")
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+      const getESPNLeagueForSchedule = (game) => {
+        const label = normalizeTeamName(game.league);
+        const prefix = normalizeTeamName(String(game.away_team || "").split(":")[0]);
+        const cup = ESPN_LIVE_LEAGUES.find(league =>
+          ["soccer/uefa.champions", "soccer/uefa.europa", "soccer/uefa.europa.conf", "soccer/eng.league_cup", "soccer/esp.copa_del_rey"].includes(league.path) &&
+          league.aliases.some(alias => prefix.includes(normalizeTeamName(alias)))
+        );
+        if (cup) return cup;
+        if (String(game.away_team || "").includes(":") && ["uefa", "efl", "laliga"].includes(label)) return null;
+        return ESPN_LIVE_LEAGUES.find(league => league.aliases.some(alias => {
+          const normalizedAlias = normalizeTeamName(alias);
+          return label === normalizedAlias ||
+            label.startsWith(`${normalizedAlias} `) ||
+            label.endsWith(` ${normalizedAlias}`);
+        })) || null;
+      };
+      const teamNamesMatch = (scheduleName, espnName, aliases = []) => {
+        const schedule = normalizeTeamName(String(scheduleName || "").replace(/^\s*\d{1,2}(?=[A-Za-z])/, ""));
+        return [espnName, ...aliases].some(candidate => {
+          const espn = normalizeTeamName(candidate);
+          if (!schedule || !espn) return false;
+          return schedule === espn ||
+            (espn.length >= 4 && (schedule.startsWith(`${espn} `) || schedule.endsWith(` ${espn}`))) ||
+            (schedule.length >= 4 && (espn.startsWith(`${schedule} `) || espn.endsWith(` ${schedule}`)));
+        });
+      };
+      const liveEventMatchesScheduleGame = (game, liveEvent, now) => {
+        const league = getESPNLeagueForSchedule(game);
+        if (!league || liveEvent.leaguePath !== league.path) return false;
+        if (!teamNamesMatch(game.away_team, liveEvent.away, liveEvent.awayAliases) ||
+            !teamNamesMatch(game.home_team, liveEvent.home, liveEvent.homeAliases)) return false;
+        const scheduledStart = easternStartTime(parseTimeMinutes(game.time_local), now);
+        const espnStart = Date.parse(liveEvent.startsAt);
+        return !scheduledStart || !Number.isFinite(espnStart) ||
+          Math.abs(scheduledStart.getTime() - espnStart) <= 3 * 60 * 60 * 1000;
+      };
+      const parseRetryAfterMs = (retryAfter, now = Date.now()) => {
+        if (!retryAfter) return null;
+        const seconds = Number(retryAfter);
+        const retryAt = Number.isFinite(seconds) ? now + seconds * 1000 : Date.parse(retryAfter);
+        if (!Number.isFinite(retryAt)) return null;
+        return Math.max(30 * 1000, retryAt - now);
       };
       const sectionAnchorId = (name) => `league-${String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
@@ -308,6 +355,30 @@
           minute: "2-digit",
           timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
         }).format(start);
+      };
+
+      const groupScheduleGames = (games, sortMode, rank) => {
+        const map = new Map();
+        if (sortMode === "time") {
+          const chronological = games
+            .filter(item => parseTimeMinutes(item.time_local) !== null)
+            .slice()
+            .sort((a, b) => parseTimeMinutes(a.time_local) - parseTimeMinutes(b.time_local));
+          if (chronological.length > 0) map.set("By start time", chronological);
+          const unscheduled = games.filter(item => parseTimeMinutes(item.time_local) === null);
+          if (unscheduled.length > 0) map.set("Time not listed", unscheduled);
+          return Array.from(map.entries());
+        }
+        for (const item of games) {
+          const section = item.league || "Other";
+          if (!map.has(section)) map.set(section, []);
+          map.get(section).push(item);
+        }
+        for (const [section, items] of map) {
+          items.sort((a, b) => parseTimeMinutes(a.time_local) - parseTimeMinutes(b.time_local));
+        }
+        if (sortMode === "alpha") return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+        return Array.from(map.entries()).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
       };
 
       const escapeCalendarText = (value) => String(value || "")
@@ -485,7 +556,8 @@
 
       const GameCard = ({
         game, query, iptvIndex, reminders, onToggleReminder, now,
-        favoriteTeams, onToggleFavoriteTeam, onAddToCalendar, onShareGame, timeZone, compact
+        favoriteTeams, onToggleFavoriteTeam, onAddToCalendar, onShareGame, timeZone, compact,
+        liveEvent, startingSoon
       }) => {
         const {
           league, time_local, away_team, home_team,
@@ -497,6 +569,9 @@
         const reminderSet = reminders.some(reminder => reminder.key === reminderKey);
         const scheduledStart = easternStartTime(parseTimeMinutes(time_local), now);
         const startPassed = scheduledStart && scheduledStart.getTime() <= now.getTime();
+        const startsInMinutes = scheduledStart
+          ? Math.max(0, Math.ceil((scheduledStart.getTime() - now.getTime()) / 60000))
+          : null;
         const gameId = gameAnchorId(game);
         const favorite = (team) => favoriteTeams.some(name => teamNameKey(name) === teamNameKey(team));
 
@@ -599,6 +674,19 @@
               </div>
             </div>
 
+            {liveEvent && (
+              <div class="live-score-strip" aria-label={`${liveEvent.league} live score`}>
+                <span class="live-score-label"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
+                <span class="live-score-result">{liveEvent.away} {liveEvent.awayScore} – {liveEvent.home} {liveEvent.homeScore}</span>
+                <span class="live-score-status">{liveEvent.status}</span>
+              </div>
+            )}
+            {startingSoon && (
+              <div class="starting-soon-note">
+                Starting {startsInMinutes === 0 ? "now" : `in ${startsInMinutes} min`}
+              </div>
+            )}
+
             {tags && tags.length > 0 && (
               <div class="game-extra mt-2 flex flex-wrap gap-1.5">
                 {tags.map((t, i) => <Chip key={i} title="Tag">{t}</Chip>)}
@@ -686,12 +774,12 @@
           localStorage.getItem("smw_time_zone") === "local" ? "local" : "eastern"
         );
         const [happeningNow, setHappeningNow] = React.useState(false);
-        const [activeView, setActiveView] = React.useState("schedule");
-        const [liveGames, setLiveGames] = React.useState([]);
+        const [liveGamesByLeague, setLiveGamesByLeague] = React.useState({});
         const [liveLoading, setLiveLoading] = React.useState(false);
         const [liveError, setLiveError] = React.useState("");
         const [liveCheckedAt, setLiveCheckedAt] = React.useState(null);
         const liveRequestInProgress = React.useRef(false);
+        const espnBackoff = React.useRef({ until: 0, strikes: 0 });
         const [now, setNow] = React.useState(() => new Date());
         const [settingsOpen, setSettingsOpen] = React.useState(false);
         const [notificationMessage, setNotificationMessage] = React.useState("");
@@ -707,51 +795,113 @@
           }
         });
 
+        const activeESPNLeagues = React.useMemo(() => {
+          const paths = new Set(data.map(game => getESPNLeagueForSchedule(game)?.path).filter(Boolean));
+          return ESPN_LIVE_LEAGUES.filter(league => paths.has(league.path));
+        }, [data]);
+        const liveGames = React.useMemo(
+          () => activeESPNLeagues.flatMap(league => {
+            const cached = liveGamesByLeague[league.path];
+            return cached && now.getTime() - cached.checkedAt <= LIVE_MAX_AGE_MS ? cached.games : [];
+          }),
+          [activeESPNLeagues, liveGamesByLeague, now]
+        );
+
         const loadLiveScores = React.useCallback(async () => {
           if (liveRequestInProgress.current) return;
+          if (activeESPNLeagues.length === 0) {
+            setLiveGamesByLeague({});
+            setLiveError("");
+            setLiveLoading(false);
+            return;
+          }
+          const nowMs = Date.now();
+          if (espnBackoff.current.until > nowMs) {
+            const retryAt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" })
+              .format(new Date(espnBackoff.current.until));
+            setLiveLoading(false);
+            setLiveError(`ESPN has temporarily limited scoreboard requests. Scores older than five minutes are hidden; retry after ${retryAt}.`);
+            return;
+          }
           liveRequestInProgress.current = true;
           setLiveLoading(true);
           setLiveError("");
-          const results = await Promise.allSettled(ESPN_LIVE_LEAGUES.map(async league => {
-            const controller = new AbortController();
-            const timeout = window.setTimeout(() => controller.abort(), 15000);
-            try {
-              const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard`, {
-                cache: "no-store",
-                headers: { Accept: "application/json" },
-                signal: controller.signal
-              });
-              if (!response.ok) throw new Error(`HTTP ${response.status}`);
-              const scoreboard = await response.json();
-              if (!Array.isArray(scoreboard.events)) throw new Error("Unexpected scoreboard response");
-              return { league, events: scoreboard.events };
-            } finally {
-              window.clearTimeout(timeout);
-            }
-          }));
+          try {
+            const results = await Promise.allSettled(activeESPNLeagues.map(async league => {
+              const controller = new AbortController();
+              const timeout = window.setTimeout(() => controller.abort(), 15000);
+              try {
+                const params = new URLSearchParams({ limit: "1000" });
+                if (league.path.includes("college-")) params.set("groups", "50");
+                const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?${params}`, {
+                  cache: "no-store",
+                  headers: { Accept: "application/json" },
+                  signal: controller.signal
+                });
+                if (!response.ok) {
+                  const error = new Error(`HTTP ${response.status}`);
+                  error.status = response.status;
+                  error.retryAfter = response.headers.get("Retry-After");
+                  throw error;
+                }
+                const scoreboard = await response.json();
+                if (!Array.isArray(scoreboard.events)) throw new Error("Unexpected scoreboard response");
+                return { league, events: scoreboard.events };
+              } finally {
+                window.clearTimeout(timeout);
+              }
+            }));
 
-          const games = [];
-          const failedLeagues = [];
-          results.forEach((result, index) => {
-            if (result.status === "rejected") {
-              const reason = result.reason;
-              failedLeagues.push(`${ESPN_LIVE_LEAGUES[index].label}${reason instanceof Error ? ` (${reason.message})` : ""}`);
-              return;
-            }
-            games.push(...parseESPNLiveEvents(result.value.events, result.value.league));
-          });
+            const successfulGames = {};
+            const failedLeagues = [];
+            const slowdownResults = [];
+            results.forEach((result, index) => {
+              if (result.status === "rejected") {
+                const reason = result.reason;
+                failedLeagues.push(`${activeESPNLeagues[index].label}${reason instanceof Error ? ` (${reason.message})` : ""}`);
+                if (reason?.status === 403 || reason?.status === 429) slowdownResults.push(reason);
+                return;
+              }
+              successfulGames[result.value.league.path] = {
+                games: parseESPNLiveEvents(result.value.events, result.value.league),
+                checkedAt: Date.now()
+              };
+            });
 
-          const successfulCount = results.filter(result => result.status === "fulfilled").length;
-          setLiveGames(games);
-          setLiveCheckedAt(new Date());
-          setLiveError(failedLeagues.length === 0
-            ? ""
-            : successfulCount === 0
-              ? `Could not load ESPN scoreboards (${failedLeagues.join(", ")}). The public endpoint may be unavailable or blocked by your browser.`
-              : `Some ESPN scoreboards could not be loaded: ${failedLeagues.join(", ")}.`);
-          setLiveLoading(false);
-          liveRequestInProgress.current = false;
-        }, []);
+            const successfulCount = results.filter(result => result.status === "fulfilled").length;
+            setLiveGamesByLeague(previous => {
+              const activePaths = new Set(activeESPNLeagues.map(league => league.path));
+              const next = Object.fromEntries(Object.entries(previous).filter(([path]) => activePaths.has(path)));
+              return { ...next, ...successfulGames };
+            });
+            if (successfulCount > 0) setLiveCheckedAt(new Date());
+
+            if (slowdownResults.length) {
+              const backoff = espnBackoff.current;
+              const strikes = backoff.until > nowMs ? backoff.strikes : backoff.strikes + 1;
+              const exponentialDelay = Math.min(15 * 60 * 1000, 90 * 1000 * (2 ** (strikes - 1)));
+              const retryAfterDelay = Math.max(0, ...slowdownResults.map(result => parseRetryAfterMs(result.retryAfter) || 0));
+              const delay = retryAfterDelay || exponentialDelay;
+              backoff.until = Math.max(backoff.until, Date.now() + delay);
+              backoff.strikes = strikes;
+              const retryAt = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" })
+                .format(new Date(backoff.until));
+              setLiveError(`ESPN temporarily limited requests (HTTP ${slowdownResults[0].status}). Scores older than five minutes are hidden; retry after ${retryAt}.`);
+            } else if (failedLeagues.length === 0) {
+              espnBackoff.current = { until: 0, strikes: 0 };
+              setLiveError("");
+            } else {
+              setLiveError(successfulCount === 0
+                ? `Could not load ESPN scoreboards (${failedLeagues.join(", ")}). Scores older than five minutes are hidden.`
+                : `Some ESPN scoreboards could not be loaded (${failedLeagues.join(", ")}). Scores older than five minutes are hidden.`);
+            }
+          } catch (error) {
+            setLiveError(`Could not refresh ESPN scoreboards: ${error.message || "unknown error"}. Scores older than five minutes are hidden.`);
+          } finally {
+            setLiveLoading(false);
+            liveRequestInProgress.current = false;
+          }
+        }, [activeESPNLeagues]);
 
         React.useEffect(() => {
           const timer = window.setInterval(() => setNow(new Date()), 30000);
@@ -759,11 +909,17 @@
         }, []);
 
         React.useEffect(() => {
-          if (activeView !== "live") return;
-          loadLiveScores();
-          const timer = window.setInterval(loadLiveScores, LIVE_REFRESH_MS);
-          return () => window.clearInterval(timer);
-        }, [activeView, loadLiveScores]);
+          const refreshWhenVisible = () => {
+            if (document.visibilityState === "visible") loadLiveScores();
+          };
+          refreshWhenVisible();
+          const timer = window.setInterval(refreshWhenVisible, LIVE_REFRESH_MS);
+          document.addEventListener("visibilitychange", refreshWhenVisible);
+          return () => {
+            window.clearInterval(timer);
+            document.removeEventListener("visibilitychange", refreshWhenVisible);
+          };
+        }, [loadLiveScores]);
 
         React.useEffect(() => {
           const onKeyDown = (event) => {
@@ -864,7 +1020,7 @@
           data.some(game => (game.channels_all || []).some(channel => channelHasNetwork(channel, network)))
         ), [data]);
 
-        const filtered = React.useMemo(() => {
+        const preferenceFiltered = React.useMemo(() => {
           const nowMinutes = easternMinutesNow(now);
           return data
             .filter(d => league === "All" || (d.league || "") === league)
@@ -876,11 +1032,6 @@
               const network = MAIN_NETWORKS.find(item => item.label === label);
               return network && (d.channels_all || []).some(channel => channelHasNetwork(channel, network));
             }))
-            .filter(d => {
-              if (!happeningNow) return true;
-              const startMinutes = parseTimeMinutes(d.time_local);
-              return startMinutes !== null && Math.abs(startMinutes - nowMinutes) <= 20;
-            })
             .filter(d => {
               if (!upcomingOnly) return true;
               const startMinutes = parseTimeMinutes(d.time_local);
@@ -895,52 +1046,70 @@
               ].join(" ").toLowerCase();
               return hay.includes(q.toLowerCase());
             });
-        }, [data, league, q, selectedNetworks, happeningNow, upcomingOnly, myTeamsOnly, favoriteTeams, now]);
+        }, [data, league, q, selectedNetworks, upcomingOnly, myTeamsOnly, favoriteTeams, now]);
 
         const month = new Date().getMonth() + 1;
         let leaguePriority = [];
-        if (month >= 1 && month <= 3) leaguePriority = ["NBA","NHL","NCAAB","NFL","Soccer","Other"];
-        else if (month >= 4 && month <= 6) leaguePriority = ["MLB","NBA","NHL","Golf","Tennis","Soccer","Other"];
+        if (month >= 1 && month <= 3) leaguePriority = ["NBA","NHL","NCAAB","MCBB","WCBB","NFL","Soccer","Other"];
+        else if (month >= 4 && month <= 6) leaguePriority = ["MLB","NBA","NHL","MCBB","WCBB","Golf","Tennis","Soccer","Other"];
         else if (month >= 7 && month <= 9) leaguePriority = ["MLB","Soccer","Golf","Tennis","NFL","Other"];
-        else leaguePriority = ["NFL","College Football","NCAAF","MLB","NBA","NHL","Other"];
+        else leaguePriority = ["NFL","College Football","NCAAF","MLB","NBA","NHL","Soccer","Other"];
         const rank = (name) => {
           const n = (name || "").toUpperCase();
+          if (["UEFA", "EFL", "EF2", "LALIGA", "EPL", "MLS", "WSL"].includes(n)) {
+            return leaguePriority.indexOf("Soccer");
+          }
           const idx = leaguePriority.findIndex(l => n.includes(l.toUpperCase()));
           return idx === -1 ? 999 : idx;
         };
 
-        const grouped = React.useMemo(() => {
-          const parseTime = parseTimeMinutes;
-          const map = new Map();
-          if (sortMode === "time") {
-            const chronological = filtered
-              .filter(item => parseTime(item.time_local) !== null)
-              .slice()
-              .sort((a, b) => parseTime(a.time_local) - parseTime(b.time_local));
-            if (chronological.length > 0) map.set("By start time", chronological);
-            const unscheduled = filtered.filter(item => parseTime(item.time_local) === null);
-            if (unscheduled.length > 0) map.set("Time not listed", unscheduled);
-            return Array.from(map.entries());
+        const liveScheduleMatches = React.useMemo(() => {
+          const matches = new Map();
+          for (const game of preferenceFiltered) {
+            const event = liveGames.find(candidate => liveEventMatchesScheduleGame(game, candidate, now));
+            if (event) matches.set(gameReminderKey(game), event);
           }
-          for (const item of filtered) {
-            const k = item.league || "Other";
-            if (!map.has(k)) map.set(k, []);
-            map.get(k).push(item);
-          }
-          for (const [k, arr] of map) arr.sort((a, b) => parseTime(a.time_local) - parseTime(b.time_local));
-          if (sortMode === "alpha") return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-          return Array.from(map.entries()).sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0]));
-        }, [filtered, sortMode]);
-
-        const nextGame = React.useMemo(() => {
-          return findFavoriteGameNearStart(data, favoriteTeams, now);
-        }, [data, favoriteTeams, now]);
-        const nextGameStart = nextGame
-          ? easternStartTime(parseTimeMinutes(nextGame.time_local), now)
-          : null;
-        const nextGameDeltaMinutes = nextGameStart
-          ? Math.round((nextGameStart.getTime() - now.getTime()) / 60000)
-          : null;
+          return matches;
+        }, [preferenceFiltered, liveGames, now]);
+        const liveScheduleGames = React.useMemo(
+          () => preferenceFiltered.filter(game => liveScheduleMatches.has(gameReminderKey(game))),
+          [preferenceFiltered, liveScheduleMatches]
+        );
+        const startingSoonGames = React.useMemo(() => preferenceFiltered.filter(game => {
+          if (liveScheduleMatches.has(gameReminderKey(game))) return false;
+          const start = easternStartTime(parseTimeMinutes(game.time_local), now);
+          const untilStart = start ? start.getTime() - now.getTime() : -1;
+          return untilStart >= 0 && untilStart <= LIVE_START_WINDOW_MS;
+        }), [preferenceFiltered, liveScheduleMatches, now]);
+        const filtered = happeningNow ? [...liveScheduleGames, ...startingSoonGames] : preferenceFiltered;
+        const scheduleGames = React.useMemo(() => {
+          if (happeningNow) return [];
+          const startingSoonKeys = new Set(startingSoonGames.map(gameReminderKey));
+          return preferenceFiltered.filter(game =>
+            !liveScheduleMatches.has(gameReminderKey(game)) &&
+            !startingSoonKeys.has(gameReminderKey(game))
+          );
+        }, [happeningNow, preferenceFiltered, liveScheduleMatches, startingSoonGames]);
+        const grouped = React.useMemo(
+          () => groupScheduleGames(scheduleGames, sortMode, rank),
+          [scheduleGames, sortMode]
+        );
+        const liveGrouped = React.useMemo(
+          () => groupScheduleGames(liveScheduleGames, sortMode, rank),
+          [liveScheduleGames, sortMode]
+        );
+        const startingSoonGrouped = React.useMemo(
+          () => groupScheduleGames(startingSoonGames, sortMode, rank),
+          [startingSoonGames, sortMode]
+        );
+        const nextGame = React.useMemo(() => data
+          .map(game => ({ game, start: easternStartTime(parseTimeMinutes(game.time_local), now) }))
+          .filter(({ game, start }) => start &&
+            Math.abs(start.getTime() - now.getTime()) <= FAVORITE_GAME_WINDOW_MS &&
+            [game.away_team, game.home_team].some(team =>
+              favoriteTeams.some(favorite => teamNameKey(favorite) === teamNameKey(team))))
+          .sort((a, b) => Math.abs(a.start - now) - Math.abs(b.start - now))[0] || null,
+        [data, favoriteTeams, now]);
 
         const onToggleSort = () => {
           const modes = ["seasonal", "alpha", "time"];
@@ -1103,6 +1272,26 @@
           }
         };
 
+        const renderGroupedGames = (groups, kind) => groups.map(([section, items]) => {
+          const prefix = kind === "live" ? "live" : kind === "soon" ? "soon" : "schedule";
+          return (
+            <section key={`${prefix}-${section}`} id={`${prefix}-${sectionAnchorId(section)}`} class="space-y-3 scroll-mt-4">
+              <h3 class="game-section-title">{section}<span class="text-xs font-medium text-slate-400">{items.length}</span></h3>
+              <div class={compactView ? "game-grid" : "grid grid-cols-1 gap-3"}>
+                {items.map((game, index) => (
+                  <GameCard key={gameReminderKey(game) || index} game={game} query={q}
+                    iptvIndex={iptvIndex} reminders={reminders} onToggleReminder={onToggleReminder} now={now}
+                    favoriteTeams={favoriteTeams} onToggleFavoriteTeam={onToggleFavoriteTeam}
+                    onAddToCalendar={onAddToCalendar} onShareGame={onShareGame} timeZone={timeZone}
+                    compact={compactView}
+                    liveEvent={liveScheduleMatches.get(gameReminderKey(game))}
+                    startingSoon={kind === "soon"} />
+                ))}
+              </div>
+            </section>
+          );
+        });
+
         return (
           <div class="app-shell mx-auto">
             <div class="ambient-scene" aria-hidden="true">
@@ -1137,47 +1326,38 @@
               </div>
             </header>
 
-            <nav class="view-tabs" aria-label="Page view">
-              <button type="button" class="view-tab" aria-pressed={activeView === "schedule"}
-                      onClick={() => setActiveView("schedule")}>
-                Today’s schedule
-              </button>
-              <button type="button" class="view-tab" aria-pressed={activeView === "live"}
-                      onClick={() => setActiveView("live")}>
-                <span class="live-dot" aria-hidden="true"></span> LIVE
-              </button>
-            </nav>
-
-            {activeView === "schedule" && nextGame && (
+            {nextGame && (
               <aside class="next-game-card" aria-label="Followed-team game near its listed start time">
                 <div>
-                  <div class="next-game-label">Your teams · {nextGame.league || "Sports"}</div>
+                  <div class="next-game-label">Your teams · {nextGame.game.league || "Sports"}</div>
                   <div class="next-game-title">
-                    {nextGame.away_team && nextGame.home_team
-                      ? `${nextGame.away_team} @ ${nextGame.home_team}`
-                      : nextGame.raw_text || "Scheduled event"}
+                    {nextGame.game.away_team && nextGame.game.home_team
+                      ? `${nextGame.game.away_team} @ ${nextGame.game.home_team}`
+                      : nextGame.game.raw_text || "Scheduled event"}
                   </div>
                   <div class="next-game-note">
-                    Listed start {nextGameDeltaMinutes < 0 ? `${Math.abs(nextGameDeltaMinutes)} min ago` : `in ${nextGameDeltaMinutes} min`} · Not live game status
+                    Listed start {nextGame.start < now
+                      ? `${Math.round((now - nextGame.start) / 60000)} min ago`
+                      : `in ${Math.round((nextGame.start - now) / 60000)} min`} · Not live game status
                   </div>
                 </div>
-                <div class="next-game-time">{gameTimeLabel(nextGame, now, timeZone)}{timeZone === "local" ? " local" : " ET"}</div>
+                <div class="next-game-time">{gameTimeLabel(nextGame.game, now, timeZone)}{timeZone === "local" ? " local" : " ET"}</div>
               </aside>
             )}
 
-            {activeView === "schedule" && (
             <section class="filter-panel" aria-label="Schedule filters">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 class="section-heading m-0 text-base font-bold">Find a game</h2>
                   <p class="mt-1 text-xs text-slate-500">Search by team or network, then choose a league.</p>
+                  <p class="mt-1 text-xs text-slate-500">ESPN live scores are available for supported leagues; “About to start” covers the next hour.</p>
                 </div>
                 <button type="button" onClick={() => {
                   setHappeningNow(value => !value);
                   setUpcomingOnly(false);
                 }}
                         aria-pressed={happeningNow}
-                        title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
+                        title="Show games ESPN marks in progress and games listed to start within the next hour."
                         class={happeningNow
                           ? "rounded-xl bg-emerald-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
                           : "rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-100 hover:bg-emerald-100"}>
@@ -1219,8 +1399,6 @@
                   <button type="button" onClick={() => {
                     if (favoriteTeams.length) {
                       setMyTeamsOnly(value => !value);
-                      setUpcomingOnly(false);
-                      setHappeningNow(false);
                     } else {
                       setNotificationMessage("Follow a team using the star button on a game to use My Teams.");
                     }
@@ -1257,7 +1435,6 @@
                 </div>
               </details>
             </section>
-            )}
 
             {settingsOpen && (
               <div class="settings-backdrop" onMouseDown={(event) => {
@@ -1327,8 +1504,13 @@
               </div>
             )}
 
-            {activeView === "schedule" && loading && <div class="mb-3 text-sm text-gray-600">Loading…</div>}
-            {activeView === "schedule" && error && <div class="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 border border-red-200">Error: {error}</div>}
+            {loading && <div class="mb-3 text-sm text-gray-600">Loading…</div>}
+            {error && <div class="mb-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Error: {error}</div>}
+            {liveError && (
+              <div role="alert" class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                {liveError}
+              </div>
+            )}
             {notificationMessage && (
               <div role="status" class="mb-4 flex items-start justify-between gap-3 rounded-xl border border-teal-100 bg-teal-50 px-4 py-3 text-sm text-teal-900">
                 <span>{notificationMessage}</span>
@@ -1337,70 +1519,17 @@
               </div>
             )}
 
-            {activeView === "live" && (
-              <section class="live-scoreboard" aria-labelledby="live-title">
-                <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 id="live-title" class="section-heading m-0 text-lg font-bold">Live scores</h2>
-                    <p class="mt-1 text-xs text-slate-500">
-                      ESPN public scoreboards · refresh every 60 seconds
-                      {liveCheckedAt && ` · checked ${new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(liveCheckedAt)}`}
-                    </p>
-                  </div>
-                  <button type="button" class="reminder-button" onClick={loadLiveScores} disabled={liveLoading}>
-                    {liveLoading ? "Refreshing…" : "Refresh"}
-                  </button>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed text-slate-500">
-                  Unofficial ESPN data; it may be delayed, incomplete, or unavailable. Only events ESPN marks as in progress are shown.
-                </p>
-                {liveError && (
-                  <div role="alert" class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                    {liveError}
-                  </div>
-                )}
-                {liveGames.length > 0 ? (
-                  <div class="live-score-grid">
-                    {liveGames.map(game => (
-                      <article key={game.id} class="live-score-card">
-                        <div class="mb-2 flex items-center justify-between gap-3">
-                          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">{game.league}</span>
-                          <span class="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-rose-700">
-                            <span class="live-dot" aria-hidden="true"></span> LIVE
-                          </span>
-                        </div>
-                        <div class="live-score-team">
-                          <span>{game.away}</span><span class="live-score-value">{game.awayScore}</span>
-                        </div>
-                        <div class="live-score-team">
-                          <span>{game.home}</span><span class="live-score-value">{game.homeScore}</span>
-                        </div>
-                        <div class="live-game-status">{game.status}</div>
-                      </article>
-                    ))}
-                  </div>
-                ) : liveCheckedAt && !liveLoading && !liveError ? (
-                  <div class="rounded-xl border border-dashed border-slate-300 px-5 py-10 text-center text-sm text-slate-500">
-                    No live games found in the supported leagues right now.
-                  </div>
-                ) : liveLoading && !liveCheckedAt ? (
-                  <div class="py-8 text-center text-sm text-slate-500">Checking ESPN scoreboards…</div>
-                ) : null}
-                <p class="mt-4 text-xs text-slate-400">
-                  Sources: NFL, college football, NBA, college basketball, MLB, and NHL scoreboards.
-                </p>
-              </section>
-            )}
-
-            {activeView === "schedule" && (
-            <>
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="section-heading m-0 text-sm font-bold uppercase tracking-wider">Today’s schedule</h2>
-                <p class="mt-1 text-xs text-slate-500">{filtered.length} {filtered.length === 1 ? "game" : "games"}{filtered.length !== data.length ? ` · ${data.length - filtered.length} hidden by filters` : ""}</p>
+                <p class="mt-1 text-xs text-slate-500">
+                  {filtered.length} {filtered.length === 1 ? "game" : "games"} {happeningNow ? "live or starting soon" : "matching filters"}
+                  {!happeningNow && filtered.length !== data.length ? ` · ${data.length - filtered.length} hidden by filters` : ""}
+                  {liveCheckedAt && ` · live scores checked ${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(liveCheckedAt)} ET`}
+                </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={() => { loadJson(url); loadIptv(iptvUrl); }}
+                <button type="button" onClick={() => { loadJson(url); loadIptv(iptvUrl); loadLiveScores(); }}
                         class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
                         disabled={loading}>
                   {loading ? "Refreshing…" : "Refresh"}
@@ -1420,36 +1549,54 @@
                 </details>
               </div>
             </div>
-            {grouped.length > 1 && (
+            {grouped.length + liveGrouped.length + startingSoonGrouped.length > 1 && (
               <nav class="league-jumps mb-3" aria-label="Jump to league">
+                {liveGrouped.map(([section]) => (
+                  <a key={`live-${section}`} class="league-jump" href={`#live-${sectionAnchorId(section)}`}>● {section} live</a>
+                ))}
+                {startingSoonGrouped.map(([section]) => (
+                  <a key={`soon-${section}`} class="league-jump" href={`#soon-${sectionAnchorId(section)}`}>{section} soon</a>
+                ))}
                 {grouped.map(([section]) => (
-                  <a key={section} class="league-jump" href={`#${sectionAnchorId(section)}`}>{section}</a>
+                  <a key={`schedule-${section}`} class="league-jump" href={`#schedule-${sectionAnchorId(section)}`}>{section}</a>
                 ))}
               </nav>
             )}
             <div class="flex flex-col gap-5">
-              {grouped.length === 0 && !loading && !error && (
+              {liveGrouped.length > 0 && (
+                <section class="space-y-3" aria-labelledby="happening-now-heading">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="happening-now-heading" class="game-section-title mb-0">
+                      Happening now <span class="text-xs font-medium text-slate-400">{liveScheduleGames.length}</span>
+                    </h2>
+                    <span class="text-xs text-slate-400">Unofficial ESPN live status · refreshed every 60 seconds</span>
+                  </div>
+                  {renderGroupedGames(liveGrouped, "live")}
+                </section>
+              )}
+              {happeningNow && liveGrouped.length === 0 && !loading && (
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-8 text-center text-sm text-slate-500">
+                  {liveLoading ? "Checking live scoreboards…" : "No supported scheduled games are currently marked in progress by the live-score feed."}
+                </div>
+              )}
+              {startingSoonGrouped.length > 0 && (
+                <section class="space-y-3" aria-labelledby="starting-soon-heading">
+                  <h2 id="starting-soon-heading" class="game-section-title mb-0">
+                    About to start <span class="text-xs font-medium text-slate-400">{startingSoonGames.length}</span>
+                  </h2>
+                  {renderGroupedGames(startingSoonGrouped, "soon")}
+                </section>
+              )}
+              {!happeningNow && grouped.length === 0 && liveGrouped.length === 0 &&
+                startingSoonGrouped.length === 0 && !loading && !error && (
                 <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">No games match those filters. Try changing your search or clearing the filters.</div>
               )}
-              {grouped.map(([section, items]) => (
-                <section key={section} id={sectionAnchorId(section)} class="space-y-3 scroll-mt-4">
-                  <h2 class="game-section-title">{section}<span class="text-xs font-medium text-slate-400">{items.length}</span></h2>
-                  <div class={compactView ? "game-grid" : "grid grid-cols-1 gap-3"}>
-                    {items.map((g, idx) => <GameCard key={gameReminderKey(g) || idx} game={g} query={q}
-                      iptvIndex={iptvIndex} reminders={reminders} onToggleReminder={onToggleReminder} now={now}
-                      favoriteTeams={favoriteTeams} onToggleFavoriteTeam={onToggleFavoriteTeam}
-                      onAddToCalendar={onAddToCalendar} onShareGame={onShareGame} timeZone={timeZone}
-                      compact={compactView} />)}
-                  </div>
-                </section>
-              ))}
+              {renderGroupedGames(grouped, "schedule")}
             </div>
 
             <footer class="site-footer">
-              “Happening Now” uses listed start times within ±20 minutes of Eastern Time. Game reminders require this page to stay open.
+              Live status and scores come from unofficial ESPN scoreboard endpoints and may be delayed or unavailable. “About to start” uses the listed Eastern Time start within the next hour. Game reminders require this page to stay open.
             </footer>
-            </>
-            )}
           </div>
         );
       };
