@@ -48,11 +48,11 @@
       .header-subtitle { max-width: 620px; margin: 0; color: rgba(239,248,250,.8); font-size: 14px; line-height: 1.6; }
       .header-date { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 8px 13px; background: rgba(7,25,39,.2); color: #f4fbfb; font-size: 13px; font-weight: 650; }
       .filter-panel { margin-bottom: 22px; border: 1px solid #e3e8ee; border-radius: 20px; padding: 18px; background: #fff; box-shadow: 0 8px 24px rgba(20,42,59,.045); }
-      .dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: -4px 0 22px; }
-      .stat-card { display: flex; align-items: center; gap: 12px; min-height: 78px; border: 1px solid #e2e8ee; border-radius: 16px; padding: 14px 16px; background: rgba(255,255,255,.86); box-shadow: 0 5px 16px rgba(20,42,59,.035); }
-      .stat-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: #116960; background: #e8f7f3; font-size: 16px; font-weight: 800; }
-      .stat-value { color: #1d3145; font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-      .stat-label { margin-top: 5px; color: #718094; font-size: 11px; font-weight: 650; }
+      .next-game-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: -4px 0 20px; border: 1px solid #dcebe8; border-radius: 16px; padding: 15px 18px; background: rgba(255,255,255,.86); box-shadow: 0 6px 20px rgba(20,42,59,.035); }
+      .next-game-label { color: #24766c; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .next-game-title { margin-top: 4px; color: #23384b; font-size: 16px; font-weight: 750; }
+      .next-game-note { margin-top: 3px; color: #788697; font-size: 11px; }
+      .next-game-time { flex: 0 0 auto; color: #126b61; font-size: 18px; font-weight: 800; white-space: nowrap; }
       .filter-label { display: block; margin-bottom: 7px; color: #566579; font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
       .filter-input { min-height: 44px; border-color: #dce3e9 !important; border-radius: 12px !important; box-shadow: none !important; }
       .network-filter { border-color: #e6ebf0 !important; border-radius: 14px !important; }
@@ -60,11 +60,12 @@
       .game-section-title::before { width: 4px; height: 20px; border-radius: 3px; background: #12a594; content: ""; }
       .game-card { border: 1px solid #e2e8ee; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 5px 16px rgba(20,42,59,.045); transition: transform .16s ease, box-shadow .16s ease; }
       .game-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(20,42,59,.09); }
+      .game-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .follow-team-button { display: inline-grid; width: 28px; height: 28px; place-items: center; border: 1px solid #e4e9ed; border-radius: 8px; color: #8995a2; background: #fff; font-size: 15px; cursor: pointer; }
+      .follow-team-button[aria-pressed="true"] { border-color: #f0dfab; color: #a76e0e; background: #fff9e8; }
+      .game-extra-details { margin-top: 14px; border-top: 1px solid #eef1f4; padding-top: 10px; color: #5b697a; font-size: 12px; }
       .game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .game-grid .game-card { height: 100%; }
-      .game-card-compact { padding: 12px 15px; }
-      .game-card-compact .game-extra { display: none; }
-      .game-card-compact .game-card-header { align-items: center; }
+      .game-card-compact { padding: 14px; }
       .league-jumps { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 9px; scrollbar-width: thin; }
       .league-jump { flex: 0 0 auto; border: 1px solid #dfe7ed; border-radius: 999px; padding: 7px 11px; color: #526276; background: rgba(255,255,255,.82); font-size: 11px; font-weight: 750; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
       .league-jump:hover { border-color: #9dcac3; color: #176a63; background: #eff9f6; }
@@ -92,13 +93,12 @@
         .header-subtitle { font-size: 13px; }
         .filter-panel { padding: 14px; }
         .game-card { padding: 15px; }
-        .dashboard-stats { gap: 7px; }
-        .stat-card { min-height: 72px; gap: 8px; padding: 10px 9px; }
-        .stat-icon { width: 30px; height: 30px; border-radius: 10px; font-size: 13px; }
-        .stat-value { font-size: 17px; }
-        .stat-label { font-size: 9px; }
       }
-      @media (max-width: 800px) { .game-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 640px) {
+        .next-game-card { align-items: flex-start; padding: 13px 14px; }
+        .next-game-time { font-size: 15px; }
+        .game-grid { grid-template-columns: 1fr; }
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         .ambient-orb { animation: none !important; }
@@ -504,18 +504,19 @@
               <div>
                 <div class="text-xs font-bold uppercase tracking-widest text-teal-700">{league || "—"}</div>
                 <div class="mt-1 text-lg font-bold tracking-tight text-slate-800"><Hi text={title} /></div>
-                <div class="mt-2 flex flex-wrap gap-2">
+                <div class="mt-2 flex flex-wrap items-center gap-1">
                   {[away_team, home_team].filter(Boolean).map(team => (
-                    <button key={team} type="button" class="reminder-button"
+                    <button key={team} type="button" class="follow-team-button"
                             aria-pressed={favorite(team)}
                             title={favorite(team) ? `Remove ${team} from followed teams` : `Follow ${team}`}
+                            aria-label={favorite(team) ? `Stop following ${team}` : `Follow ${team}`}
                             onClick={() => onToggleFavoriteTeam(team)}>
-                      {favorite(team) ? "★" : "☆"} {favorite(team) ? "Following" : "Follow"} {team}
+                      {favorite(team) ? "★" : "☆"}
                     </button>
                   ))}
                 </div>
               </div>
-              <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-0 sm:justify-end">
+              <div class="game-card-actions mt-2 sm:mt-0 sm:justify-end">
                 <span class="game-time">{gameTimeLabel(game, now, timeZone)}{timeZone === "local" ? " local" : " ET"}</span>
                 <button type="button" class="reminder-button" aria-pressed={reminderSet}
                         disabled={!reminderSet && (!scheduledStart || startPassed)}
@@ -523,15 +524,16 @@
                         onClick={() => onToggleReminder(game)}>
                   {reminderSet ? "Reminder set · Cancel" : startPassed ? "Start time passed" : scheduledStart ? "Notify at start" : "Time unavailable"}
                 </button>
-                <button type="button" class="reminder-button"
-                        disabled={parseTimeMinutes(time_local) === null}
-                        onClick={() => onAddToCalendar(game)} title="Download a calendar event for this listed start time">
-                  Add to calendar
-                </button>
-                <button type="button" class="reminder-button"
-                        onClick={() => onShareGame(game)} title="Copy a link to this game">
-                  Share game
-                </button>
+                <details class="relative">
+                  <summary class="reminder-button cursor-pointer list-none">More</summary>
+                  <div class="absolute right-0 z-10 mt-2 flex min-w-max flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                    <button type="button" class="reminder-button text-left"
+                            disabled={parseTimeMinutes(time_local) === null}
+                            onClick={() => onAddToCalendar(game)}>Add to calendar</button>
+                    <button type="button" class="reminder-button text-left"
+                            onClick={() => onShareGame(game)}>Share game</button>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -549,45 +551,40 @@
               </div>
             </div>
 
-            {(home_channels || away_channels) && (
-              <div class="game-extra mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {away_channels && away_channels.length > 0 && (
-                  <div>
-                    <div class="channel-label mb-1">Away</div>
-                    <div class="flex flex-wrap gap-1.5">
-                      {dedupe(away_channels).map((c, i) => <Chip key={i}>{c}</Chip>)}
-                    </div>
+            {((home_channels && home_channels.length) || (away_channels && away_channels.length) || totalCount > 0) && (
+              <details class="game-extra-details">
+                <summary class="cursor-pointer font-semibold text-slate-600">Channel details{totalCount > 0 ? " · possible name matches" : ""}</summary>
+                {(home_channels || away_channels) && (
+                  <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {away_channels && away_channels.length > 0 && (
+                      <div>
+                        <div class="channel-label mb-1">Away broadcast details</div>
+                        <div class="flex flex-wrap gap-1.5">
+                          {dedupe(away_channels).map((c, i) => <Chip key={i}>{c}</Chip>)}
+                        </div>
+                      </div>
+                    )}
+                    {home_channels && home_channels.length > 0 && (
+                      <div>
+                        <div class="channel-label mb-1">Home broadcast details</div>
+                        <div class="flex flex-wrap gap-1.5">
+                          {dedupe(home_channels).map((c, i) => <Chip key={i}>{c}</Chip>)}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
-                {home_channels && home_channels.length > 0 && (
-                  <div>
-                    <div class="channel-label mb-1">Home</div>
-                    <div class="flex flex-wrap gap-1.5">
-                      {dedupe(home_channels).map((c, i) => <Chip key={i}>{c}</Chip>)}
-                    </div>
+                {totalCount > 0 && (
+                  <div class="mt-3">
+                    <div class="channel-label mb-1">Possible channel-name matches</div>
+                    <p class="mb-2 text-xs text-slate-500">Approximate matches from the optional channel reference; availability is not verified.</p>
+                    <MatchesBlock />
+                    <FoxSportsDrilldown />
+                    <LocalsDrilldown />
                   </div>
                 )}
-              </div>
+              </details>
             )}
-
-            <div class="game-extra mt-3">
-              <div class="channel-label mb-1">Possible channel-name matches</div>
-
-              {totalCount > 5 ? (
-                <details class="rounded-xl border border-gray-200 bg-white p-2 shadow-sm" open>
-                  <summary class="cursor-pointer text-sm">Show matches (≈ {totalCount})</summary>
-                  <MatchesBlock />
-                  <FoxSportsDrilldown />
-                  <LocalsDrilldown />
-                </details>
-              ) : (
-                <>
-                  <MatchesBlock />
-                  <FoxSportsDrilldown />
-                  <LocalsDrilldown />
-                </>
-              )}
-            </div>
           </div>
         );
       };
@@ -1020,42 +1017,61 @@
               </div>
             </header>
 
-            <section class="dashboard-stats" aria-label="Schedule overview">
-              <div class="stat-card">
-                <div class="stat-icon" aria-hidden="true">▦</div>
-                <div><div class="stat-value">{data.length}</div><div class="stat-label">games listed</div></div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon" aria-hidden="true">◉</div>
-                <div><div class="stat-value">{leagues.length - 1}</div><div class="stat-label">leagues today</div></div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-icon" aria-hidden="true">↗</div>
+            {nextGame && (
+              <aside class="next-game-card" aria-label="Next scheduled game">
                 <div>
-                  <div class="stat-value">{nextGame ? gameTimeLabel(nextGame, now, timeZone) : "—"}</div>
-                  <div class="stat-label">{nextGame ? `next up · ${nextGame.league || "Sports"}` : "no more listed start times"}</div>
+                  <div class="next-game-label">Next listed start · {nextGame.league || "Sports"}</div>
+                  <div class="next-game-title">
+                    {nextGame.away_team && nextGame.home_team
+                      ? `${nextGame.away_team} @ ${nextGame.home_team}`
+                      : nextGame.raw_text || "Scheduled event"}
+                  </div>
+                  <div class="next-game-note">From today’s schedule · listed times are Eastern Time. This is not a live game-status feed.</div>
                 </div>
-              </div>
-            </section>
+                <div class="next-game-time">{gameTimeLabel(nextGame, now, timeZone)}{timeZone === "local" ? " local" : " ET"}</div>
+              </aside>
+            )}
 
             <section class="filter-panel" aria-label="Schedule filters">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 class="section-heading m-0 text-base font-bold">Find a game</h2>
-                  <p class="mt-1 text-xs text-slate-500">Search the schedule or narrow it down with filters.</p>
+                  <p class="mt-1 text-xs text-slate-500">Search by team or network, then choose a league.</p>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => {
-                    setHappeningNow(value => !value);
-                    setUpcomingOnly(false);
-                  }}
-                          aria-pressed={happeningNow}
-                          title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
-                          class={happeningNow
-                            ? "rounded-xl bg-emerald-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
-                            : "rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-100 hover:bg-emerald-100"}>
-                    {happeningNow ? "● Happening Now" : "Happening Now"}
-                  </button>
+                <button type="button" onClick={() => {
+                  setHappeningNow(value => !value);
+                  setUpcomingOnly(false);
+                }}
+                        aria-pressed={happeningNow}
+                        title="Shows games with a listed start time within 20 minutes before or after now, Eastern Time."
+                        class={happeningNow
+                          ? "rounded-xl bg-emerald-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+                          : "rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900 ring-1 ring-emerald-100 hover:bg-emerald-100"}>
+                  {happeningNow ? "● Happening Now" : "Happening Now"}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="sm:col-span-2">
+                  <label class="filter-label" htmlFor="schedule-search">Search teams or channels</label>
+                  <input id="schedule-search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
+                         placeholder="Try a team, league, or network"
+                         class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
+                </div>
+                <div>
+                  <label class="filter-label" htmlFor="league-filter">League</label>
+                  <select id="league-filter" value={league} onChange={(e)=>{setLeague(e.target.value); localStorage.setItem("smw_league", e.target.value);}}
+                          class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500">
+                    {leagues.map(l => <option key={l} value={l}>{l}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              <details class="network-filter mt-4 rounded-xl border bg-slate-50 p-3 text-sm">
+                <summary class="cursor-pointer font-semibold">
+                  More filters{(upcomingOnly || myTeamsOnly || selectedNetworks.length > 0) ? ` · active${selectedNetworks.length ? ` (${selectedNetworks.length} networks)` : ""}` : ""}
+                </summary>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
                   <button type="button" onClick={() => {
                     setUpcomingOnly(value => !value);
                     setHappeningNow(false);
@@ -1090,39 +1106,20 @@
                     Clear filters
                   </button>
                 </div>
-              </div>
-
-              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div class="col-span-2">
-                  <label class="filter-label" htmlFor="schedule-search">Search teams or channels</label>
-                  <input id="schedule-search" type="search" value={q} onChange={(e) => setQ(e.target.value)}
-                         placeholder="Try a team, league, or network"
-                         class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500"/>
-                  <div class="filter-hint mt-1">Tip: press <kbd class="rounded border border-slate-200 bg-slate-50 px-1">/</kbd> to jump to search.</div>
-                </div>
-                <div>
-                  <label class="filter-label" htmlFor="league-filter">League</label>
-                  <select id="league-filter" value={league} onChange={(e)=>{setLeague(e.target.value); localStorage.setItem("smw_league", e.target.value);}}
-                          class="filter-input w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-teal-500">
-                    {leagues.map(l => <option key={l} value={l}>{l}</option>)}
-                  </select>
-                </div>
-              </div>
-              <details class="network-filter mt-4 rounded-xl border bg-slate-50 p-3 text-sm">
-                <summary class="cursor-pointer font-medium">
-                  Main networks {selectedNetworks.length > 0 ? `(${selectedNetworks.length} selected)` : ""}
-                </summary>
-                <p class="mt-2 text-xs text-gray-500">Options are detected from the schedule JSON’s channel list, not the IPTV reference data.</p>
-                <div class="mt-2 grid max-h-40 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-4">
-                  {availableNetworks.map(network => (
-                    <label key={network.label} class="flex items-center gap-2 text-sm">
-                      <input type="checkbox" checked={selectedNetworks.includes(network.label)}
-                             onChange={() => onToggleNetwork(network.label)}
-                             class="rounded border-gray-300 text-teal-600 focus:ring-teal-500"/>
-                      <span>{network.label}</span>
-                    </label>
-                  ))}
-                  {availableNetworks.length === 0 && <span class="col-span-full text-xs text-gray-500">No matching main networks found in the schedule data.</span>}
+                <div class="mt-4 border-t border-slate-200 pt-3">
+                  <div class="font-semibold text-slate-700">Main networks</div>
+                  <p class="mt-1 text-xs text-gray-500">Options come from the schedule JSON’s broadcast-channel list.</p>
+                  <div class="mt-2 grid max-h-40 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-4">
+                    {availableNetworks.map(network => (
+                      <label key={network.label} class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" checked={selectedNetworks.includes(network.label)}
+                               onChange={() => onToggleNetwork(network.label)}
+                               class="rounded border-gray-300 text-teal-600 focus:ring-teal-500"/>
+                        <span>{network.label}</span>
+                      </label>
+                    ))}
+                    {availableNetworks.length === 0 && <span class="col-span-full text-xs text-gray-500">No matching networks found in today’s schedule.</span>}
+                  </div>
                 </div>
               </details>
             </section>
@@ -1211,20 +1208,24 @@
                 <p class="mt-1 text-xs text-slate-500">{filtered.length} {filtered.length === 1 ? "game" : "games"}{filtered.length !== data.length ? ` · ${data.length - filtered.length} hidden by filters` : ""}</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={onToggleCompactView}
-                        class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50">
-                  {compactView ? "Detailed cards" : "Compact cards"}
-                </button>
-                <button type="button" onClick={onExportSchedule} disabled={filtered.length === 0}
-                        class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-teal-800 ring-1 ring-teal-100 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-50">
-                  Export filtered schedule
-                </button>
                 <button type="button" onClick={() => { loadJson(url); loadIptv(iptvUrl); }}
                         class="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
                         disabled={loading}>
                   {loading ? "Refreshing…" : "Refresh"}
                 </button>
-                <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">{filtered.length} {filtered.length === 1 ? "event" : "events"}</span>
+                <details class="relative">
+                  <summary class="cursor-pointer list-none rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50">Options</summary>
+                  <div class="absolute right-0 z-10 mt-2 flex min-w-max flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                    <button type="button" onClick={onToggleCompactView}
+                            class="reminder-button text-left">
+                      {compactView ? "Detailed cards" : "Compact cards"}
+                    </button>
+                    <button type="button" onClick={onExportSchedule} disabled={filtered.length === 0}
+                            class="reminder-button text-left disabled:cursor-not-allowed disabled:opacity-50">
+                      Export filtered schedule
+                    </button>
+                  </div>
+                </details>
               </div>
             </div>
             {grouped.length > 1 && (
@@ -1253,7 +1254,7 @@
             </div>
 
             <footer class="site-footer">
-              “Happening Now” uses listed start times within ±20 minutes of Eastern Time. Game reminders use browser notifications at the listed start time and require this page to stay open.
+              “Happening Now” uses listed start times within ±20 minutes of Eastern Time. Game reminders require this page to stay open.
             </footer>
           </div>
         );
