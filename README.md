@@ -7,20 +7,19 @@ The site is informational only. It does not stream or host video, provide access
 ## What it does
 
 - Displays sports listings with league, start time, teams, tags, and channel names.
-- Lets visitors search listings, filter by league, and sort leagues seasonally or alphabetically.
-- Provides a **Happening Now** filter for listed start times within 20 minutes before or after the current Eastern Time. It uses scheduled start times only and cannot determine whether a game is still in progress.
-- Offers checkboxes for selected major networks found in the schedule JSON's `channels_all` field. The available options are based on schedule data, not the separate IPTV channel-reference list; selections are saved in the browser.
-- Includes a **Clear filters** control to reset the search, league, network, and Happening Now filters.
+- Highlights the next listed game using the daily schedule JSON and its start times. This is a schedule-based overview, not a live game-status feed.
+- Keeps the main controls focused on team/network search, league selection, and **Happening Now** (scheduled starts within 20 minutes before or after the current Eastern Time).
+- Groups less-used filters under **More filters**, including Upcoming, followed teams, sort order, and major-network checkboxes. Network options are detected from the schedule JSON's `channels_all` field, not the separate IPTV channel-reference list.
+- Includes a **Clear filters** control within **More filters** to reset search, league, network, and time/team filters.
 - Shows the current date in Eastern Time at the top of the page. Open **Settings** to change the schedule and channel-reference JSON URLs; those choices are stored in the browser.
 - Adds optional animated background accents, while respecting the browser’s reduced-motion preference.
 - Lets visitors set or cancel a per-game browser notification for the listed start time. Notifications require browser permission and the page to remain open; they are scheduled reminders, not live game-status alerts.
-- Lets visitors follow teams and filter the schedule to followed teams; choices are saved in the browser.
+- Lets visitors follow teams with the star controls on game cards and filter the schedule to followed teams; choices are saved in the browser.
 - Offers an **Upcoming** filter and a setting to display game start times in Eastern Time or the visitor’s local time. Schedule times are interpreted as Eastern Time.
-- Provides per-game calendar downloads and shareable links that open the game listing. Calendar entries use the listed start time and do not infer game duration.
-- Exports the currently filtered schedule as a calendar file, shows the next listed start time, and provides quick links to jump between leagues.
-- Supports compact two-column game cards, manual schedule refresh, and `/` as a keyboard shortcut to focus search.
-- Shows home/away channel details when present in the schedule data.
-- Optionally compares schedule channel names with entries in `IPTVChannels.json`. These are approximate name matches only; they do not establish that a channel is available or that any service is authorized.
+- Provides per-game calendar downloads and shareable links under each card's **More** menu. Calendar entries use the listed start time and do not infer game duration.
+- Provides compact two-column cards, manual refresh, filtered schedule calendar export, quick links to jump between leagues, and `/` as a keyboard shortcut to focus search. Card layout and export are under **Options**.
+- Keeps the listed broadcast channels visible on each card; less-used home/away channel details and approximate matches against `IPTVChannels.json` are collapsed under **Channel details**.
+- Approximate channel-name matches do not establish that a channel is available or that any service is authorized.
 - Runs as a static page and can be hosted on GitHub Pages or another static web host. No app build step is required.
 
 ## Data and operation
