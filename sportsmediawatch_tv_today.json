@@ -1,64 +1,186 @@
 [
   {
     "league": "NFL",
-    "time_local": "8:15 pm",
-    "away_team": "Thursday Night Football: Houston Texans",
-    "home_team": "Philadelphia Eagles",
+    "time_local": "1:00 pm",
+    "away_team": "Green Bay Packers",
+    "home_team": "Chicago Bears",
     "tags": null,
     "channels_all": [
-      "Prime Video",
+      "Netflix",
       "NFL+ |",
-      "KRIV-FOX |",
-      "WTXF-FOX | TSN1/3/4/5",
+      "WGBA-NBC",
+      "WTMJ-NBC |",
+      "WMAQ-NBC | TSN1/3",
       "TSN Premium",
-      "CTV2",
+      "CTV",
       "Crave",
       "RDS",
       "DAZN"
     ],
-    "raw_text": "8:15 pm - Thursday Night Football: Houston Texans vs. Philadelphia Eagles",
+    "raw_text": "1:00 pm - Green Bay Packers vs. Chicago Bears",
     "away_channels": [
-      "KRIV-FOX |"
+      "WGBA-NBC",
+      "WTMJ-NBC |"
     ],
     "home_channels": [
-      "WTXF-FOX | TSN1/3/4/5",
+      "WMAQ-NBC | TSN1/3",
       "TSN Premium",
-      "CTV2",
+      "CTV",
       "Crave",
       "RDS",
       "DAZN"
     ]
   },
   {
-    "league": "CFB",
-    "time_local": "2:30 pm",
-    "away_team": "New Mexico Bowl: Wyoming",
-    "home_team": "Tulane",
+    "league": "NFL",
+    "time_local": "4:30 pm",
+    "away_team": "Buffalo Bills",
+    "home_team": "Denver Broncos",
     "tags": null,
     "channels_all": [
-      "Albuquerque",
-      "NM",
-      "ESPN",
-      "ESPN Deportes",
-      "ESPN Unlimited | TSN2",
-      "TSN Premium"
+      "Netflix",
+      "NFL+ |",
+      "WGRZ-NBC |",
+      "KUSA-NBC | TSN1/3",
+      "TSN Premium",
+      "CTV",
+      "Crave",
+      "RDS",
+      "DAZN"
     ],
-    "raw_text": "2:30 pm - New Mexico Bowl: Wyoming vs. Tulane"
+    "raw_text": "4:30 pm - Buffalo Bills vs. Denver Broncos",
+    "away_channels": [
+      "WGRZ-NBC |"
+    ],
+    "home_channels": [
+      "KUSA-NBC | TSN1/3",
+      "TSN Premium",
+      "CTV",
+      "Crave",
+      "RDS",
+      "DAZN"
+    ]
   },
   {
-    "league": "CFB",
-    "time_local": "7:00 pm",
-    "away_team": "Hawaii Bowl: San Diego State",
-    "home_team": "UNLV",
+    "league": "NFL",
+    "time_local": "8:15 pm",
+    "away_team": "Los Angeles Rams",
+    "home_team": "Seattle Seahawks",
     "tags": null,
     "channels_all": [
-      "Honolulu",
-      "HI",
+      "FOX",
+      "FOX One",
+      "FOX Deportes | TSN1/3/4/5",
+      "TSN Premium",
+      "CTV",
+      "Crave",
+      "RDS",
+      "DAZN"
+    ],
+    "raw_text": "8:15 pm - Los Angeles Rams vs. Seattle Seahawks"
+  },
+  {
+    "league": "NBA",
+    "time_local": "12:00 pm",
+    "away_team": "San Antonio Spurs",
+    "home_team": "New York Knicks , ESPN Deportes, Disney Channel , ESPN Unlimited | CTV2, Crave, TSN4/5, TSN Premium, TSN Premium )",
+    "tags": null,
+    "channels_all": [
+      "ABC",
+      "ESPN",
+      "Disney+",
+      "ESPN2 (\"Dunk the Halls\""
+    ],
+    "raw_text": "12:00 pm - San Antonio Spurs vs. New York Knicks , ESPN Deportes, Disney Channel , ESPN Unlimited | CTV2, Crave, TSN4/5, TSN Premium, TSN Premium )"
+  },
+  {
+    "league": "NBA",
+    "time_local": "2:30 pm",
+    "away_team": "Miami Heat",
+    "home_team": "Boston Celtics",
+    "tags": null,
+    "channels_all": [
+      "ABC",
       "ESPN",
       "ESPN Deportes",
-      "ESPN Unlimited | TSN2",
+      "ESPN Unlimited | CTV2",
+      "Crave",
+      "TSN4/5",
       "TSN Premium"
     ],
-    "raw_text": "7:00 pm - Hawaii Bowl: San Diego State vs. UNLV"
+    "raw_text": "2:30 pm - Miami Heat vs. Boston Celtics"
+  },
+  {
+    "league": "NBA",
+    "time_local": "5:00 pm",
+    "away_team": "Philadelphia 76ers",
+    "home_team": "Los Angeles Lakers",
+    "tags": null,
+    "channels_all": [
+      "ABC",
+      "ESPN",
+      "ESPN Deportes",
+      "ESPN Unlimited | CTV2",
+      "Crave",
+      "TSN4/5",
+      "TSN Premium"
+    ],
+    "raw_text": "5:00 pm - Philadelphia 76ers vs. Los Angeles Lakers"
+  },
+  {
+    "league": "NBA",
+    "time_local": "8:00 pm",
+    "away_team": "Oklahoma City Thunder",
+    "home_team": "Minnesota Timberwolves",
+    "tags": null,
+    "channels_all": [
+      "ABC",
+      "ESPN",
+      "ESPN Deportes",
+      "ESPN Unlimited | SN",
+      "SN1",
+      "SN+"
+    ],
+    "raw_text": "8:00 pm - Oklahoma City Thunder vs. Minnesota Timberwolves"
+  },
+  {
+    "league": "NBA",
+    "time_local": "10:30 pm",
+    "away_team": "Denver Nuggets",
+    "home_team": "Golden State Warriors",
+    "tags": null,
+    "channels_all": [
+      "ABC",
+      "ESPN",
+      "ESPN Deportes",
+      "ESPN Unlimited | SN",
+      "SN1",
+      "SN+"
+    ],
+    "raw_text": "10:30 pm - Denver Nuggets vs. Golden State Warriors"
+  },
+  {
+    "league": "TDF",
+    "time_local": "7:37 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Heusden-Zolder",
+      "Belgium"
+    ],
+    "raw_text": "7:37 am - Superprestige: Women"
+  },
+  {
+    "league": "TDF",
+    "time_local": "9:07 am",
+    "away_team": "",
+    "home_team": "",
+    "tags": null,
+    "channels_all": [
+      "Heusden-Zolder",
+      "Belgium"
+    ],
+    "raw_text": "9:07 am - Superprestige: Men"
   }
 ]
